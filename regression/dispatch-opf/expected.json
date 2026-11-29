@@ -1,0 +1,42 @@
+{
+  "uncongested": {
+    "status": "optimal",
+    "solution": {
+      "ga_mw": 90,
+      "gb_mw": 0,
+      "branch_mw_a_to_b": 90,
+      "angle_a_deg": 0,
+      "angle_b_deg": -5.1566201562,
+      "cost_usd_per_h": 1800,
+      "lmp_a_usd_per_mwh": 20,
+      "lmp_b_usd_per_mwh": 20,
+      "binding_branch": "none"
+    },
+    "minimum_shortfall_mw": 0
+  },
+  "congested": {
+    "status": "optimal",
+    "solution": {
+      "ga_mw": 60,
+      "gb_mw": 30,
+      "branch_mw_a_to_b": 60,
+      "angle_a_deg": 0,
+      "angle_b_deg": -3.4377467708,
+      "cost_usd_per_h": 2700,
+      "lmp_a_usd_per_mwh": 20,
+      "lmp_b_usd_per_mwh": 50,
+      "binding_branch": "forward"
+    },
+    "minimum_shortfall_mw": 0
+  },
+  "infeasible-transfer": {
+    "status": "infeasible",
+    "solution": null,
+    "minimum_shortfall_mw": 10
+  },
+  "infeasible-generation": {
+    "status": "infeasible",
+    "solution": null,
+    "minimum_shortfall_mw": 15
+  }
+}

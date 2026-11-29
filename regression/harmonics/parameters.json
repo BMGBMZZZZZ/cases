@@ -1,0 +1,28 @@
+{
+  "id": "harmonic-shunt-rcl-1ph",
+  "frequency_hz": 60,
+  "source_voltage_v": 240,
+  "source_r_ohm": 0.01,
+  "source_x1_ohm": 0.02,
+  "feeder_r_ohm": 0.05,
+  "feeder_x1_ohm": 0.08,
+  "load_r_ohm": 12,
+  "shunt_capacitance_uf": 1000,
+  "injection": [
+    {
+      "order": 1,
+      "rms_a": 10,
+      "angle_deg": 0
+    },
+    {
+      "order": 5,
+      "rms_a": 5,
+      "angle_deg": 20
+    },
+    {
+      "order": 7,
+      "rms_a": 3,
+      "angle_deg": -35
+    }
+  ]
+}

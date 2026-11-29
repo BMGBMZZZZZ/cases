@@ -1,0 +1,13 @@
+! Single-phase, RMS, 60 Hz. Source and current-source angles refer to this phase.
+Clear
+New Circuit.hbench phases=1 bus1=grid.1 basekv=0.24 pu=1 frequency=60 basefreq=60 r1=0.01 x1=0.02 r0=0.01 x0=0.02
+Set BaseFrequency=60
+New Spectrum.gridonly NumHarm=1 harmonic=(1) %mag=(100) angle=(0)
+Edit Vsource.source spectrum=gridonly
+New Reactor.feeder phases=1 bus1=grid.1 bus2=site.1 R=0.05 X=0.08 basefreq=60
+New Reactor.demand phases=1 bus1=site.1 bus2=site.0 R=12 X=0 basefreq=60
+New Capacitor.bank phases=1 bus1=site.1 bus2=site.0 kV=0.24 cuf=1000 R=0 XL=0 basefreq=60
+New Spectrum.inject NumHarm=3 harmonic=(1 5 7) %mag=(100 50 30) angle=(0 20 -35)
+New Isource.inject phases=1 bus1=site.1 amps=10 angle=0 frequency=60 basefreq=60 spectrum=inject
+Set ControlMode=Off
+Solve Mode=Snapshot

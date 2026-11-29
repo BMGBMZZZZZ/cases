@@ -1,0 +1,56 @@
+{
+  "model": "lossless-dc-opf",
+  "base_mva": 100,
+  "slack_bus": "A",
+  "branch": {
+    "from_bus": "A",
+    "to_bus": "B",
+    "x_pu": 0.1
+  },
+  "generators": {
+    "GA": {
+      "bus": "A",
+      "min_mw": 0,
+      "cost_usd_per_mwh": 20
+    },
+    "GB": {
+      "bus": "B",
+      "min_mw": 0,
+      "cost_usd_per_mwh": 50
+    }
+  },
+  "cases": [
+    {
+      "id": "uncongested",
+      "load_a_mw": 0,
+      "load_b_mw": 90,
+      "thermal_limit_mw": 100,
+      "max_ga_mw": 120,
+      "max_gb_mw": 60
+    },
+    {
+      "id": "congested",
+      "load_a_mw": 0,
+      "load_b_mw": 90,
+      "thermal_limit_mw": 60,
+      "max_ga_mw": 120,
+      "max_gb_mw": 60
+    },
+    {
+      "id": "infeasible-transfer",
+      "load_a_mw": 0,
+      "load_b_mw": 130,
+      "thermal_limit_mw": 60,
+      "max_ga_mw": 120,
+      "max_gb_mw": 60
+    },
+    {
+      "id": "infeasible-generation",
+      "load_a_mw": 0,
+      "load_b_mw": 90,
+      "thermal_limit_mw": 100,
+      "max_ga_mw": 40,
+      "max_gb_mw": 35
+    }
+  ]
+}

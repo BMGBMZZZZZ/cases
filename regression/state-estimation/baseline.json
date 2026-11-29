@@ -1,0 +1,44 @@
+{
+  "clean": {
+    "count": 20,
+    "rank": 7,
+    "dof": 13,
+    "j": 1.5595309258572458,
+    "chi2_limit": 22.362032494826934,
+    "alarm": false,
+    "largest_normalized": 0.6440546593885181,
+    "highest_sensor": "B1-V",
+    "max_vm_error_pu": 7.699584351472666e-05,
+    "max_angle_error_degree": 0.001845198552684446
+  },
+  "biased": {
+    "count": 20,
+    "rank": 7,
+    "dof": 13,
+    "j": 442.05917087875196,
+    "chi2_limit": 22.362032494826934,
+    "alarm": true,
+    "largest_normalized": 20.997971053050716,
+    "highest_sensor": "B1-V",
+    "max_vm_error_pu": 0.012615078452381301,
+    "max_angle_error_degree": 0.008941420197217886
+  },
+  "after_removal": {
+    "count": 19,
+    "rank": 7,
+    "dof": 12,
+    "j": 1.1447248554914011,
+    "chi2_limit": 21.02606981748307,
+    "alarm": false,
+    "largest_normalized": 0.6091844535683598,
+    "highest_sensor": "B0-P",
+    "max_vm_error_pu": 0.00044919414707500493,
+    "max_angle_error_degree": 0.0020340598841713797
+  },
+  "underobserved": {
+    "status": "rejected",
+    "count": 4,
+    "states": 7,
+    "reason": "Measurements available: 4. Measurements required: 7"
+  }
+}

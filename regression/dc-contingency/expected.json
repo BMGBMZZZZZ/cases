@@ -1,0 +1,90 @@
+{
+  "branch_order": [
+    "AB",
+    "BC",
+    "AC",
+    "CD"
+  ],
+  "base_flow_mw": [
+    63.333333333333336,
+    23.333333333333332,
+    36.666666666666664,
+    20
+  ],
+  "transaction_ptdf": [
+    0.5,
+    0.5,
+    0.5,
+    0
+  ],
+  "n_minus_one": {
+    "AB": {
+      "post_flow_mw": [
+        0,
+        -40,
+        100,
+        20
+      ],
+      "lodf": [
+        -1,
+        -1,
+        1,
+        0
+      ],
+      "overloads": [
+        "AC"
+      ]
+    },
+    "BC": {
+      "post_flow_mw": [
+        40,
+        0,
+        60,
+        20
+      ],
+      "lodf": [
+        -1,
+        -1,
+        1,
+        0
+      ],
+      "overloads": []
+    },
+    "AC": {
+      "post_flow_mw": [
+        100,
+        60,
+        0,
+        20
+      ],
+      "lodf": [
+        1,
+        1,
+        -1,
+        0
+      ],
+      "overloads": [
+        "AB",
+        "BC"
+      ]
+    },
+    "CD": {
+      "components": [
+        [
+          "A",
+          "B",
+          "C"
+        ],
+        [
+          "D"
+        ]
+      ],
+      "net_injection_mw": [
+        20,
+        -20
+      ],
+      "lodf": null
+    }
+  },
+  "absolute_tolerance": 1e-9
+}

@@ -1,0 +1,63 @@
+{
+  "base_mva": 10,
+  "frequency_hz": 50,
+  "nominal_kv": 20,
+  "slack_bus": 0,
+  "slack_vm_pu": 1.02,
+  "slack_va_degree": 0,
+  "loads": [
+    {
+      "bus": 1,
+      "p_mw": 1.4,
+      "q_mvar": 0.42
+    },
+    {
+      "bus": 2,
+      "p_mw": 0.85,
+      "q_mvar": 0.29
+    },
+    {
+      "bus": 3,
+      "p_mw": 1.1,
+      "q_mvar": 0.34
+    }
+  ],
+  "lines": [
+    {
+      "from_bus": 0,
+      "to_bus": 1,
+      "length_km": 4
+    },
+    {
+      "from_bus": 1,
+      "to_bus": 2,
+      "length_km": 3
+    },
+    {
+      "from_bus": 2,
+      "to_bus": 3,
+      "length_km": 2.4
+    },
+    {
+      "from_bus": 3,
+      "to_bus": 0,
+      "length_km": 5.2
+    }
+  ],
+  "line_per_km": {
+    "r_ohm_per_km": 0.22,
+    "x_ohm_per_km": 0.32,
+    "c_nf_per_km": 0,
+    "max_i_ka": 0.35
+  },
+  "corrupt_sensor": "B1-V",
+  "added_bias": 0.05,
+  "underobserved_sensors": [
+    "B0-V",
+    "B1-V",
+    "B2-V",
+    "B3-V"
+  ],
+  "chi2_false_alarm": 0.05,
+  "lnr_threshold": 3
+}

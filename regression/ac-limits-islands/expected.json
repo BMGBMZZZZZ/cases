@@ -1,0 +1,308 @@
+{
+  "pv-qmax": {
+    "buses": {
+      "S": {
+        "status": "energized",
+        "effective_type": "REF",
+        "vm_pu": 1.0,
+        "va_deg": 0.0,
+        "p_gen_mw": 50.0,
+        "q_gen_mvar": 32.055052823,
+        "q_limit": null,
+        "pv_unconstrained_q_mvar": null
+      },
+      "G": {
+        "status": "energized",
+        "effective_type": "PQ",
+        "vm_pu": 0.9412172408,
+        "va_deg": -6.0989239838,
+        "p_gen_mw": 25.0,
+        "q_gen_mvar": 15.0,
+        "q_limit": "max",
+        "pv_unconstrained_q_mvar": 52.656898382
+      }
+    },
+    "branches": {
+      "SG": {
+        "status": "energized",
+        "p_from_mw": 50.0,
+        "q_from_mvar": 32.055052823,
+        "p_to_mw": -50.0,
+        "q_to_mvar": -25.0
+      }
+    },
+    "unserved_load_mw": 0
+  },
+  "pv-qmin": {
+    "buses": {
+      "S": {
+        "status": "energized",
+        "effective_type": "REF",
+        "vm_pu": 1.0,
+        "va_deg": 0.0,
+        "p_gen_mw": 50.0,
+        "q_gen_mvar": -23.8612787526,
+        "q_limit": null,
+        "pv_unconstrained_q_mvar": null
+      },
+      "G": {
+        "status": "energized",
+        "effective_type": "PQ",
+        "vm_pu": 1.0524839939,
+        "va_deg": -5.4520865414,
+        "p_gen_mw": 25.0,
+        "q_gen_mvar": -10.0,
+        "q_limit": "min",
+        "pv_unconstrained_q_mvar": -37.4937185533
+      }
+    },
+    "branches": {
+      "SG": {
+        "status": "energized",
+        "p_from_mw": 50.0,
+        "q_from_mvar": -23.8612787526,
+        "p_to_mw": -50.0,
+        "q_to_mvar": 30.0
+      }
+    },
+    "unserved_load_mw": 0
+  },
+  "two-fed-islands": {
+    "buses": {
+      "A": {
+        "status": "energized",
+        "effective_type": "REF",
+        "vm_pu": 1.0,
+        "va_deg": 0.0,
+        "p_gen_mw": 20.0648156883,
+        "q_gen_mvar": 5.4321045889,
+        "q_limit": null,
+        "pv_unconstrained_q_mvar": null
+      },
+      "B": {
+        "status": "energized",
+        "effective_type": "PQ",
+        "vm_pu": 0.9917450141,
+        "va_deg": -1.1121941715,
+        "p_gen_mw": 0.0,
+        "q_gen_mvar": 0.0,
+        "q_limit": null,
+        "pv_unconstrained_q_mvar": null
+      },
+      "C": {
+        "status": "energized",
+        "effective_type": "REF",
+        "vm_pu": 1.0,
+        "va_deg": 0.0,
+        "p_gen_mw": 35.2866779812,
+        "q_gen_mvar": 13.7200678869,
+        "q_limit": null,
+        "pv_unconstrained_q_mvar": null
+      },
+      "D": {
+        "status": "energized",
+        "effective_type": "PQ",
+        "vm_pu": 0.97728122,
+        "va_deg": -2.3222939068,
+        "p_gen_mw": 0.0,
+        "q_gen_mvar": 0.0,
+        "q_limit": null,
+        "pv_unconstrained_q_mvar": null
+      }
+    },
+    "branches": {
+      "AB": {
+        "status": "energized",
+        "p_from_mw": 20.0648156883,
+        "q_from_mvar": 5.4321045889,
+        "p_to_mw": -20.0,
+        "q_to_mvar": -5.0
+      },
+      "CD": {
+        "status": "energized",
+        "p_from_mw": 35.2866779812,
+        "q_from_mvar": 13.7200678869,
+        "p_to_mw": -35.0,
+        "q_to_mvar": -12.0
+      },
+      "AC": {
+        "status": "open",
+        "p_from_mw": 0.0,
+        "q_from_mvar": 0.0,
+        "p_to_mw": 0.0,
+        "q_to_mvar": 0.0
+      }
+    },
+    "unserved_load_mw": 0
+  },
+  "source-lost-island": {
+    "buses": {
+      "A": {
+        "status": "energized",
+        "effective_type": "REF",
+        "vm_pu": 1.0,
+        "va_deg": 0.0,
+        "p_gen_mw": 20.0648156883,
+        "q_gen_mvar": 5.4321045889,
+        "q_limit": null,
+        "pv_unconstrained_q_mvar": null
+      },
+      "B": {
+        "status": "energized",
+        "effective_type": "PQ",
+        "vm_pu": 0.9917450141,
+        "va_deg": -1.1121941715,
+        "p_gen_mw": 0.0,
+        "q_gen_mvar": 0.0,
+        "q_limit": null,
+        "pv_unconstrained_q_mvar": null
+      },
+      "C": {
+        "status": "unsupplied",
+        "effective_type": null,
+        "vm_pu": null,
+        "va_deg": null,
+        "p_gen_mw": null,
+        "q_gen_mvar": null,
+        "q_limit": null,
+        "pv_unconstrained_q_mvar": null
+      },
+      "D": {
+        "status": "unsupplied",
+        "effective_type": null,
+        "vm_pu": null,
+        "va_deg": null,
+        "p_gen_mw": null,
+        "q_gen_mvar": null,
+        "q_limit": null,
+        "pv_unconstrained_q_mvar": null
+      }
+    },
+    "branches": {
+      "AB": {
+        "status": "energized",
+        "p_from_mw": 20.0648156883,
+        "q_from_mvar": 5.4321045889,
+        "p_to_mw": -20.0,
+        "q_to_mvar": -5.0
+      },
+      "CD": {
+        "status": "unsupplied",
+        "p_from_mw": null,
+        "q_from_mvar": null,
+        "p_to_mw": null,
+        "q_to_mvar": null
+      },
+      "AC": {
+        "status": "open",
+        "p_from_mw": 0.0,
+        "q_from_mvar": 0.0,
+        "p_to_mw": 0.0,
+        "q_to_mvar": 0.0
+      }
+    },
+    "unserved_load_mw": 35
+  },
+  "tie-transfer": {
+    "buses": {
+      "A": {
+        "status": "energized",
+        "effective_type": "REF",
+        "vm_pu": 1.0,
+        "va_deg": 0.0,
+        "p_gen_mw": 55.508841394,
+        "q_gen_mvar": 20.3922759602,
+        "q_limit": null,
+        "pv_unconstrained_q_mvar": null
+      },
+      "B": {
+        "status": "energized",
+        "effective_type": "PQ",
+        "vm_pu": 0.9917450141,
+        "va_deg": -1.1121941715,
+        "p_gen_mw": 0.0,
+        "q_gen_mvar": 0.0,
+        "q_limit": null,
+        "pv_unconstrained_q_mvar": null
+      },
+      "C": {
+        "status": "energized",
+        "effective_type": "PQ",
+        "vm_pu": 0.9848537843,
+        "va_deg": -1.5627800337,
+        "p_gen_mw": 0.0,
+        "q_gen_mvar": 0.0,
+        "q_limit": null,
+        "pv_unconstrained_q_mvar": null
+      },
+      "D": {
+        "status": "energized",
+        "effective_type": "PQ",
+        "vm_pu": 0.9617413631,
+        "va_deg": -3.9589320546,
+        "p_gen_mw": 0.0,
+        "q_gen_mvar": 0.0,
+        "q_limit": null,
+        "pv_unconstrained_q_mvar": null
+      }
+    },
+    "branches": {
+      "AB": {
+        "status": "energized",
+        "p_from_mw": 20.0648156883,
+        "q_from_mvar": 5.4321045889,
+        "p_to_mw": -20.0,
+        "q_to_mvar": -5.0
+      },
+      "CD": {
+        "status": "energized",
+        "p_from_mw": 35.2960171371,
+        "q_from_mvar": 13.7761028228,
+        "p_to_mw": -35.0,
+        "q_to_mvar": -12.0
+      },
+      "AC": {
+        "status": "energized",
+        "p_from_mw": 35.4440257057,
+        "q_from_mvar": 14.9601713714,
+        "p_to_mw": -35.2960171371,
+        "q_to_mvar": -13.7761028228
+      }
+    },
+    "unserved_load_mw": 0
+  },
+  "tap-phase-shift": {
+    "buses": {
+      "H": {
+        "status": "energized",
+        "effective_type": "REF",
+        "vm_pu": 1.0,
+        "va_deg": 0.0,
+        "p_gen_mw": 50.2993013816,
+        "q_gen_mvar": 13.5916165794,
+        "q_limit": null,
+        "pv_unconstrained_q_mvar": null
+      },
+      "L": {
+        "status": "energized",
+        "effective_type": "PQ",
+        "vm_pu": 0.932035197,
+        "va_deg": -33.8111139055,
+        "p_gen_mw": 0.0,
+        "q_gen_mvar": 0.0,
+        "q_limit": null,
+        "pv_unconstrained_q_mvar": null
+      }
+    },
+    "branches": {
+      "T": {
+        "status": "energized",
+        "p_from_mw": 50.2993013816,
+        "q_from_mvar": 13.5916165794,
+        "p_to_mw": -50.0,
+        "q_to_mvar": -10.0
+      }
+    },
+    "unserved_load_mw": 0
+  }
+}

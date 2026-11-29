@@ -1,0 +1,15 @@
+{
+  "id": "sequence-faults",
+  "frequency_hz": 50,
+  "nominal_ll_kv": 11.0,
+  "positive_voltage_factor": 1.10,
+  "phase_order": "ABC",
+  "fault_bus": "feeder_end",
+  "units": {"impedance_pairs": "[R, X] ohm at 50 Hz", "current": "RMS kA"},
+  "source": {"phase_self_ohm": [0.16, 0.76], "phase_mutual_ohm": [0.04, 0.25]},
+  "feeder": {"length_km": 1.2, "phase_self_ohm_per_km": [0.22, 0.50], "phase_mutual_ohm_per_km": [0.06, 0.14]},
+  "neutral_grounding_ohm": {"solid": [0.0, 0.0], "impedance": [1.6, 0.25]},
+  "fault_impedance_ohm": {"bolted": [0.0, 0.0], "impedance": [0.35, 0.08]},
+  "faults": ["ABC", "BC", "AG", "BCG"],
+  "absolute_tolerance_ka": 1e-8
+}

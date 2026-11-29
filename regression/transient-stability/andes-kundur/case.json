@@ -1,0 +1,27 @@
+{
+  "solver": "andes",
+  "solver_version": "2.0.0",
+  "bundled_input": "kundur/kundur_full.xlsx",
+  "input_sha256": "f725e03ba12d8207616f68acdd606bbd35e7c4a68f13e66d7db43925adac2ed8",
+  "fault_bus": 5,
+  "fault_s": 1,
+  "clear_s": 1.1,
+  "end_s": 5,
+  "sample_times_s": [
+    0,
+    0.5,
+    1,
+    1.05,
+    1.1,
+    1.25,
+    1.5,
+    2,
+    3,
+    4,
+    5
+  ],
+  "absolute_tolerances": {
+    "omega_pu": 0.00004,
+    "delta_rel_to_g1_deg": 0.12
+  }
+}

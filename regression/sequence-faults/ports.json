@@ -1,0 +1,13 @@
+{
+  "id": "two-source-relay-port",
+  "frequency_hz": 50,
+  "nominal_ll_kv": 11.0,
+  "positive_voltage_factor": 1.1,
+  "left_source_z1_ohm": [0.16, 0.84],
+  "right_source_z1_ohm": [0.30, 0.50],
+  "line_z1_ohm": [0.31, 0.47],
+  "fault_sites": ["left", "right"],
+  "fault_impedance_ohm": {"bolted": [0,0], "impedance": [0.35,0.08]},
+  "port_positive_direction": "left_to_right",
+  "absolute_tolerance_ka": 1e-8
+}

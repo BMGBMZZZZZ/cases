@@ -1,0 +1,18 @@
+{
+  "critical_angle_deg": 59.10354537440103,
+  "critical_clearing_s": 0.17982567291191587,
+  "cases": [
+    {
+      "clearing_s": 0.12,
+      "state": "stable",
+      "event_angle_deg": 84.1777037618788,
+      "event_speed_deviation_pu": 0.0
+    },
+    {
+      "clearing_s": 0.22,
+      "state": "unstable",
+      "event_angle_deg": 138.18968510422138,
+      "event_speed_deviation_pu": 0.014835409026386172
+    }
+  ]
+}

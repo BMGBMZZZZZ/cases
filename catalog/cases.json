@@ -45,6 +45,56 @@
       "title": "并网微电网失网桥接",
       "guide": "examples/microgrid-bridge/README.md",
       "source": "BMGBMZZZZZ/fsm-mg 固定版本"
+    },
+    "ac-limits-islands": {
+      "title": "交流潮流控制与分岛",
+      "guide": "regression/ac-limits-islands/README.md",
+      "source": "原创两母线解析参考与独立 Newton 解"
+    },
+    "dc-contingency": {
+      "title": "直流潮流灵敏度与 N−1",
+      "guide": "regression/dc-contingency/README.md",
+      "source": "原创四母线网络，手算与 pandapower/PYPOWER 分布因子"
+    },
+    "dispatch-opf": {
+      "title": "输送瓶颈与不可行调度",
+      "guide": "regression/dispatch-opf/README.md",
+      "source": "原创两母线 DC-OPF，解析最优值与 SciPy HiGHS"
+    },
+    "sequence-faults": {
+      "title": "对称分量与双电源故障端口",
+      "guide": "regression/sequence-faults/README.md",
+      "source": "原创序网、相域和双端口模型，pandapower 3.5.6 交叉核对"
+    },
+    "ieee13-phase": {
+      "title": "IEEE 13 馈线逐相电压和档位",
+      "guide": "regression/ieee13-phase/README.md",
+      "source": "原仓库 EPRI OpenDSS r3364 模型，11.0.0.1 逐相基线"
+    },
+    "large-ac": {
+      "title": "PEGASE 大网冷启动与热启动",
+      "guide": "regression/large-ac/README.md",
+      "source": "PEGASE 经 MATPOWER 转换的 pandapower 3.5.6 网络，9241 母线"
+    },
+    "storage-dispatch": {
+      "title": "储能 SOC 边界与 PCC 双向限额",
+      "guide": "regression/storage-dispatch/README.md",
+      "source": "原创 5 h 工况，TR4 阶段一引擎与逐区间手算"
+    },
+    "state-estimation": {
+      "title": "状态估计与坏数据",
+      "guide": "regression/state-estimation/README.md",
+      "source": "原创四母线 20 kV 量测组，pandapower 3.5.6"
+    },
+    "harmonics": {
+      "title": "谐波阻抗与 RMS",
+      "guide": "regression/harmonics/README.md",
+      "source": "原创 RLC 馈线，解析复相量与 EPRI OpenDSS 11.0.0.1"
+    },
+    "transient-stability": {
+      "title": "机电暂态与首摆稳定",
+      "guide": "regression/transient-stability/README.md",
+      "source": "原创单机无穷大母线；CURENT ANDES 2.0.0 官方 Kundur 网络与故障事件"
     }
   },
   "cases": [
@@ -667,6 +717,288 @@
       "delivery": "bundled",
       "format": "JSON",
       "entry": "examples/microgrid-bridge/scenario.json"
+    },
+    {
+      "id": "ac-pv-qmax",
+      "collection": "ac-limits-islands",
+      "title": "PV 达上无功限值",
+      "studies": [
+        "power-flow",
+        "topology"
+      ],
+      "delivery": "bundled",
+      "format": "JSON",
+      "entry": "regression/ac-limits-islands/cases.json",
+      "selector": "pv-qmax"
+    },
+    {
+      "id": "ac-pv-qmin",
+      "collection": "ac-limits-islands",
+      "title": "PV 达下无功限值",
+      "studies": [
+        "power-flow",
+        "topology"
+      ],
+      "delivery": "bundled",
+      "format": "JSON",
+      "entry": "regression/ac-limits-islands/cases.json",
+      "selector": "pv-qmin"
+    },
+    {
+      "id": "ac-two-fed-islands",
+      "collection": "ac-limits-islands",
+      "title": "两个有源电气岛",
+      "studies": [
+        "power-flow",
+        "topology"
+      ],
+      "delivery": "bundled",
+      "format": "JSON",
+      "entry": "regression/ac-limits-islands/cases.json",
+      "selector": "two-fed-islands"
+    },
+    {
+      "id": "ac-source-lost-island",
+      "collection": "ac-limits-islands",
+      "title": "失去电源的电气岛",
+      "studies": [
+        "power-flow",
+        "topology"
+      ],
+      "delivery": "bundled",
+      "format": "JSON",
+      "entry": "regression/ac-limits-islands/cases.json",
+      "selector": "source-lost-island"
+    },
+    {
+      "id": "ac-tie-transfer",
+      "collection": "ac-limits-islands",
+      "title": "合联络开关恢复供电",
+      "studies": [
+        "power-flow",
+        "topology"
+      ],
+      "delivery": "bundled",
+      "format": "JSON",
+      "entry": "regression/ac-limits-islands/cases.json",
+      "selector": "tie-transfer"
+    },
+    {
+      "id": "ac-tap-phase-shift",
+      "collection": "ac-limits-islands",
+      "title": "非标准变比与正 30° 移相",
+      "studies": [
+        "power-flow",
+        "topology"
+      ],
+      "delivery": "bundled",
+      "format": "JSON",
+      "entry": "regression/ac-limits-islands/cases.json",
+      "selector": "tap-phase-shift"
+    },
+    {
+      "id": "dc-transfer-ptdf",
+      "collection": "dc-contingency",
+      "title": "平衡交易及参考母线不变性",
+      "studies": [
+        "power-flow",
+        "contingency-analysis"
+      ],
+      "delivery": "bundled",
+      "format": "JSON",
+      "entry": "regression/dc-contingency/case.json",
+      "selector": "transfer"
+    },
+    {
+      "id": "dc-n-minus-one",
+      "collection": "dc-contingency",
+      "title": "全支路 N−1 与桥支路分岛",
+      "studies": [
+        "topology",
+        "contingency-analysis"
+      ],
+      "delivery": "bundled",
+      "format": "JSON",
+      "entry": "regression/dc-contingency/case.json",
+      "selector": "n_minus_one"
+    },
+    {
+      "id": "dc-opf-uncongested",
+      "collection": "dispatch-opf",
+      "title": "两母线 DC-OPF · uncongested",
+      "studies": [
+        "optimal-power-flow",
+        "dispatch"
+      ],
+      "delivery": "bundled",
+      "format": "JSON",
+      "entry": "regression/dispatch-opf/cases.json",
+      "selector": "uncongested"
+    },
+    {
+      "id": "dc-opf-congested",
+      "collection": "dispatch-opf",
+      "title": "两母线 DC-OPF · congested",
+      "studies": [
+        "optimal-power-flow",
+        "dispatch"
+      ],
+      "delivery": "bundled",
+      "format": "JSON",
+      "entry": "regression/dispatch-opf/cases.json",
+      "selector": "congested"
+    },
+    {
+      "id": "dc-opf-infeasible-transfer",
+      "collection": "dispatch-opf",
+      "title": "两母线 DC-OPF · infeasible-transfer",
+      "studies": [
+        "optimal-power-flow",
+        "dispatch"
+      ],
+      "delivery": "bundled",
+      "format": "JSON",
+      "entry": "regression/dispatch-opf/cases.json",
+      "selector": "infeasible-transfer"
+    },
+    {
+      "id": "dc-opf-infeasible-generation",
+      "collection": "dispatch-opf",
+      "title": "两母线 DC-OPF · infeasible-generation",
+      "studies": [
+        "optimal-power-flow",
+        "dispatch"
+      ],
+      "delivery": "bundled",
+      "format": "JSON",
+      "entry": "regression/dispatch-opf/cases.json",
+      "selector": "infeasible-generation"
+    },
+    {
+      "id": "sequence-fault-matrix",
+      "collection": "sequence-faults",
+      "title": "四类短路、中性点接地与故障阻抗",
+      "studies": [
+        "short-circuit"
+      ],
+      "delivery": "bundled",
+      "format": "JSON + CSV",
+      "entry": "regression/sequence-faults/case.json"
+    },
+    {
+      "id": "two-source-relay-port",
+      "collection": "sequence-faults",
+      "title": "双电源故障点总电流与有向端口电流",
+      "studies": [
+        "short-circuit"
+      ],
+      "delivery": "bundled",
+      "format": "JSON + CSV",
+      "entry": "regression/sequence-faults/ports.json"
+    },
+    {
+      "id": "ieee13-phase-voltages",
+      "collection": "ieee13-phase",
+      "title": "IEEE 13 馈线分相电压与调压器档位",
+      "studies": [
+        "power-flow"
+      ],
+      "delivery": "bundled",
+      "format": "OpenDSS + JSON",
+      "entry": "regression/ieee13-phase/reference.json"
+    },
+    {
+      "id": "pegase-9241-warm-start",
+      "collection": "large-ac",
+      "title": "PEGASE 9241 基态、负荷上调 1% 与恢复",
+      "studies": [
+        "power-flow",
+        "performance"
+      ],
+      "delivery": "generator",
+      "format": "pandapower + CSV.gz",
+      "entry": "regression/large-ac/case.json"
+    },
+    {
+      "id": "storage-soc-pcc",
+      "collection": "storage-dispatch",
+      "title": "非等长区间的 SOC 边界和双向 PCC",
+      "studies": [
+        "dispatch",
+        "energy-balance"
+      ],
+      "delivery": "bundled",
+      "format": "TR4 JSON + CSV",
+      "entry": "regression/storage-dispatch/input.json"
+    },
+    {
+      "id": "se4-clean",
+      "collection": "state-estimation",
+      "title": "正常冗余量测",
+      "studies": [
+        "state-estimation"
+      ],
+      "delivery": "bundled",
+      "format": "JSON + CSV",
+      "entry": "regression/state-estimation/network.json",
+      "selector": "clean"
+    },
+    {
+      "id": "se4-biased",
+      "collection": "state-estimation",
+      "title": "单点坏数据定位和再估计",
+      "studies": [
+        "state-estimation"
+      ],
+      "delivery": "bundled",
+      "format": "JSON + CSV",
+      "entry": "regression/state-estimation/network.json",
+      "selector": "biased"
+    },
+    {
+      "id": "se4-underobserved",
+      "collection": "state-estimation",
+      "title": "仅电压幅值、不可观测",
+      "studies": [
+        "state-estimation"
+      ],
+      "delivery": "bundled",
+      "format": "JSON + CSV",
+      "entry": "regression/state-estimation/network.json",
+      "selector": "underobserved"
+    },
+    {
+      "id": "rlc-harmonic-spectrum",
+      "collection": "harmonics",
+      "title": "单相馈线 1/5/7 次相量与各测点 THD",
+      "studies": [
+        "harmonics"
+      ],
+      "delivery": "bundled",
+      "format": "OpenDSS + JSON",
+      "entry": "regression/harmonics/parameters.json"
+    },
+    {
+      "id": "smib-first-swing",
+      "collection": "transient-stability",
+      "title": "单机无穷大母线临界切除时间及首摆判别",
+      "studies": [
+        "transient-stability"
+      ],
+      "delivery": "bundled",
+      "format": "JSON",
+      "entry": "regression/transient-stability/smib/case.json"
+    },
+    {
+      "id": "kundur-four-machine-fault",
+      "collection": "transient-stability",
+      "title": "Kundur 双区域四机三相短路轨迹",
+      "studies": [
+        "transient-stability"
+      ],
+      "delivery": "generator",
+      "format": "ANDES XLSX + JSON + CSV",
+      "entry": "regression/transient-stability/andes-kundur/case.json"
     }
   ]
 }

@@ -79,7 +79,11 @@
                 "energy-balance",
                 "dispatch",
                 "topology",
-                "state-estimation"
+                "state-estimation",
+                "contingency-analysis",
+                "harmonics",
+                "transient-stability",
+                "performance"
               ]
             }
           },

@@ -1,0 +1,50 @@
+{
+  "base_mva": 100,
+  "buses": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "net_injection_mw": [
+    100,
+    -40,
+    -40,
+    -20
+  ],
+  "branches": [
+    {
+      "id": "AB",
+      "from": "A",
+      "to": "B",
+      "x_pu": 0.1,
+      "limit_mw": 80
+    },
+    {
+      "id": "BC",
+      "from": "B",
+      "to": "C",
+      "x_pu": 0.2,
+      "limit_mw": 55
+    },
+    {
+      "id": "AC",
+      "from": "A",
+      "to": "C",
+      "x_pu": 0.3,
+      "limit_mw": 80
+    },
+    {
+      "id": "CD",
+      "from": "C",
+      "to": "D",
+      "x_pu": 0.1,
+      "limit_mw": 35
+    }
+  ],
+  "transfer": {
+    "from": "A",
+    "to": "C",
+    "mw": 10
+  }
+}

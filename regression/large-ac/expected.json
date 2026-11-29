@@ -1,0 +1,14 @@
+{
+  "base": {
+    "external_grid_mw": 2508.6807853857863,
+    "branch_losses_mw": 7938.993481259718,
+    "min_vm_pu": 0.8231732900670939,
+    "max_vm_pu": 1.17759
+  },
+  "load101": {
+    "external_grid_mw": 6170.789495370216,
+    "branch_losses_mw": 8246.997807351612,
+    "min_vm_pu": 0.817150372979849,
+    "max_vm_pu": 1.17759
+  }
+}

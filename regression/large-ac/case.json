@@ -1,0 +1,25 @@
+{
+  "upstream": "https://github.com/e2nIEE/pandapower/blob/fe517927858f8ffb8ef28db5a15f1a175f57dbbd/pandapower/networks/power_system_test_case_jsons/case9241pegase.json",
+  "distribution": "pandapower",
+  "version": "3.5.6",
+  "factory": "case9241pegase",
+  "model_file": "power_system_test_case_jsons/case9241pegase.json",
+  "sha256": "07702e1424f1e9aba7e7fec3390990e50cc9a97a3e488535e69b039721398ac3",
+  "steps": [
+    {
+      "id": "base",
+      "load_scaling": 1,
+      "init": "dc"
+    },
+    {
+      "id": "load101",
+      "load_scaling": 1.01,
+      "init": "results"
+    },
+    {
+      "id": "restored",
+      "load_scaling": 1,
+      "init": "results"
+    }
+  ]
+}

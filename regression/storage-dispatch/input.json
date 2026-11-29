@@ -1,0 +1,185 @@
+{
+  "input": {
+    "year": 2026,
+    "source": "Original analytical storage dispatch benchmark",
+    "resolutionMin": 60,
+    "timezoneOffsetMinutes": 0,
+    "dispatch": "auto",
+    "units": {
+      "power": "MW",
+      "energy": "MWh",
+      "time": "min"
+    },
+    "policy": {
+      "importLimitMW": 1.5,
+      "exportLimitMW": 1,
+      "allowShed": true,
+      "allowRestore": true,
+      "ensSlackMode": true,
+      "reserveSOC": {
+        "B": 0.35
+      },
+      "priorityRule": {
+        "deficit": [
+          {
+            "type": "storage",
+            "id": "B"
+          },
+          {
+            "type": "grid"
+          }
+        ],
+        "surplus": [
+          {
+            "type": "storage",
+            "id": "B"
+          },
+          {
+            "type": "export"
+          },
+          {
+            "type": "curtail"
+          }
+        ],
+        "floors": {}
+      }
+    },
+    "scenario": {
+      "islandId": "hand-study",
+      "init": {
+        "projectType": "grid_tied",
+        "initialMode": "G",
+        "approved": true
+      },
+      "config": {
+        "pccSwitchId": "PCC",
+        "reference": {
+          "kind": "grid",
+          "id": "PCC"
+        },
+        "switches": [
+          {
+            "id": "PCC",
+            "closed": true
+          }
+        ],
+        "sources": [
+          {
+            "id": "PV",
+            "kind": "pv",
+            "online": true
+          },
+          {
+            "id": "B",
+            "kind": "ess",
+            "online": true
+          }
+        ],
+        "units": [],
+        "soc": {
+          "ids": [
+            "B"
+          ],
+          "bs": null,
+          "shed": 0.2,
+          "delta": 0.01
+        },
+        "restMs": 0,
+        "storage": [
+          {
+            "id": "B",
+            "baseMWh": 4,
+            "energyMWh": 2.4,
+            "minMWh": 0.6,
+            "maxMWh": 3.2,
+            "chargeEfficiency": 0.8,
+            "dischargeEfficiency": 0.5,
+            "chargeMaxMW": 2,
+            "dischargeMaxMW": 1.2,
+            "auxCutoffMWh": 0.6
+          }
+        ],
+        "loads": [
+          {
+            "id": "L",
+            "served": true,
+            "stage": "never"
+          },
+          {
+            "id": "F",
+            "served": true,
+            "stage": 1,
+            "restoreHoldMin": 60
+          }
+        ]
+      },
+      "events": [],
+      "supply": {
+        "acAuxMW": 0,
+        "lossMW": 0,
+        "dcAuxMW": {
+          "B": 0
+        }
+      }
+    },
+    "rows": [
+      {
+        "timeMin": 0,
+        "demandMW": {
+          "L": 1,
+          "F": 0
+        },
+        "renewableAvailableMW": {
+          "PV": 5
+        }
+      },
+      {
+        "timeMin": 60,
+        "demandMW": {
+          "L": 1.5,
+          "F": 1.2
+        },
+        "renewableAvailableMW": {
+          "PV": 0
+        }
+      },
+      {
+        "timeMin": 120,
+        "demandMW": {
+          "L": 1,
+          "F": 0
+        },
+        "renewableAvailableMW": {
+          "PV": 1.5
+        }
+      },
+      {
+        "timeMin": 180,
+        "demandMW": {
+          "L": 1.5,
+          "F": 0
+        },
+        "renewableAvailableMW": {
+          "PV": 0
+        }
+      },
+      {
+        "timeMin": 240,
+        "demandMW": {
+          "L": 0.25,
+          "F": 0
+        },
+        "renewableAvailableMW": {
+          "PV": 0.25
+        }
+      }
+    ]
+  },
+  "window": {
+    "originLocal": "2026-01-01T00:00",
+    "statStartMin": 0,
+    "endMin": 300
+  },
+  "gridWindows": [],
+  "dispatchConstraints": []
+}

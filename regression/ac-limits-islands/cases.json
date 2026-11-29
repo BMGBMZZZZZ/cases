@@ -1,0 +1,307 @@
+{
+  "pv-qmax": {
+    "base_mva": 100,
+    "buses": [
+      {
+        "id": "S",
+        "type": "REF",
+        "p_load_mw": 0,
+        "q_load_mvar": 0,
+        "source_online": true,
+        "vm_set_pu": 1.0,
+        "va_set_deg": 0.0
+      },
+      {
+        "id": "G",
+        "type": "PV",
+        "p_load_mw": 75,
+        "q_load_mvar": 40,
+        "p_gen_mw": 25,
+        "vm_set_pu": 1.02,
+        "q_min_mvar": -10,
+        "q_max_mvar": 15
+      }
+    ],
+    "branches": [
+      {
+        "id": "SG",
+        "from_bus": "S",
+        "to_bus": "G",
+        "r_pu": 0,
+        "x_pu": 0.2,
+        "tap_ratio": 1.0,
+        "shift_deg": 0.0,
+        "in_service": true
+      }
+    ]
+  },
+  "pv-qmin": {
+    "base_mva": 100,
+    "buses": [
+      {
+        "id": "S",
+        "type": "REF",
+        "p_load_mw": 0,
+        "q_load_mvar": 0,
+        "source_online": true,
+        "vm_set_pu": 1.0,
+        "va_set_deg": 0.0
+      },
+      {
+        "id": "G",
+        "type": "PV",
+        "p_load_mw": 75,
+        "q_load_mvar": -40,
+        "p_gen_mw": 25,
+        "vm_set_pu": 1.0,
+        "q_min_mvar": -10,
+        "q_max_mvar": 15
+      }
+    ],
+    "branches": [
+      {
+        "id": "SG",
+        "from_bus": "S",
+        "to_bus": "G",
+        "r_pu": 0,
+        "x_pu": 0.2,
+        "tap_ratio": 1.0,
+        "shift_deg": 0.0,
+        "in_service": true
+      }
+    ]
+  },
+  "two-fed-islands": {
+    "base_mva": 100,
+    "buses": [
+      {
+        "id": "A",
+        "type": "REF",
+        "p_load_mw": 0,
+        "q_load_mvar": 0,
+        "source_online": true,
+        "vm_set_pu": 1.0,
+        "va_set_deg": 0.0
+      },
+      {
+        "id": "B",
+        "type": "PQ",
+        "p_load_mw": 20,
+        "q_load_mvar": 5
+      },
+      {
+        "id": "C",
+        "type": "REF",
+        "p_load_mw": 0,
+        "q_load_mvar": 0,
+        "source_online": true,
+        "vm_set_pu": 1.0,
+        "va_set_deg": 0.0
+      },
+      {
+        "id": "D",
+        "type": "PQ",
+        "p_load_mw": 35,
+        "q_load_mvar": 12
+      }
+    ],
+    "branches": [
+      {
+        "id": "AB",
+        "from_bus": "A",
+        "to_bus": "B",
+        "r_pu": 0.015,
+        "x_pu": 0.1,
+        "tap_ratio": 1.0,
+        "shift_deg": 0.0,
+        "in_service": true
+      },
+      {
+        "id": "CD",
+        "from_bus": "C",
+        "to_bus": "D",
+        "r_pu": 0.02,
+        "x_pu": 0.12,
+        "tap_ratio": 1.0,
+        "shift_deg": 0.0,
+        "in_service": true
+      },
+      {
+        "id": "AC",
+        "from_bus": "A",
+        "to_bus": "C",
+        "r_pu": 0.01,
+        "x_pu": 0.08,
+        "tap_ratio": 1.0,
+        "shift_deg": 0.0,
+        "in_service": false
+      }
+    ]
+  },
+  "source-lost-island": {
+    "base_mva": 100,
+    "buses": [
+      {
+        "id": "A",
+        "type": "REF",
+        "p_load_mw": 0,
+        "q_load_mvar": 0,
+        "source_online": true,
+        "vm_set_pu": 1.0,
+        "va_set_deg": 0.0
+      },
+      {
+        "id": "B",
+        "type": "PQ",
+        "p_load_mw": 20,
+        "q_load_mvar": 5
+      },
+      {
+        "id": "C",
+        "type": "REF",
+        "p_load_mw": 0,
+        "q_load_mvar": 0,
+        "source_online": false,
+        "vm_set_pu": 1.0,
+        "va_set_deg": 0.0
+      },
+      {
+        "id": "D",
+        "type": "PQ",
+        "p_load_mw": 35,
+        "q_load_mvar": 12
+      }
+    ],
+    "branches": [
+      {
+        "id": "AB",
+        "from_bus": "A",
+        "to_bus": "B",
+        "r_pu": 0.015,
+        "x_pu": 0.1,
+        "tap_ratio": 1.0,
+        "shift_deg": 0.0,
+        "in_service": true
+      },
+      {
+        "id": "CD",
+        "from_bus": "C",
+        "to_bus": "D",
+        "r_pu": 0.02,
+        "x_pu": 0.12,
+        "tap_ratio": 1.0,
+        "shift_deg": 0.0,
+        "in_service": true
+      },
+      {
+        "id": "AC",
+        "from_bus": "A",
+        "to_bus": "C",
+        "r_pu": 0.01,
+        "x_pu": 0.08,
+        "tap_ratio": 1.0,
+        "shift_deg": 0.0,
+        "in_service": false
+      }
+    ]
+  },
+  "tie-transfer": {
+    "base_mva": 100,
+    "buses": [
+      {
+        "id": "A",
+        "type": "REF",
+        "p_load_mw": 0,
+        "q_load_mvar": 0,
+        "source_online": true,
+        "vm_set_pu": 1.0,
+        "va_set_deg": 0.0
+      },
+      {
+        "id": "B",
+        "type": "PQ",
+        "p_load_mw": 20,
+        "q_load_mvar": 5
+      },
+      {
+        "id": "C",
+        "type": "REF",
+        "p_load_mw": 0,
+        "q_load_mvar": 0,
+        "source_online": false,
+        "vm_set_pu": 1.0,
+        "va_set_deg": 0.0
+      },
+      {
+        "id": "D",
+        "type": "PQ",
+        "p_load_mw": 35,
+        "q_load_mvar": 12
+      }
+    ],
+    "branches": [
+      {
+        "id": "AB",
+        "from_bus": "A",
+        "to_bus": "B",
+        "r_pu": 0.015,
+        "x_pu": 0.1,
+        "tap_ratio": 1.0,
+        "shift_deg": 0.0,
+        "in_service": true
+      },
+      {
+        "id": "CD",
+        "from_bus": "C",
+        "to_bus": "D",
+        "r_pu": 0.02,
+        "x_pu": 0.12,
+        "tap_ratio": 1.0,
+        "shift_deg": 0.0,
+        "in_service": true
+      },
+      {
+        "id": "AC",
+        "from_bus": "A",
+        "to_bus": "C",
+        "r_pu": 0.01,
+        "x_pu": 0.08,
+        "tap_ratio": 1.0,
+        "shift_deg": 0.0,
+        "in_service": true
+      }
+    ]
+  },
+  "tap-phase-shift": {
+    "base_mva": 100,
+    "buses": [
+      {
+        "id": "H",
+        "type": "REF",
+        "p_load_mw": 0,
+        "q_load_mvar": 0,
+        "source_online": true,
+        "vm_set_pu": 1.0,
+        "va_set_deg": 0.0
+      },
+      {
+        "id": "L",
+        "type": "PQ",
+        "p_load_mw": 50,
+        "q_load_mvar": 10
+      }
+    ],
+    "branches": [
+      {
+        "id": "T",
+        "from_bus": "H",
+        "to_bus": "L",
+        "r_pu": 0.01,
+        "x_pu": 0.12,
+        "tap_ratio": 1.05,
+        "shift_deg": 30,
+        "in_service": true
+      }
+    ]
+  }
+}

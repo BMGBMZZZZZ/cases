@@ -11,7 +11,9 @@ from pathlib import Path, PurePosixPath
 ROOT = Path(__file__).resolve().parents[1]
 LOCK = ROOT / "catalog" / "sha256.json"
 MODES = {"bundled", "generator", "reference", "local-import"}
-STUDIES = {"power-flow", "optimal-power-flow", "short-circuit", "energy-balance", "dispatch", "topology", "state-estimation"}
+SCHEMA = json.loads((ROOT / "catalog" / "schema.json").read_text(encoding="utf-8"))
+CASE_FIELDS = SCHEMA["properties"]["cases"]["items"]["properties"]
+STUDIES = set(CASE_FIELDS["studies"]["items"]["enum"])
 FIELDS = {"id", "collection", "title", "studies", "delivery", "format", "entry"}
 
 
