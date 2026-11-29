@@ -1,0 +1,11 @@
+case_id,warmup_h,evaluation_h,demand_served_pct,grid_import_over_demand_pct,available_pv_used_pct,unserved_demand_pct
+S0_Base_Y1,0,8760,100.00,8.91,70.84,0.00
+S1_Cloudy_Week,72,168,100.00,67.24,100.00,0.00
+S2_ClearSky_LightLoad,72,168,100.00,0.91,65.80,0.00
+S3_Horizon_Heavy,0,8760,99.28,19.31,82.06,0.72
+S4_Fault_Injection,0,8760,100.00,9.02,70.81,0.00
+S5_PV_Aging,0,8760,100.00,10.17,73.86,0.00
+S6_Load_Growth,0,8760,99.35,17.95,79.01,0.65
+S7_Import_30MW,0,8760,100.00,20.03,82.06,0.00
+S1_S0_Reference,72,168,100.00,16.74,88.67,0.00
+S2_S0_Reference,72,168,100.00,14.87,93.60,0.00

@@ -1,0 +1,705 @@
+{
+  "version": 1,
+  "format": "tar.xz",
+  "archives": [
+    {
+      "file": "p1-inputs.tar.xz",
+      "bytes": 477444,
+      "sha256": "674ec2815ce83c8a27cbf64c89c976560fe700b5d00af8317d4861b82200b3e9",
+      "members": [
+        {
+          "path": "phase1/inputs/S0_Base_Y1.json",
+          "bytes": 1507467,
+          "sha256": "41feb4f1828e4509e6d8ad4273623cccf3714c746a5639fc018d70fb7a5db966"
+        },
+        {
+          "path": "phase1/inputs/S1_Cloudy_Week.json",
+          "bytes": 44469,
+          "sha256": "f0767131132878d4dc47ba76b6fda6528ef50735d4a3fd17c3fc389f70c872d5"
+        },
+        {
+          "path": "phase1/inputs/S1_S0_Reference.json",
+          "bytes": 81314,
+          "sha256": "05dd7c65046daa1ae5d71aced084cedd7bc7b9613ee358ef3289b9775472a1a3"
+        },
+        {
+          "path": "phase1/inputs/S2_ClearSky_LightLoad.json",
+          "bytes": 46547,
+          "sha256": "3e254b30fac59335b2777615d0d07ff06cd5c9043f91eb223daa7109ef0a3cb0"
+        },
+        {
+          "path": "phase1/inputs/S2_S0_Reference.json",
+          "bytes": 80984,
+          "sha256": "bf263b07a41ef6693bc306dca3b0ef7f71e325f31ce0eb2189d630cccd25d84d"
+        },
+        {
+          "path": "phase1/inputs/S3_Horizon_Heavy.json",
+          "bytes": 1488388,
+          "sha256": "f9f93c271cd151499f3eddd39f7a969bc282bc3e3ffd300ee5f4c06c5a70aec5"
+        },
+        {
+          "path": "phase1/inputs/S4_Fault_Injection.json",
+          "bytes": 1508963,
+          "sha256": "15c175b623dc0d8911d42d195b01de112b82460a8f1cd264b92b10ee2e0e075b"
+        },
+        {
+          "path": "phase1/inputs/S5_PV_Aging.json",
+          "bytes": 2738800,
+          "sha256": "d690567f2a81cd161893634542f60c464f418ee8a3f6637974322d8585812955"
+        },
+        {
+          "path": "phase1/inputs/S6_Load_Growth.json",
+          "bytes": 2718721,
+          "sha256": "3520066c987c299a6421cd952ae50a2ebbace8d70ea553ddb275f994d1f6b6b4"
+        },
+        {
+          "path": "phase1/inputs/S7_Import_30MW.json",
+          "bytes": 2718306,
+          "sha256": "74e70d8ff6c9dc202e0ee2ae9db10efbdb8585d0337ae0a0b914e7d47d786e2b"
+        },
+        {
+          "path": "phase1/source/load/TR4_load_8760_v0_1.csv",
+          "bytes": 410749,
+          "sha256": "759b7bbdef54c46145f29c5f90aaf6265703c5a6addf5036f46e1328fd3ce766"
+        },
+        {
+          "path": "phase1/source/load/TR4_load_8760_v0_2.csv",
+          "bytes": 547227,
+          "sha256": "68d2781b2c7aa81da0f0411c2bb040fb8db0eed10be6286658ac986e54d7d9ed"
+        },
+        {
+          "path": "phase1/source/load/TR4_load_calendar_v0_2.json",
+          "bytes": 6398,
+          "sha256": "9fabe2f0adfce2ffe9766269a0a172e646e858785a77a6f6b1e86a1548d8eae0"
+        },
+        {
+          "path": "phase1/source/load/TR4_typical_day_v0_1.csv",
+          "bytes": 1016,
+          "sha256": "d1ae7475e98a5f1f91d292c217bc0847770c22910f25bd6c1757c4f08bd9c0fe"
+        },
+        {
+          "path": "phase1/source/pv/aged_power.csv",
+          "bytes": 255426,
+          "sha256": "986afe4e4630295320ec748a4551bf5a67c46d3b5bc7467e0a7ba295f1ecace6"
+        },
+        {
+          "path": "phase1/source/pv/baseline_power.csv",
+          "bytes": 255646,
+          "sha256": "d2dd8d8a32644a521970185823b48db9ac1e1101e095e042480371f64e2850ac"
+        }
+      ]
+    },
+    {
+      "file": "p1-reference.tar.xz",
+      "bytes": 25352,
+      "sha256": "1a2ef0ba2b6dd3956b3487baad3ede7fe61c60302b52c8f511b7e46e5e44f00d",
+      "members": [
+        {
+          "path": "phase1/reference/audit_details.json",
+          "bytes": 35474,
+          "sha256": "d1d0efab93d0dcdb425230cb8505c1085dd8fc7ae054f5af45942548b4c23189"
+        },
+        {
+          "path": "phase1/reference/comparison.csv",
+          "bytes": 21313,
+          "sha256": "d3a2bdefd783e209782d69b9a6daf9a86c065bb33f0c89c0a5ea94437223dab1"
+        },
+        {
+          "path": "phase1/reference/engine_identity.json",
+          "bytes": 1006,
+          "sha256": "e8684b64b5a440b58ac9974da68147bdbd62374b707ade46879f2d06dceb0ae9"
+        },
+        {
+          "path": "phase1/reference/historical/s3_s7_capacity_comparison.csv",
+          "bytes": 116301,
+          "sha256": "00594e3d80ec6124c7a2c4008b1cd30fffa2bbd31c92975cabd39edd3eb002de"
+        },
+        {
+          "path": "phase1/reference/historical/scenario_summary.csv",
+          "bytes": 5094,
+          "sha256": "989a35c9aead30bd99cca01c7cb225b4e4fbba5d03709215a61a1d5c709eaaed"
+        },
+        {
+          "path": "phase1/reference/historical/typical_sections.csv",
+          "bytes": 34137,
+          "sha256": "acbfd6cce50d4a193d324aaf55989467271a60814ced6df1f25d7215011c4595"
+        },
+        {
+          "path": "phase1/reference/input_provenance.json",
+          "bytes": 5833,
+          "sha256": "f1d185e56daaa5d23cc1ed4c7352467e279afcb0b4e0327a1ecc6f318c4d2234"
+        },
+        {
+          "path": "phase1/reference/verified_summary.csv",
+          "bytes": 6568,
+          "sha256": "d98c2826a47a6b880aaeb130b191fc36ca47047ae1636969c79ea2871df08a65"
+        }
+      ]
+    },
+    {
+      "file": "p1-s0.tar.xz",
+      "bytes": 1372156,
+      "sha256": "416646de36e56e9628079e20bf3eb6e0b89f711fd0f4e7c97f4d412b682b629b",
+      "members": [
+        {
+          "path": "phase1/cases/S0_Base_Y1/hourly.csv",
+          "bytes": 12989604,
+          "sha256": "96d933935f18746b111a486b6af915a2d4c7765f1f7a42da7bda08c904ba1ff8"
+        },
+        {
+          "path": "phase1/cases/S0_Base_Y1/intervals.json.gz",
+          "bytes": 914488,
+          "sha256": "ef56cbfd1aa62dcfa3a4ae6f0918823f7271f01aecda9b3c95644bd59d2ea787"
+        },
+        {
+          "path": "phase1/cases/S0_Base_Y1/summary.json",
+          "bytes": 6252,
+          "sha256": "55e0fb8e27e2ee037da449b213e3fae74a09e68e373dcc9769b4014df3295c95"
+        },
+        {
+          "path": "phase1/cases/S0_Base_Y1/transitions.json",
+          "bytes": 3,
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        }
+      ]
+    },
+    {
+      "file": "p1-s3.tar.xz",
+      "bytes": 1382332,
+      "sha256": "b94ee989e72a17fc31c5e131a31685b9b3094f238a28daee7feac43b9b6e7c8f",
+      "members": [
+        {
+          "path": "phase1/cases/S3_Horizon_Heavy/hourly.csv",
+          "bytes": 13259003,
+          "sha256": "1a2410cdd8b6fecf370356dd7e4d128589dafc5337dc3f0fe291c0920b688e83"
+        },
+        {
+          "path": "phase1/cases/S3_Horizon_Heavy/intervals.json.gz",
+          "bytes": 918413,
+          "sha256": "eeb1d27a5b4aee0292a0210d29e3cbd499209286d4414ffc3b89be59efdf9c82"
+        },
+        {
+          "path": "phase1/cases/S3_Horizon_Heavy/summary.json",
+          "bytes": 19288,
+          "sha256": "5ed8e2d0cdbd1c4bd1fa9b3182b9f63381f970dde23a8f6211cc92b13a12f32e"
+        },
+        {
+          "path": "phase1/cases/S3_Horizon_Heavy/transitions.json",
+          "bytes": 172881,
+          "sha256": "c2eb223a784416c2cf5fbf448d340c266fe46b6bab25c1897f9ae4e4a3d9ee85"
+        }
+      ]
+    },
+    {
+      "file": "p1-s4.tar.xz",
+      "bytes": 1378600,
+      "sha256": "99ddf6cf4c5ea9b3d5a7592edac0f97bd031bf5b7a04139a049dd76640781c7c",
+      "members": [
+        {
+          "path": "phase1/cases/S4_Fault_Injection/event_assembly.json",
+          "bytes": 9681,
+          "sha256": "18f95a97e4dba5e0e320a3e6a69c5d408c1105b298a701c2d559dd44da611779"
+        },
+        {
+          "path": "phase1/cases/S4_Fault_Injection/hourly.csv",
+          "bytes": 13061047,
+          "sha256": "c4c6d65a8a6b2f8802d48a988f0c69369489b7e9b2e9b32b4d0f3f48b84cbcf7"
+        },
+        {
+          "path": "phase1/cases/S4_Fault_Injection/intervals.json.gz",
+          "bytes": 915573,
+          "sha256": "fa366ebac81349e8c161ea8bb603b1fbb7224ccb73fd33833c305019daa50379"
+        },
+        {
+          "path": "phase1/cases/S4_Fault_Injection/summary.json",
+          "bytes": 7856,
+          "sha256": "769c69733523874e8ff9395ea9b2778ea4759667914b6c78415b46a142c94fcd"
+        },
+        {
+          "path": "phase1/cases/S4_Fault_Injection/transitions.json",
+          "bytes": 7401,
+          "sha256": "54bc552b7a7a68af2a69b85920297a61346d63d2e586788b0b14c28c49220629"
+        }
+      ]
+    },
+    {
+      "file": "p1-s5.tar.xz",
+      "bytes": 1371712,
+      "sha256": "69ea9e4751c086ec9e153bcd6204910ea30f7d9f13bb5b001000992211e33493",
+      "members": [
+        {
+          "path": "phase1/cases/S5_PV_Aging/hourly.csv",
+          "bytes": 13025095,
+          "sha256": "518f8caded2a7d0a3db41fb323912273cba8289de3a1affb7576c9bf548f8134"
+        },
+        {
+          "path": "phase1/cases/S5_PV_Aging/intervals.json.gz",
+          "bytes": 910449,
+          "sha256": "a759cc3892df31b53d8852b3ea58e4a4b094f7fd9940c483c5629b3fdd4b274a"
+        },
+        {
+          "path": "phase1/cases/S5_PV_Aging/summary.json",
+          "bytes": 6250,
+          "sha256": "14d4bf242268a7c96ce11a899b214d61a3402a21c8dc70364e68cab07a4b3806"
+        },
+        {
+          "path": "phase1/cases/S5_PV_Aging/transitions.json",
+          "bytes": 3,
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        }
+      ]
+    },
+    {
+      "file": "p1-s6.tar.xz",
+      "bytes": 1392064,
+      "sha256": "ae4d1d4a8bf99e112faa2a042f2769edcee743de2a0404b49dd1b9f778aafdea",
+      "members": [
+        {
+          "path": "phase1/cases/S6_Load_Growth/hourly.csv",
+          "bytes": 13222356,
+          "sha256": "93aeace629ac4a9c538d1bfcf1f153914cecaf8fefc6e0747cd4f14c4808a2f0"
+        },
+        {
+          "path": "phase1/cases/S6_Load_Growth/intervals.json.gz",
+          "bytes": 926308,
+          "sha256": "b048028599ad1ff4ba3ce0d9af0b5a2bbf4a9cc1ab3ecec971f9729e7714061f"
+        },
+        {
+          "path": "phase1/cases/S6_Load_Growth/summary.json",
+          "bytes": 18905,
+          "sha256": "40ec76a1dd8a673f47742962f97ca854143cfe83e3c0dbf81937782655fd93e7"
+        },
+        {
+          "path": "phase1/cases/S6_Load_Growth/transitions.json",
+          "bytes": 167549,
+          "sha256": "8e9bf7216a7f3649d565eda73d764cc09fa47e4b25b5792fcf1d3b4d751562b8"
+        }
+      ]
+    },
+    {
+      "file": "p1-s7.tar.xz",
+      "bytes": 1367380,
+      "sha256": "d173f944495b28dc2b623dbf1bd46b5071a906e43800d5996e254683d60bbd08",
+      "members": [
+        {
+          "path": "phase1/cases/S7_Import_30MW/hourly.csv",
+          "bytes": 13237193,
+          "sha256": "7189e298cc9b9abefb64666c1d6a2c5db646557aa49928dcd2742cd140dd868a"
+        },
+        {
+          "path": "phase1/cases/S7_Import_30MW/intervals.json.gz",
+          "bytes": 912295,
+          "sha256": "99d1ee14f81136310af1f5191d8da7c1980ef1985b296381a02e82b4f9f21297"
+        },
+        {
+          "path": "phase1/cases/S7_Import_30MW/summary.json",
+          "bytes": 6247,
+          "sha256": "0bed2e2cdfd566811eae56dc5de4f1d7903df2c6fcd69611e0130f16853d58d8"
+        },
+        {
+          "path": "phase1/cases/S7_Import_30MW/transitions.json",
+          "bytes": 3,
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        }
+      ]
+    },
+    {
+      "file": "p1-short-windows.tar.xz",
+      "bytes": 128904,
+      "sha256": "5bed9bc4e0cbdb0c4f3dfb489383b829968c18e44f9fc5c19812fe1e1c9dfa88",
+      "members": [
+        {
+          "path": "phase1/cases/S1_Cloudy_Week/hourly.csv",
+          "bytes": 251824,
+          "sha256": "a48cf6fc961bea7ddaec07503b8f67bd9aa34b6975f9e78bbe4cd4fdda00b81a"
+        },
+        {
+          "path": "phase1/cases/S1_Cloudy_Week/intervals.json.gz",
+          "bytes": 20644,
+          "sha256": "fadac880f7ee404a9bc8b2b5c8fdacab64298c96ac14764d5c26f234ea20d48f"
+        },
+        {
+          "path": "phase1/cases/S1_Cloudy_Week/summary.json",
+          "bytes": 6036,
+          "sha256": "e3e7a4f819ff82ce0b1fcd6272e8d32b804debd28d1da2c354aa1f79d26816d4"
+        },
+        {
+          "path": "phase1/cases/S1_Cloudy_Week/transitions.json",
+          "bytes": 3,
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        },
+        {
+          "path": "phase1/cases/S1_S0_Reference/hourly.csv",
+          "bytes": 254473,
+          "sha256": "5491734025ebb93ad1b5152a2ef6bb07e78b816b4f2006416f3114b2a6babab2"
+        },
+        {
+          "path": "phase1/cases/S1_S0_Reference/intervals.json.gz",
+          "bytes": 25251,
+          "sha256": "2e84a1450e90f275fc953cc092299b95cb153d4ac06722d7a933e1b0398f4d7a"
+        },
+        {
+          "path": "phase1/cases/S1_S0_Reference/summary.json",
+          "bytes": 6259,
+          "sha256": "8af992180016f13d4287e16d00dccb3fc3c175da503fbf4f4a5aa64233bdcd86"
+        },
+        {
+          "path": "phase1/cases/S1_S0_Reference/transitions.json",
+          "bytes": 3,
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        },
+        {
+          "path": "phase1/cases/S2_ClearSky_LightLoad/hourly.csv",
+          "bytes": 249807,
+          "sha256": "c6130f87125e8b0ed0077a24a19e35b002c3ac59924745fdd2d4ca010e8e56fb"
+        },
+        {
+          "path": "phase1/cases/S2_ClearSky_LightLoad/intervals.json.gz",
+          "bytes": 26281,
+          "sha256": "c2bd84733f0a716b0010599eaf50f2818f73bcf798a6c2c618788744b5e4bdfb"
+        },
+        {
+          "path": "phase1/cases/S2_ClearSky_LightLoad/summary.json",
+          "bytes": 6309,
+          "sha256": "7cc85b1b2e2b867a3673e4619083b23462a7057c62722e5a710398c4a457931d"
+        },
+        {
+          "path": "phase1/cases/S2_ClearSky_LightLoad/transitions.json",
+          "bytes": 3,
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        },
+        {
+          "path": "phase1/cases/S2_S0_Reference/hourly.csv",
+          "bytes": 256544,
+          "sha256": "56251b3912262d7b12387d70e430751bc4ddd3c7c4590c05c582864fd5ae01e2"
+        },
+        {
+          "path": "phase1/cases/S2_S0_Reference/intervals.json.gz",
+          "bytes": 26736,
+          "sha256": "d116abc3b185faf2b317f8f08d98247f1e90dbd035097b137903daf1e8fd4807"
+        },
+        {
+          "path": "phase1/cases/S2_S0_Reference/summary.json",
+          "bytes": 6271,
+          "sha256": "db8ea22989d6171704fd3d1c0f08609766e1a0aa18da4a7cf329ff2770a5d3a7"
+        },
+        {
+          "path": "phase1/cases/S2_S0_Reference/transitions.json",
+          "bytes": 3,
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        }
+      ]
+    },
+    {
+      "file": "p2-baseline.tar.xz",
+      "bytes": 217184,
+      "sha256": "0a7ff96ca38d66f97d36080e6be49ef43a6ffad81311a31bcfe0745f52a0e8c7",
+      "members": [
+        {
+          "path": "phase2/historical/mapped_inputs/cases.json",
+          "bytes": 1139787,
+          "sha256": "021195a8e4eac41d67e5534bbed52bb0e7d78a6bbb233682c90800b8c8ca213c"
+        },
+        {
+          "path": "phase2/historical/mapped_inputs/mapping_sources.json",
+          "bytes": 546094,
+          "sha256": "5b48dc6692bb339c56e6aff4c810ca679d23769e10c70c5a7f7562a6e97cd67b"
+        },
+        {
+          "path": "phase2/historical/n-1/n1_baseline_cases.csv",
+          "bytes": 5387,
+          "sha256": "89011a5d3702164adb8e782ded9cf6722f857aaf2e9d31b3a1ed06bf0fb37da9"
+        },
+        {
+          "path": "phase2/historical/n-1/n1_branch_results.csv",
+          "bytes": 1178415,
+          "sha256": "1ba399cb7460031266c13cb889db082a0a82bd78d9267d32b4da62747b90b585"
+        },
+        {
+          "path": "phase2/historical/n-1/n1_bus_results.csv",
+          "bytes": 488561,
+          "sha256": "e2eb4d75f7743edb364671f75fb82fe2a8828a1534aa3a28b68e343ff2bbc6c8"
+        },
+        {
+          "path": "phase2/historical/n-1/n1_incremental_lost_loads.csv",
+          "bytes": 29812,
+          "sha256": "fb16506e9f00f1f57f29a5cdc1766c6626c8168559f9f59bf11987beb34add5c"
+        },
+        {
+          "path": "phase2/historical/n-1/n1_outages.csv",
+          "bytes": 92508,
+          "sha256": "cf6f459dcf5362571d0d08789d396a442241e260939892771de382404109856a"
+        },
+        {
+          "path": "phase2/historical/n-1/n1_source_results.csv",
+          "bytes": 250152,
+          "sha256": "ba067364b61b78eab265fca833bbcf6ac3b782148bf70c496a389d029f9c8a56"
+        },
+        {
+          "path": "phase2/historical/power_flow/branches_results.csv",
+          "bytes": 297890,
+          "sha256": "f3e2e1216b6c72e44a53868531d73147ea7d611620723920bafee67b2e394755"
+        },
+        {
+          "path": "phase2/historical/power_flow/buses_results.csv",
+          "bytes": 99077,
+          "sha256": "fb659aa507714b10242ea7c6b0d0731954e890050808970c9c2ccd7b766e159f"
+        },
+        {
+          "path": "phase2/historical/power_flow/case_results.json",
+          "bytes": 1444543,
+          "sha256": "3c48df7103bf350e16f960ce2dfcb84b53b826d54572bc3986be85488430745b"
+        },
+        {
+          "path": "phase2/historical/power_flow/load_flow_summary.csv",
+          "bytes": 34754,
+          "sha256": "1109d425532b68d6c5f8c14235422ebe4a15317c8148caec01fd15e9c920376c"
+        },
+        {
+          "path": "phase2/historical/power_flow/loads_results.csv",
+          "bytes": 31119,
+          "sha256": "046c7becdaf0312aea4cc9e5e0edbc58046b660a718cef83c15be0ef2e34f393"
+        },
+        {
+          "path": "phase2/historical/power_flow/pcc_results.csv",
+          "bytes": 7921,
+          "sha256": "c1804caf49ca1d8747a2c699a67797f632da314ea0f112cfbe27311e03a52426"
+        },
+        {
+          "path": "phase2/historical/power_flow/s4_island_support.csv",
+          "bytes": 2857,
+          "sha256": "451b41743a6f7b57031656fc814433712e29983db21a4c206c620f7fa40025ef"
+        },
+        {
+          "path": "phase2/historical/power_flow/s7_pcc_margin.csv",
+          "bytes": 3657,
+          "sha256": "359581ad4373d7bb70caa77c382f78087c8fd2e408c9e5bfcc3137767072a060"
+        },
+        {
+          "path": "phase2/historical/power_flow/sources_results.csv",
+          "bytes": 52699,
+          "sha256": "5c62012654ba3011098656ac57c2d79bde5c336175ff2c445650ce1480d7e3d7"
+        },
+        {
+          "path": "phase2/historical/section_result_index.csv",
+          "bytes": 46092,
+          "sha256": "7a8b94992aa09dda2f9488b0dd18ab0ae6c6ad68177b69b913bda5fc6fa80cd0"
+        },
+        {
+          "path": "phase2/historical/short_circuit/external_grid_3ph.csv",
+          "bytes": 4722,
+          "sha256": "d0a284fa4c1a12cfb598af6522beb1ed8e65619b35cc9efe63805df86fc290a6"
+        },
+        {
+          "path": "phase2/historical/short_circuit/pcc_archive_comparison.csv",
+          "bytes": 595,
+          "sha256": "48a32cc7f1f399c9d9cc22aacdc5e91c154bdcc1d0b1447bd798474367d8edbf"
+        },
+        {
+          "path": "phase2/historical/short_circuit/short_circuit_case_matrix.csv",
+          "bytes": 37748,
+          "sha256": "118969c8e68eb15cc5a5be5532bcb2c7480c82841c85d3051a7826c986bea4c8"
+        },
+        {
+          "path": "phase2/historical/short_circuit/short_circuit_source_register.csv",
+          "bytes": 2673,
+          "sha256": "fb42978e05baabbe107b2faae04616ea07f9bcb9ee5b390c51d14c7bda92501d"
+        },
+        {
+          "path": "phase2/historical/short_circuit/short_circuit_verification.json",
+          "bytes": 845,
+          "sha256": "a4b863cb99035f83501578b62e83c0a1224288455196c6dd66768a53a9214c71"
+        }
+      ]
+    },
+    {
+      "file": "p2-inputs.tar.xz",
+      "bytes": 73064,
+      "sha256": "240f6d0355e042f4b78142b393c180c6b7a6200f42aad7e7fa2422bf610aecf9",
+      "members": [
+        {
+          "path": "phase2/mapped_inputs/cases.json",
+          "bytes": 1139549,
+          "sha256": "ae168c37f129a87b6acc763c89377740cfe60048979ffeed11c3bb7ebd4eb272"
+        },
+        {
+          "path": "phase2/mapped_inputs/load_allocations.csv",
+          "bytes": 62041,
+          "sha256": "827939eca309e2c98ffe56df068b63c3223dff5b2cf66592643560304199f7e3"
+        },
+        {
+          "path": "phase2/mapped_inputs/mapping_sources.json",
+          "bytes": 546441,
+          "sha256": "5fc671c5f7c4a5335bac6f91f986266e0e61aecd9002db7c63d0e042f257e0dc"
+        },
+        {
+          "path": "phase2/mapped_inputs/section_case_index.csv",
+          "bytes": 42243,
+          "sha256": "312be90cfe602be20910e374630712f199bc9898df47d736138c350958a83dc0"
+        },
+        {
+          "path": "phase2/mapped_inputs/source_placements.csv",
+          "bytes": 94992,
+          "sha256": "b185cdafbaa762954652df94848ba0e7d19f2bf36b5337717368590b944e2604"
+        },
+        {
+          "path": "phase2/mapped_inputs/v2_source_checks.csv",
+          "bytes": 19280,
+          "sha256": "7342182fa63293bc1f26a36d1885d8d816c6d192266be6df6a109d1ca08094da"
+        },
+        {
+          "path": "phase2/mapped_inputs/v2_source_manifest.json",
+          "bytes": 6101,
+          "sha256": "736ad67341f2710957518260644d5e03b02a0a5eb7c79238a1c1b23deff17a08"
+        },
+        {
+          "path": "phase2/models/C_island.json",
+          "bytes": 135249,
+          "sha256": "60aa93f69aff97f51aa064ce7e9967c1dd184f8b5e5f4bc895875cc9f18840ae"
+        },
+        {
+          "path": "phase2/models/C_mine_grid.json",
+          "bytes": 134988,
+          "sha256": "bda5e08c13a98f33437baae649e058e7aad755618a21d69fc8187e494c12ff40"
+        },
+        {
+          "path": "phase2/models/C_new_grid.json",
+          "bytes": 134848,
+          "sha256": "86e1b89dc42b3c747ed98352485b853ce75d5e5be45dc60a09e8fd104d4da6f2"
+        },
+        {
+          "path": "phase2/models/S7_peak_screening.json",
+          "bytes": 135403,
+          "sha256": "830cfe945f2c9fe42becc7547fd799d57f52486c644c6e01785e4370965751dd"
+        },
+        {
+          "path": "phase2/models/device_mapping.csv",
+          "bytes": 6183,
+          "sha256": "c5c70f23cc3ade607bb30217e9ee4a2017e0551e5c800f8ebb8dab2f64034061"
+        },
+        {
+          "path": "phase2/reference/model_validation.json",
+          "bytes": 3905,
+          "sha256": "d4a2a5cb9cfa19a4f9e0c148420c9d8380b1d250e76ca8c11f4faa314e818dcd"
+        },
+        {
+          "path": "phase2/topology/scenario_template.json",
+          "bytes": 1045,
+          "sha256": "1968e3696ee87f5ff553b437c839e2a3d351fd3205ff9480bf01d8449512095f"
+        },
+        {
+          "path": "phase2/topology/scenarios/C_island.json",
+          "bytes": 294,
+          "sha256": "aaca7225bafa4004c60417c33319e7819f38093ed370e7b3ceb77782c9d73db6"
+        },
+        {
+          "path": "phase2/topology/scenarios/C_mine_grid.json",
+          "bytes": 191,
+          "sha256": "3a1f72f2c2ab3a521a15f8b80e1fbcfe2bdf9a5763ea6400129f3ddd0549a58d"
+        },
+        {
+          "path": "phase2/topology/scenarios/C_new_grid.json",
+          "bytes": 190,
+          "sha256": "a7fab67b5a7657fe685458acc73944ce535bf307b88105f3f371452b124a1777"
+        },
+        {
+          "path": "phase2/topology/tr4_network.json",
+          "bytes": 82505,
+          "sha256": "0d8599c1ed8c9db695af08cc0d0982ef362e281164dc12575ffd50de0ba3c300"
+        },
+        {
+          "path": "phase2/topology/tr4_source_records.json",
+          "bytes": 113836,
+          "sha256": "c3fbdd35399eb644cb0aa37df547515e22909672bd924e602d203a981c9ab0d7"
+        },
+        {
+          "path": "phase2/topology/validation.json",
+          "bytes": 1479,
+          "sha256": "c6eb206c8184f6fc95f34b914c0ed8e0653c54493ab14e87295012b18b7944cd"
+        }
+      ]
+    },
+    {
+      "file": "p2-results.tar.xz",
+      "bytes": 88768,
+      "sha256": "49d85d75a7edcd3f6b7e5a2a6a6aadaca4c026afa4ac0b1b7da3472f33dd2786",
+      "members": [
+        {
+          "path": "phase2/independent_verification.json",
+          "bytes": 1749,
+          "sha256": "da161bbd47ebc7a1b1ad8729a60936441239999a87e337f8cf80cd2a1024cabd"
+        },
+        {
+          "path": "phase2/power_flow/branches_results.csv",
+          "bytes": 295176,
+          "sha256": "1f22ba6183919303c41027d1551c563c0478897d3360e01707bd9f6a6e6b94a3"
+        },
+        {
+          "path": "phase2/power_flow/buses_results.csv",
+          "bytes": 99299,
+          "sha256": "3da562936b2a4aa2f4a5e76e0ce4fdb0c1e0aa00fe8767f555fdb6036e98b789"
+        },
+        {
+          "path": "phase2/power_flow/case_results.json",
+          "bytes": 1360393,
+          "sha256": "353e8890a0cdca9b5f8c3565282f7857b0920aa9e9ced986df192c485968cefd"
+        },
+        {
+          "path": "phase2/power_flow/historical_comparison.csv",
+          "bytes": 11420,
+          "sha256": "912f9294d7dfb615be490460a4b3e994cd815f4580e7b7cf767dc5e5b276d864"
+        },
+        {
+          "path": "phase2/power_flow/load_flow_summary.csv",
+          "bytes": 42501,
+          "sha256": "0d1cedabde707842fcf5a6d2fafe51464bfd2f1ff9bdc7bbc046be345c7d8dff"
+        },
+        {
+          "path": "phase2/power_flow/loads_results.csv",
+          "bytes": 31119,
+          "sha256": "046c7becdaf0312aea4cc9e5e0edbc58046b660a718cef83c15be0ef2e34f393"
+        },
+        {
+          "path": "phase2/power_flow/pcc_limit_screening.csv",
+          "bytes": 16087,
+          "sha256": "ba6354b4b1d8f70f91f5803b541bb738eb9de69293d435f67ea7e87ac84962b5"
+        },
+        {
+          "path": "phase2/power_flow/pcc_results.csv",
+          "bytes": 7942,
+          "sha256": "e79ac27968ded3379d4521febc9f937a05e4dcb4b296c9c6c8f60748b0ae9b8f"
+        },
+        {
+          "path": "phase2/power_flow/sources_results.csv",
+          "bytes": 52700,
+          "sha256": "ae2f37ef09ef81a6667b6eb4344e78b934b98c1e4805a65d65a7fdc09edd7388"
+        },
+        {
+          "path": "phase2/power_flow/verification.json",
+          "bytes": 2659,
+          "sha256": "d72ab2bce252cb04d97958013720d0a79c5b7f4c7624f5d264e076b202166637"
+        },
+        {
+          "path": "phase2/short_circuit/candidate_raw_short_circuit.json",
+          "bytes": 33069,
+          "sha256": "ebebb9ff958f1f3906fc31f3a1079fded217e03089645a712b0230e79446c12a"
+        },
+        {
+          "path": "phase2/short_circuit/external_grid_3ph.csv",
+          "bytes": 9835,
+          "sha256": "f014264373391c48637f0891a68091e7ea74979a1be7e400e9b23427a8123344"
+        },
+        {
+          "path": "phase2/short_circuit/short_circuit_case_matrix.csv",
+          "bytes": 65431,
+          "sha256": "7e3c728c199f3479ca97a0e5696636eb250e7b4aca0e2e0cf9de127bd8a80326"
+        },
+        {
+          "path": "phase2/short_circuit/short_circuit_verification.json",
+          "bytes": 2838,
+          "sha256": "9e842fa1efcf0687dc4d7ec7d8dbd864635145b12811e72a2af2c5d2e69d6a2a"
+        }
+      ]
+    }
+  ]
+}

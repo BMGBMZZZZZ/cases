@@ -1,0 +1,672 @@
+{
+  "schema_version": 1,
+  "collections": {
+    "tr4": {
+      "title": "TR4 工程算例",
+      "guide": "projects/tr4/README.md",
+      "source": "EL-grid，阶段一 V2.0 历史复算和同批次阶段二 PowerSim 结果"
+    },
+    "ieee-cdf": {
+      "title": "IEEE 历史输电系统",
+      "guide": "public/ieee/transmission-sources/README.md",
+      "source": "University of Washington Power Systems Test Case Archive"
+    },
+    "pglib-opf": {
+      "title": "IEEE PES PGLib-OPF",
+      "guide": "public/ieee/pglib-opf/README.md",
+      "source": "IEEE PES Task Force，PGLib-OPF v23.07"
+    },
+    "ieee-feeders": {
+      "title": "IEEE PES 配电馈线",
+      "guide": "public/ieee-feeders/README.md",
+      "source": "IEEE PES 馈线，EPRI OpenDSS 实现，SVN r3364"
+    },
+    "matpower": {
+      "title": "MATPOWER 输配电算例",
+      "guide": "public/matpower/README.md",
+      "source": "MATPOWER 8.1，各模型作者和许可见分清单"
+    },
+    "pandapower": {
+      "title": "pandapower 教程与 CIGRE 配电网",
+      "guide": "public/pandapower/README.md",
+      "source": "pandapower 3.5.6，CIGRE TB 575 模型由官方函数构建"
+    },
+    "iec60909": {
+      "title": "IEC TR 60909-4 短路算例",
+      "guide": "public/iec60909/README.md",
+      "source": "IEC TR 60909-4:2021 第 2 版，独立软件回归使用 pandapower 3.5.6"
+    },
+    "rustpower": {
+      "title": "五母线转供",
+      "guide": "examples/rustpower-5bus/README.md",
+      "source": "EL-grid Rustpower M0 合成回归模型"
+    },
+    "microgrid-bridge": {
+      "title": "并网微电网失网桥接",
+      "guide": "examples/microgrid-bridge/README.md",
+      "source": "BMGBMZZZZZ/fsm-mg 固定版本"
+    }
+  },
+  "cases": [
+    {
+      "id": "tr4-batch-pf",
+      "collection": "tr4",
+      "title": "阶段二批量潮流",
+      "studies": [
+        "power-flow"
+      ],
+      "delivery": "bundled",
+      "format": "PowerSim / pandapower",
+      "entry": "projects/tr4/archives/p2-results.tar.xz",
+      "selector": "power flow"
+    },
+    {
+      "id": "tr4-batch-sc",
+      "collection": "tr4",
+      "title": "阶段二短路校核",
+      "studies": [
+        "short-circuit"
+      ],
+      "delivery": "bundled",
+      "format": "PowerSim / pandapower",
+      "entry": "projects/tr4/archives/p2-results.tar.xz",
+      "selector": "short circuit"
+    },
+    {
+      "id": "tr4-s0-base-y1",
+      "collection": "tr4",
+      "title": "首年基准",
+      "studies": [
+        "energy-balance",
+        "dispatch"
+      ],
+      "delivery": "bundled",
+      "format": "TR4 JSON + CSV",
+      "entry": "projects/tr4/archives/p1-inputs.tar.xz",
+      "selector": "S0_Base_Y1"
+    },
+    {
+      "id": "tr4-s1-cloudy-week",
+      "collection": "tr4",
+      "title": "连续阴雨周",
+      "studies": [
+        "energy-balance",
+        "dispatch"
+      ],
+      "delivery": "bundled",
+      "format": "TR4 JSON + CSV",
+      "entry": "projects/tr4/archives/p1-inputs.tar.xz",
+      "selector": "S1_Cloudy_Week"
+    },
+    {
+      "id": "tr4-s1-s0-reference",
+      "collection": "tr4",
+      "title": "阴雨周配对基准",
+      "studies": [
+        "energy-balance",
+        "dispatch"
+      ],
+      "delivery": "bundled",
+      "format": "TR4 JSON + CSV",
+      "entry": "projects/tr4/archives/p1-inputs.tar.xz",
+      "selector": "S1_S0_Reference"
+    },
+    {
+      "id": "tr4-s2-clearsky-lightload",
+      "collection": "tr4",
+      "title": "晴空轻载周",
+      "studies": [
+        "energy-balance",
+        "dispatch"
+      ],
+      "delivery": "bundled",
+      "format": "TR4 JSON + CSV",
+      "entry": "projects/tr4/archives/p1-inputs.tar.xz",
+      "selector": "S2_ClearSky_LightLoad"
+    },
+    {
+      "id": "tr4-s2-s0-reference",
+      "collection": "tr4",
+      "title": "晴空周配对基准",
+      "studies": [
+        "energy-balance",
+        "dispatch"
+      ],
+      "delivery": "bundled",
+      "format": "TR4 JSON + CSV",
+      "entry": "projects/tr4/archives/p1-inputs.tar.xz",
+      "selector": "S2_S0_Reference"
+    },
+    {
+      "id": "tr4-s3-horizon-heavy",
+      "collection": "tr4",
+      "title": "远景重载",
+      "studies": [
+        "energy-balance",
+        "dispatch"
+      ],
+      "delivery": "bundled",
+      "format": "TR4 JSON + CSV",
+      "entry": "projects/tr4/archives/p1-inputs.tar.xz",
+      "selector": "S3_Horizon_Heavy"
+    },
+    {
+      "id": "tr4-s4-fault-injection",
+      "collection": "tr4",
+      "title": "故障注入",
+      "studies": [
+        "energy-balance",
+        "dispatch"
+      ],
+      "delivery": "bundled",
+      "format": "TR4 JSON + CSV",
+      "entry": "projects/tr4/archives/p1-inputs.tar.xz",
+      "selector": "S4_Fault_Injection"
+    },
+    {
+      "id": "tr4-s5-pv-aging",
+      "collection": "tr4",
+      "title": "光伏衰减",
+      "studies": [
+        "energy-balance",
+        "dispatch"
+      ],
+      "delivery": "bundled",
+      "format": "TR4 JSON + CSV",
+      "entry": "projects/tr4/archives/p1-inputs.tar.xz",
+      "selector": "S5_PV_Aging"
+    },
+    {
+      "id": "tr4-s6-load-growth",
+      "collection": "tr4",
+      "title": "负荷增长",
+      "studies": [
+        "energy-balance",
+        "dispatch"
+      ],
+      "delivery": "bundled",
+      "format": "TR4 JSON + CSV",
+      "entry": "projects/tr4/archives/p1-inputs.tar.xz",
+      "selector": "S6_Load_Growth"
+    },
+    {
+      "id": "tr4-s7-import-30mw",
+      "collection": "tr4",
+      "title": "30 MW 购电上限",
+      "studies": [
+        "energy-balance",
+        "dispatch"
+      ],
+      "delivery": "bundled",
+      "format": "TR4 JSON + CSV",
+      "entry": "projects/tr4/archives/p1-inputs.tar.xz",
+      "selector": "S7_Import_30MW"
+    },
+    {
+      "id": "ieee-cdf-118",
+      "collection": "ieee-cdf",
+      "title": "IEEE 118 母线历史潮流",
+      "studies": [
+        "power-flow"
+      ],
+      "delivery": "reference",
+      "format": "IEEE CDF",
+      "entry": "public/ieee/transmission-sources/README.md",
+      "selector": "IEEE 118"
+    },
+    {
+      "id": "ieee-cdf-14",
+      "collection": "ieee-cdf",
+      "title": "IEEE 14 母线历史潮流",
+      "studies": [
+        "power-flow"
+      ],
+      "delivery": "reference",
+      "format": "IEEE CDF",
+      "entry": "public/ieee/transmission-sources/README.md",
+      "selector": "IEEE 14"
+    },
+    {
+      "id": "ieee-cdf-30",
+      "collection": "ieee-cdf",
+      "title": "IEEE 30 母线历史潮流",
+      "studies": [
+        "power-flow"
+      ],
+      "delivery": "reference",
+      "format": "IEEE CDF",
+      "entry": "public/ieee/transmission-sources/README.md",
+      "selector": "IEEE 30"
+    },
+    {
+      "id": "ieee-cdf-300",
+      "collection": "ieee-cdf",
+      "title": "IEEE 300 母线历史潮流",
+      "studies": [
+        "power-flow"
+      ],
+      "delivery": "reference",
+      "format": "IEEE CDF",
+      "entry": "public/ieee/transmission-sources/README.md",
+      "selector": "IEEE 300"
+    },
+    {
+      "id": "ieee-cdf-57",
+      "collection": "ieee-cdf",
+      "title": "IEEE 57 母线历史潮流",
+      "studies": [
+        "power-flow"
+      ],
+      "delivery": "reference",
+      "format": "IEEE CDF",
+      "entry": "public/ieee/transmission-sources/README.md",
+      "selector": "IEEE 57"
+    },
+    {
+      "id": "pglib-118",
+      "collection": "pglib-opf",
+      "title": "IEEE 118-bus, PGLib-OPF typical operations",
+      "studies": [
+        "optimal-power-flow"
+      ],
+      "delivery": "bundled",
+      "format": "MATPOWER v2",
+      "entry": "public/ieee/pglib-opf/pglib_opf_case118_ieee.m"
+    },
+    {
+      "id": "pglib-14",
+      "collection": "pglib-opf",
+      "title": "IEEE 14-bus, PGLib-OPF typical operations",
+      "studies": [
+        "optimal-power-flow"
+      ],
+      "delivery": "bundled",
+      "format": "MATPOWER v2",
+      "entry": "public/ieee/pglib-opf/pglib_opf_case14_ieee.m"
+    },
+    {
+      "id": "pglib-24",
+      "collection": "pglib-opf",
+      "title": "IEEE RTS-24 (1979), PGLib-OPF typical operations",
+      "studies": [
+        "optimal-power-flow"
+      ],
+      "delivery": "bundled",
+      "format": "MATPOWER v2",
+      "entry": "public/ieee/pglib-opf/pglib_opf_case24_ieee_rts.m"
+    },
+    {
+      "id": "pglib-30",
+      "collection": "pglib-opf",
+      "title": "IEEE 30-bus, PGLib-OPF typical operations",
+      "studies": [
+        "optimal-power-flow"
+      ],
+      "delivery": "bundled",
+      "format": "MATPOWER v2",
+      "entry": "public/ieee/pglib-opf/pglib_opf_case30_ieee.m"
+    },
+    {
+      "id": "pglib-300",
+      "collection": "pglib-opf",
+      "title": "IEEE 300-bus, PGLib-OPF typical operations",
+      "studies": [
+        "optimal-power-flow"
+      ],
+      "delivery": "bundled",
+      "format": "MATPOWER v2",
+      "entry": "public/ieee/pglib-opf/pglib_opf_case300_ieee.m"
+    },
+    {
+      "id": "pglib-57",
+      "collection": "pglib-opf",
+      "title": "IEEE 57-bus, PGLib-OPF typical operations",
+      "studies": [
+        "optimal-power-flow"
+      ],
+      "delivery": "bundled",
+      "format": "MATPOWER v2",
+      "entry": "public/ieee/pglib-opf/pglib_opf_case57_ieee.m"
+    },
+    {
+      "id": "ieee-123-node",
+      "collection": "ieee-feeders",
+      "title": "IEEE 123 Node Test Feeder",
+      "studies": [
+        "power-flow"
+      ],
+      "delivery": "bundled",
+      "format": "OpenDSS",
+      "entry": "public/ieee-feeders/models/123Bus/IEEE123Master.dss"
+    },
+    {
+      "id": "ieee-13-node",
+      "collection": "ieee-feeders",
+      "title": "IEEE 13 Node Test Feeder",
+      "studies": [
+        "power-flow"
+      ],
+      "delivery": "bundled",
+      "format": "OpenDSS",
+      "entry": "public/ieee-feeders/models/13Bus/IEEE13Nodeckt.dss"
+    },
+    {
+      "id": "ieee-34-node",
+      "collection": "ieee-feeders",
+      "title": "IEEE 34 Node Test Feeder (Mod 1)",
+      "studies": [
+        "power-flow"
+      ],
+      "delivery": "bundled",
+      "format": "OpenDSS",
+      "entry": "public/ieee-feeders/models/34Bus/ieee34Mod1.dss"
+    },
+    {
+      "id": "ieee-37-node",
+      "collection": "ieee-feeders",
+      "title": "IEEE 37 Node Test Feeder",
+      "studies": [
+        "power-flow"
+      ],
+      "delivery": "bundled",
+      "format": "OpenDSS",
+      "entry": "public/ieee-feeders/models/37Bus/ieee37.dss"
+    },
+    {
+      "id": "mp-case-activsg200",
+      "collection": "matpower",
+      "title": "ACTIVSg200 synthetic Illinois system",
+      "studies": [
+        "power-flow"
+      ],
+      "delivery": "bundled",
+      "format": "MATPOWER v2",
+      "entry": "public/matpower/data/case_ACTIVSg200.m"
+    },
+    {
+      "id": "mp-case-activsg2000",
+      "collection": "matpower",
+      "title": "ACTIVSg2000 synthetic Texas system",
+      "studies": [
+        "power-flow"
+      ],
+      "delivery": "bundled",
+      "format": "MATPOWER v2",
+      "entry": "public/matpower/data/case_ACTIVSg2000.m"
+    },
+    {
+      "id": "mp-case-ieee30",
+      "collection": "matpower",
+      "title": "IEEE 30-bus, MATPOWER CDF conversion",
+      "studies": [
+        "power-flow"
+      ],
+      "delivery": "reference",
+      "format": "MATPOWER v2",
+      "entry": "public/matpower/fetch_classic.py",
+      "selector": "case_ieee30"
+    },
+    {
+      "id": "mp-case118",
+      "collection": "matpower",
+      "title": "IEEE 118-bus, MATPOWER CDF conversion",
+      "studies": [
+        "power-flow"
+      ],
+      "delivery": "reference",
+      "format": "MATPOWER v2",
+      "entry": "public/matpower/fetch_classic.py",
+      "selector": "case118"
+    },
+    {
+      "id": "mp-case14",
+      "collection": "matpower",
+      "title": "IEEE 14-bus, MATPOWER CDF conversion",
+      "studies": [
+        "power-flow"
+      ],
+      "delivery": "reference",
+      "format": "MATPOWER v2",
+      "entry": "public/matpower/fetch_classic.py",
+      "selector": "case14"
+    },
+    {
+      "id": "mp-case30",
+      "collection": "matpower",
+      "title": "30-bus Alsac–Stott-based modified OPF case",
+      "studies": [
+        "power-flow"
+      ],
+      "delivery": "reference",
+      "format": "MATPOWER v2",
+      "entry": "public/matpower/fetch_classic.py",
+      "selector": "case30"
+    },
+    {
+      "id": "mp-case300",
+      "collection": "matpower",
+      "title": "IEEE 300-bus, MATPOWER CDF conversion",
+      "studies": [
+        "power-flow"
+      ],
+      "delivery": "reference",
+      "format": "MATPOWER v2",
+      "entry": "public/matpower/fetch_classic.py",
+      "selector": "case300"
+    },
+    {
+      "id": "mp-case33bw",
+      "collection": "matpower",
+      "title": "Baran–Wu radial distribution system",
+      "studies": [
+        "power-flow"
+      ],
+      "delivery": "reference",
+      "format": "MATPOWER v2",
+      "entry": "public/matpower/fetch_classic.py",
+      "selector": "case33bw"
+    },
+    {
+      "id": "mp-case39",
+      "collection": "matpower",
+      "title": "New England 39-bus system",
+      "studies": [
+        "power-flow"
+      ],
+      "delivery": "reference",
+      "format": "MATPOWER v2",
+      "entry": "public/matpower/fetch_classic.py",
+      "selector": "case39"
+    },
+    {
+      "id": "mp-case57",
+      "collection": "matpower",
+      "title": "IEEE 57-bus, MATPOWER CDF conversion",
+      "studies": [
+        "power-flow"
+      ],
+      "delivery": "reference",
+      "format": "MATPOWER v2",
+      "entry": "public/matpower/fetch_classic.py",
+      "selector": "case57"
+    },
+    {
+      "id": "mp-case89pegase",
+      "collection": "matpower",
+      "title": "PEGASE 89 European transmission model",
+      "studies": [
+        "power-flow"
+      ],
+      "delivery": "bundled",
+      "format": "MATPOWER v2",
+      "entry": "public/matpower/data/case89pegase.m"
+    },
+    {
+      "id": "mp-case9",
+      "collection": "matpower",
+      "title": "WSCC 9-bus / three-machine teaching example",
+      "studies": [
+        "power-flow"
+      ],
+      "delivery": "reference",
+      "format": "MATPOWER v2",
+      "entry": "public/matpower/fetch_classic.py",
+      "selector": "case9"
+    },
+    {
+      "id": "pp-cigre-lv",
+      "collection": "pandapower",
+      "title": "cigre-lv",
+      "studies": [
+        "power-flow"
+      ],
+      "delivery": "generator",
+      "format": "pandapower network factory",
+      "entry": "public/pandapower/run_cases.py",
+      "selector": "cigre-lv"
+    },
+    {
+      "id": "pp-cigre-mv",
+      "collection": "pandapower",
+      "title": "cigre-mv",
+      "studies": [
+        "power-flow"
+      ],
+      "delivery": "generator",
+      "format": "pandapower network factory",
+      "entry": "public/pandapower/run_cases.py",
+      "selector": "cigre-mv"
+    },
+    {
+      "id": "pp-cigre-mv-pv-wind",
+      "collection": "pandapower",
+      "title": "cigre-mv-pv-wind",
+      "studies": [
+        "power-flow"
+      ],
+      "delivery": "generator",
+      "format": "pandapower network factory",
+      "entry": "public/pandapower/run_cases.py",
+      "selector": "cigre-mv-pv-wind"
+    },
+    {
+      "id": "pp-example-multivoltage",
+      "collection": "pandapower",
+      "title": "example-multivoltage",
+      "studies": [
+        "power-flow"
+      ],
+      "delivery": "bundled",
+      "format": "pandapower JSON",
+      "entry": "public/pandapower/models/example-multivoltage.json",
+      "selector": "example-multivoltage"
+    },
+    {
+      "id": "pp-example-simple",
+      "collection": "pandapower",
+      "title": "example-simple",
+      "studies": [
+        "power-flow"
+      ],
+      "delivery": "bundled",
+      "format": "pandapower JSON",
+      "entry": "public/pandapower/models/example-simple.json",
+      "selector": "example-simple"
+    },
+    {
+      "id": "iec-60909-4-ch5",
+      "collection": "iec60909",
+      "title": "IEC 第 5 章 · 低压系统",
+      "studies": [
+        "short-circuit"
+      ],
+      "delivery": "reference",
+      "format": "IEC technical report",
+      "entry": "public/iec60909/README.md",
+      "selector": "IEC TR 60909-4:2021, Clause 5"
+    },
+    {
+      "id": "iec-60909-4-ch6",
+      "collection": "iec60909",
+      "title": "IEC 第 6 章 · 含异步电动机的中压系统",
+      "studies": [
+        "short-circuit"
+      ],
+      "delivery": "reference",
+      "format": "IEC technical report",
+      "entry": "public/iec60909/README.md",
+      "selector": "IEC TR 60909-4:2021, Clause 6"
+    },
+    {
+      "id": "iec-60909-4-ch7",
+      "collection": "iec60909",
+      "title": "IEC 第 7 章 · 发电机组及厂用网络",
+      "studies": [
+        "short-circuit"
+      ],
+      "delivery": "reference",
+      "format": "IEC technical report",
+      "entry": "public/iec60909/README.md",
+      "selector": "IEC TR 60909-4:2021, Clause 7"
+    },
+    {
+      "id": "iec-60909-4-ch8",
+      "collection": "iec60909",
+      "title": "IEC 第 8 章 · 风电机组",
+      "studies": [
+        "short-circuit"
+      ],
+      "delivery": "reference",
+      "format": "IEC technical report",
+      "entry": "public/iec60909/README.md",
+      "selector": "IEC TR 60909-4:2021, Clause 8"
+    },
+    {
+      "id": "iec-60909-4-ch9",
+      "collection": "iec60909",
+      "title": "IEC 第 9 章 · 多电压等级高压试验网络",
+      "studies": [
+        "short-circuit"
+      ],
+      "delivery": "reference",
+      "format": "IEC technical report",
+      "entry": "public/iec60909/README.md",
+      "selector": "IEC TR 60909-4:2021, Clause 9"
+    },
+    {
+      "id": "pp-iec60909-4-regression",
+      "collection": "iec60909",
+      "title": "pandapower 短路回归",
+      "studies": [
+        "short-circuit"
+      ],
+      "delivery": "generator",
+      "format": "pytest + pandapower",
+      "entry": "public/iec60909/run_checks.py"
+    },
+    {
+      "id": "rustpower-5bus",
+      "collection": "rustpower",
+      "title": "五母线转供与雅可比矩阵",
+      "studies": [
+        "topology",
+        "power-flow"
+      ],
+      "delivery": "bundled",
+      "format": "JSON",
+      "entry": "examples/rustpower-5bus/case.json"
+    },
+    {
+      "id": "microgrid-bridge",
+      "collection": "microgrid-bridge",
+      "title": "15 分钟失网—储能—柴发回放",
+      "studies": [
+        "dispatch",
+        "energy-balance"
+      ],
+      "delivery": "bundled",
+      "format": "JSON",
+      "entry": "examples/microgrid-bridge/scenario.json"
+    }
+  ]
+}

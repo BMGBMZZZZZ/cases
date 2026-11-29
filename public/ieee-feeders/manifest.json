@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "family": "IEEE PES radial distribution test feeders",
+  "format": "OpenDSS",
+  "upstream": {
+    "benchmark_catalog": "https://cmte.ieee.org/pes-testfeeders/resources/",
+    "implementation": "https://opendss.epri.com/ExamplesDocsandTestCases.html",
+    "svn_url": "https://svn.code.sf.net/p/electricdss/code/trunk",
+    "svn_revision": 3364,
+    "git_mirror": "https://github.com/dss-extensions/electricdss-tst",
+    "commit": "2f65ebd3ea21546102fc96345fc0cee7bcf33537",
+    "branch": "opendss-official-svn",
+    "license": "BSD-3-Clause",
+    "license_file": "LICENSE-EPRI.txt"
+  },
+  "validation": {
+    "engine": "EPRI OpenDSS 11.0.0.1 (64-bit)",
+    "mode": "snapshot; upstream control settings; Compile followed by Solve",
+    "date": "2026-11-29"
+  },
+  "cases": [
+    {
+      "id": "ieee-13-node",
+      "title": "IEEE 13 Node Test Feeder",
+      "entrypoint": "models/13Bus/IEEE13Nodeckt.dss",
+      "nominal_case_nodes": 13,
+      "reference": {
+        "converged": true,
+        "buses": 16,
+        "electrical_nodes": 41,
+        "circuit_elements": 38,
+        "source_kw": 3567.05378,
+        "source_kvar": 1736.43951,
+        "loss_kw": 112.391709
+      }
+    },
+    {
+      "id": "ieee-34-node",
+      "title": "IEEE 34 Node Test Feeder (Mod 1)",
+      "entrypoint": "models/34Bus/ieee34Mod1.dss",
+      "nominal_case_nodes": 34,
+      "reference": {
+        "converged": true,
+        "buses": 37,
+        "electrical_nodes": 95,
+        "circuit_elements": 117,
+        "source_kw": 2047.03932,
+        "source_kvar": 283.27993,
+        "loss_kw": 273.507057
+      }
+    },
+    {
+      "id": "ieee-37-node",
+      "title": "IEEE 37 Node Test Feeder",
+      "entrypoint": "models/37Bus/ieee37.dss",
+      "nominal_case_nodes": 37,
+      "reference": {
+        "converged": true,
+        "buses": 39,
+        "electrical_nodes": 117,
+        "circuit_elements": 73,
+        "source_kw": 2588.35217,
+        "source_kvar": 1572.55526,
+        "loss_kw": 152.344783
+      }
+    },
+    {
+      "id": "ieee-123-node",
+      "title": "IEEE 123 Node Test Feeder",
+      "entrypoint": "models/123Bus/IEEE123Master.dss",
+      "nominal_case_nodes": 123,
+      "reference": {
+        "converged": true,
+        "buses": 132,
+        "electrical_nodes": 278,
+        "circuit_elements": 237,
+        "source_kw": 3615.24192,
+        "source_kvar": 1311.51499,
+        "loss_kw": 95.976865
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "models/13Bus/IEEE13Node_BusXY.csv",
+      "upstream_path": "Version8/Distrib/IEEETestCases/13Bus/IEEE13Node_BusXY.csv",
+      "git_blob_sha1": "26cd6f484e910e03ec196318f8692266421c9f2a"
+    },
+    {
+      "path": "models/13Bus/IEEE13Nodeckt.dss",
+      "upstream_path": "Version8/Distrib/IEEETestCases/13Bus/IEEE13Nodeckt.dss",
+      "git_blob_sha1": "c4070b8d332c7f0d982840aabfbf0089b6a79049"
+    },
+    {
+      "path": "models/13Bus/IEEELineCodes.dss",
+      "upstream_path": "Version8/Distrib/IEEETestCases/13Bus/IEEELineCodes.DSS",
+      "git_blob_sha1": "7ff5b2ebdf6fc6384fc93554d9f677ea13a17e7a"
+    },
+    {
+      "path": "models/34Bus/ieee34Mod1.dss",
+      "upstream_path": "Version8/Distrib/IEEETestCases/34Bus/ieee34Mod1.dss",
+      "git_blob_sha1": "1b181ce10d554023586a757ae853a7fc216d8f96"
+    },
+    {
+      "path": "models/34Bus/IEEELineCodes.dss",
+      "upstream_path": "Version8/Distrib/IEEETestCases/34Bus/IEEELineCodes.DSS",
+      "git_blob_sha1": "b6a46d345c58079004b365b0a3e258f7bd78678b"
+    },
+    {
+      "path": "models/34Bus/IEEE34_BusXY.csv",
+      "upstream_path": "Version8/Distrib/IEEETestCases/34Bus/IEEE34_BusXY.csv",
+      "git_blob_sha1": "da24689018a460a25c7d973fa56d92f2b33d951d"
+    },
+    {
+      "path": "models/37Bus/ieee37.dss",
+      "upstream_path": "Version8/Distrib/IEEETestCases/37Bus/ieee37.dss",
+      "git_blob_sha1": "938b6843f3e025f223194d32072503a017191bf8"
+    },
+    {
+      "path": "models/37Bus/IEEELineCodes.DSS",
+      "upstream_path": "Version8/Distrib/IEEETestCases/37Bus/IEEELineCodes.DSS",
+      "git_blob_sha1": "7ff5b2ebdf6fc6384fc93554d9f677ea13a17e7a"
+    },
+    {
+      "path": "models/37Bus/IEEE37_BusXY.csv",
+      "upstream_path": "Version8/Distrib/IEEETestCases/37Bus/IEEE37_BusXY.csv",
+      "git_blob_sha1": "48c6bc6bdb3ea8d3f4209c9a596bc6a4cf565fa1"
+    },
+    {
+      "path": "models/123Bus/IEEE123Master.dss",
+      "upstream_path": "Version8/Distrib/IEEETestCases/123Bus/IEEE123Master.dss",
+      "git_blob_sha1": "ed7befebac861b013e864265e6dfeb439fc6bddf"
+    },
+    {
+      "path": "models/123Bus/IEEE123Regulators.DSS",
+      "upstream_path": "Version8/Distrib/IEEETestCases/123Bus/IEEE123Regulators.DSS",
+      "git_blob_sha1": "f695011c017946feadcd0f5280f833d8d9680ac4"
+    },
+    {
+      "path": "models/123Bus/IEEE123Loads.DSS",
+      "upstream_path": "Version8/Distrib/IEEETestCases/123Bus/IEEE123Loads.DSS",
+      "git_blob_sha1": "452974187c8dcc05e387e1d83cf798db373ed1d7"
+    },
+    {
+      "path": "models/123Bus/IEEELineCodes.DSS",
+      "upstream_path": "Version8/Distrib/IEEETestCases/123Bus/IEEELineCodes.DSS",
+      "git_blob_sha1": "9488937af50c21fec2fee5d23e2b8d62fc6b607c"
+    },
+    {
+      "path": "models/123Bus/BusCoords.dat",
+      "upstream_path": "Version8/Distrib/IEEETestCases/123Bus/BusCoords.dat",
+      "git_blob_sha1": "1bced02d1de85454674d6b0a4a263ffd7bbbee5a"
+    },
+    {
+      "path": "LICENSE-EPRI.txt",
+      "upstream_path": "License.txt",
+      "git_blob_sha1": "897a2bf187e57f04a67c6015d7a7409c6ef7947b"
+    }
+  ]
+}

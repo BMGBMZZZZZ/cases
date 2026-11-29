@@ -1,0 +1,5 @@
+* -text
+# Keep byte-for-byte copies of upstream files and stable SHA-256 across platforms.
+*.png binary
+*.zip binary
+*.gz binary

@@ -1,0 +1,243 @@
+{
+  "version": 1,
+  "snapshot": "2026-11-25",
+  "files": [
+    {
+      "source": "阶段一/成果/TR4_阶段一_V2.0_复算/inputs/S0_Base_Y1.json",
+      "target": "phase1/inputs/S0_Base_Y1.json",
+      "bytes": 1507467,
+      "sha256": "41feb4f1828e4509e6d8ad4273623cccf3714c746a5639fc018d70fb7a5db966"
+    },
+    {
+      "source": "阶段一/成果/TR4_阶段一_V2.0_复算/inputs/S1_Cloudy_Week.json",
+      "target": "phase1/inputs/S1_Cloudy_Week.json",
+      "bytes": 44469,
+      "sha256": "f0767131132878d4dc47ba76b6fda6528ef50735d4a3fd17c3fc389f70c872d5"
+    },
+    {
+      "source": "阶段一/成果/TR4_阶段一_V2.0_复算/inputs/S2_ClearSky_LightLoad.json",
+      "target": "phase1/inputs/S2_ClearSky_LightLoad.json",
+      "bytes": 46547,
+      "sha256": "3e254b30fac59335b2777615d0d07ff06cd5c9043f91eb223daa7109ef0a3cb0"
+    },
+    {
+      "source": "阶段一/成果/TR4_阶段一_V2.0_复算/inputs/S3_Horizon_Heavy.json",
+      "target": "phase1/inputs/S3_Horizon_Heavy.json",
+      "bytes": 1488388,
+      "sha256": "f9f93c271cd151499f3eddd39f7a969bc282bc3e3ffd300ee5f4c06c5a70aec5"
+    },
+    {
+      "source": "阶段一/成果/TR4_阶段一_V2.0_复算/inputs/S4_Fault_Injection.json",
+      "target": "phase1/inputs/S4_Fault_Injection.json",
+      "bytes": 1508963,
+      "sha256": "15c175b623dc0d8911d42d195b01de112b82460a8f1cd264b92b10ee2e0e075b"
+    },
+    {
+      "source": "阶段一/成果/TR4_阶段一_V2.0_复算/inputs/S5_PV_Aging.json",
+      "target": "phase1/inputs/S5_PV_Aging.json",
+      "bytes": 2738800,
+      "sha256": "d690567f2a81cd161893634542f60c464f418ee8a3f6637974322d8585812955"
+    },
+    {
+      "source": "阶段一/成果/TR4_阶段一_V2.0_复算/inputs/S6_Load_Growth.json",
+      "target": "phase1/inputs/S6_Load_Growth.json",
+      "bytes": 2718721,
+      "sha256": "3520066c987c299a6421cd952ae50a2ebbace8d70ea553ddb275f994d1f6b6b4"
+    },
+    {
+      "source": "阶段一/成果/TR4_阶段一_V2.0_复算/inputs/S7_Import_30MW.json",
+      "target": "phase1/inputs/S7_Import_30MW.json",
+      "bytes": 2718306,
+      "sha256": "74e70d8ff6c9dc202e0ee2ae9db10efbdb8585d0337ae0a0b914e7d47d786e2b"
+    },
+    {
+      "source": "阶段一/成果/TR4_阶段一_V2.0_复算/inputs/S1_S0_Reference.json",
+      "target": "phase1/inputs/S1_S0_Reference.json",
+      "bytes": 81314,
+      "sha256": "05dd7c65046daa1ae5d71aced084cedd7bc7b9613ee358ef3289b9775472a1a3"
+    },
+    {
+      "source": "阶段一/成果/TR4_阶段一_V2.0_复算/inputs/S2_S0_Reference.json",
+      "target": "phase1/inputs/S2_S0_Reference.json",
+      "bytes": 80984,
+      "sha256": "bf263b07a41ef6693bc306dca3b0ef7f71e325f31ce0eb2189d630cccd25d84d"
+    },
+    {
+      "source": "阶段一/成果/TR4_阶段一_V2.0_复算/verified_summary.csv",
+      "target": "phase1/reference/verified_summary.csv",
+      "bytes": 6568,
+      "sha256": "d98c2826a47a6b880aaeb130b191fc36ca47047ae1636969c79ea2871df08a65"
+    },
+    {
+      "source": "阶段一/成果/TR4_阶段一_V2.0_复算/comparison.csv",
+      "target": "phase1/reference/comparison.csv",
+      "bytes": 21313,
+      "sha256": "d3a2bdefd783e209782d69b9a6daf9a86c065bb33f0c89c0a5ea94437223dab1"
+    },
+    {
+      "source": "阶段二/模型/pandapower/C_island.json",
+      "target": "phase2/models/C_island.json",
+      "bytes": 135249,
+      "sha256": "60aa93f69aff97f51aa064ce7e9967c1dd184f8b5e5f4bc895875cc9f18840ae"
+    },
+    {
+      "source": "阶段二/模型/pandapower/C_mine_grid.json",
+      "target": "phase2/models/C_mine_grid.json",
+      "bytes": 134988,
+      "sha256": "bda5e08c13a98f33437baae649e058e7aad755618a21d69fc8187e494c12ff40"
+    },
+    {
+      "source": "阶段二/模型/pandapower/C_new_grid.json",
+      "target": "phase2/models/C_new_grid.json",
+      "bytes": 134848,
+      "sha256": "86e1b89dc42b3c747ed98352485b853ce75d5e5be45dc60a09e8fd104d4da6f2"
+    },
+    {
+      "source": "阶段二/模型/pandapower/S7_peak_screening.json",
+      "target": "phase2/models/S7_peak_screening.json",
+      "bytes": 135403,
+      "sha256": "830cfe945f2c9fe42becc7547fd799d57f52486c644c6e01785e4370965751dd"
+    },
+    {
+      "source": "阶段二/模型/pandapower/validation.json",
+      "target": "phase2/reference/model_validation.json",
+      "bytes": 3905,
+      "sha256": "d4a2a5cb9cfa19a4f9e0c148420c9d8380b1d250e76ca8c11f4faa314e818dcd"
+    },
+    {
+      "source": "阶段一/输入/拓扑/TR4_structured_v2_C/tr4_network.json",
+      "target": "phase2/topology/tr4_network.json",
+      "bytes": 82505,
+      "sha256": "0d8599c1ed8c9db695af08cc0d0982ef362e281164dc12575ffd50de0ba3c300"
+    },
+    {
+      "source": "阶段二/结果/TR4_PowerSim_V2_Batch/mapped_inputs/cases.json",
+      "target": "phase2/mapped_inputs/cases.json",
+      "bytes": 1139549,
+      "sha256": "ae168c37f129a87b6acc763c89377740cfe60048979ffeed11c3bb7ebd4eb272"
+    },
+    {
+      "source": "阶段二/结果/TR4_PowerSim_V2_Batch/mapped_inputs/section_case_index.csv",
+      "target": "phase2/mapped_inputs/section_case_index.csv",
+      "bytes": 42243,
+      "sha256": "312be90cfe602be20910e374630712f199bc9898df47d736138c350958a83dc0"
+    },
+    {
+      "source": "阶段二/结果/TR4_PowerSim_V2_Batch/power_flow/load_flow_summary.csv",
+      "target": "phase2/power_flow/load_flow_summary.csv",
+      "bytes": 42501,
+      "sha256": "0d1cedabde707842fcf5a6d2fafe51464bfd2f1ff9bdc7bbc046be345c7d8dff"
+    },
+    {
+      "source": "阶段二/结果/TR4_PowerSim_V2_Batch/power_flow/buses_results.csv",
+      "target": "phase2/power_flow/buses_results.csv",
+      "bytes": 99299,
+      "sha256": "3da562936b2a4aa2f4a5e76e0ce4fdb0c1e0aa00fe8767f555fdb6036e98b789"
+    },
+    {
+      "source": "阶段二/结果/TR4_PowerSim_V2_Batch/short_circuit/short_circuit_case_matrix.csv",
+      "target": "phase2/short_circuit/short_circuit_case_matrix.csv",
+      "bytes": 65431,
+      "sha256": "7e3c728c199f3479ca97a0e5696636eb250e7b4aca0e2e0cf9de127bd8a80326"
+    },
+    {
+      "source": "阶段二/结果/TR4_PowerSim_V2_Batch/short_circuit/external_grid_3ph.csv",
+      "target": "phase2/short_circuit/external_grid_3ph.csv",
+      "bytes": 9835,
+      "sha256": "f014264373391c48637f0891a68091e7ea74979a1be7e400e9b23427a8123344"
+    },
+    {
+      "source": "阶段二/结果/TR4_PowerSim_V2_Batch/independent_verification.json",
+      "target": "phase2/independent_verification.json",
+      "bytes": 1749,
+      "sha256": "da161bbd47ebc7a1b1ad8729a60936441239999a87e337f8cf80cd2a1024cabd"
+    }
+  ],
+  "phase1_cases": [
+    {
+      "id": "S0_Base_Y1",
+      "input": "phase1/inputs/S0_Base_Y1.json",
+      "simulation_hours": 8760,
+      "warmup_hours": 0,
+      "statistics_hours": 8760
+    },
+    {
+      "id": "S1_Cloudy_Week",
+      "input": "phase1/inputs/S1_Cloudy_Week.json",
+      "simulation_hours": 240,
+      "warmup_hours": 72,
+      "statistics_hours": 168
+    },
+    {
+      "id": "S2_ClearSky_LightLoad",
+      "input": "phase1/inputs/S2_ClearSky_LightLoad.json",
+      "simulation_hours": 240,
+      "warmup_hours": 72,
+      "statistics_hours": 168
+    },
+    {
+      "id": "S3_Horizon_Heavy",
+      "input": "phase1/inputs/S3_Horizon_Heavy.json",
+      "simulation_hours": 8760,
+      "warmup_hours": 0,
+      "statistics_hours": 8760
+    },
+    {
+      "id": "S4_Fault_Injection",
+      "input": "phase1/inputs/S4_Fault_Injection.json",
+      "simulation_hours": 8760,
+      "warmup_hours": 0,
+      "statistics_hours": 8760
+    },
+    {
+      "id": "S5_PV_Aging",
+      "input": "phase1/inputs/S5_PV_Aging.json",
+      "simulation_hours": 8760,
+      "warmup_hours": 0,
+      "statistics_hours": 8760
+    },
+    {
+      "id": "S6_Load_Growth",
+      "input": "phase1/inputs/S6_Load_Growth.json",
+      "simulation_hours": 8760,
+      "warmup_hours": 0,
+      "statistics_hours": 8760
+    },
+    {
+      "id": "S7_Import_30MW",
+      "input": "phase1/inputs/S7_Import_30MW.json",
+      "simulation_hours": 8760,
+      "warmup_hours": 0,
+      "statistics_hours": 8760
+    },
+    {
+      "id": "S1_S0_Reference",
+      "input": "phase1/inputs/S1_S0_Reference.json",
+      "simulation_hours": 240,
+      "warmup_hours": 72,
+      "statistics_hours": 168
+    },
+    {
+      "id": "S2_S0_Reference",
+      "input": "phase1/inputs/S2_S0_Reference.json",
+      "simulation_hours": 240,
+      "warmup_hours": 72,
+      "statistics_hours": 168
+    }
+  ],
+  "engine": {
+    "local": "phase1_v2/engine/runner.cjs",
+    "sha256": "385113c88e993f86de3b59fc1390e5ce686b0c2239273e0e2dee07ff4ed06a6f",
+    "node_reference": "26.2.0"
+  },
+  "phase2_counts": {
+    "load_flow": {
+      "converged": 54,
+      "BLOCKED_CAPACITY": 8
+    },
+    "short_circuit": {
+      "screening_computed": 24,
+      "blocked_pending_parameters": 144
+    }
+  }
+}

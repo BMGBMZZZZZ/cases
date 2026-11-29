@@ -1,0 +1,6 @@
+data/
+local-data/
+.tr4-import-*/
+.tr4-run-*/
+runs/
+__pycache__/

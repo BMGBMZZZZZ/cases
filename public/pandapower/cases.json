@@ -1,0 +1,52 @@
+{
+  "upstream": "https://github.com/e2nIEE/pandapower",
+  "version": "3.5.6",
+  "git_commit": "fe517927858f8ffb8ef28db5a15f1a175f57dbbd",
+  "license": "BSD-3-Clause (pandapower software)",
+  "cases": [
+    {
+      "id": "example-simple",
+      "factory": "example_simple",
+      "kwargs": {},
+      "source": "pandapower/networks/create_examples.py",
+      "family": "tutorial",
+      "input": "models/example-simple.json"
+    },
+    {
+      "id": "example-multivoltage",
+      "factory": "example_multivoltage",
+      "kwargs": {},
+      "source": "pandapower/networks/create_examples.py",
+      "family": "tutorial",
+      "input": "models/example-multivoltage.json"
+    },
+    {
+      "id": "cigre-mv",
+      "factory": "create_cigre_network_mv",
+      "kwargs": {
+        "with_der": false
+      },
+      "source": "pandapower/networks/cigre_networks.py",
+      "family": "CIGRE TB 575",
+      "input": null
+    },
+    {
+      "id": "cigre-mv-pv-wind",
+      "factory": "create_cigre_network_mv",
+      "kwargs": {
+        "with_der": "pv_wind"
+      },
+      "source": "pandapower/networks/cigre_networks.py",
+      "family": "CIGRE TB 575",
+      "input": null
+    },
+    {
+      "id": "cigre-lv",
+      "factory": "create_cigre_network_lv",
+      "kwargs": {},
+      "source": "pandapower/networks/cigre_networks.py",
+      "family": "CIGRE TB 575",
+      "input": null
+    }
+  ]
+}

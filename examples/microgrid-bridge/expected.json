@@ -1,0 +1,13 @@
+{
+  "status": "completed",
+  "throughMin": 15,
+  "final_mode": "I",
+  "diesel_loaded_min": 12,
+  "totals": {
+    "gridMWh": 0.08,
+    "storageDischargeMWh": 0.19,
+    "dieselMWh": 0.03,
+    "servedMWh": 0.3,
+    "physicalENSMWh": 0
+  }
+}
