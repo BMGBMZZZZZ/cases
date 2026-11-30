@@ -110,6 +110,11 @@
       "title": "AIDC 供电与并网",
       "guide": "regression/aidc/README.md",
       "source": "原创 110/10 kV AIDC 变电站、大负荷暂降穿越与 GPU 负荷振荡算例，pandapower 3.5.6 交叉核对与 RK4 独立复算"
+    },
+    "microgrid-short-circuit": {
+      "title": "光储微电网不对称短路与开断校核",
+      "guide": "regression/microgrid-short-circuit/README.md",
+      "source": "原创 35/10/0.4 kV 微电网，GB/T 15544.1-2023 序网等效电压源法，pandapower 3.5.6 与 DSS-Extensions 相域交叉核对"
     }
   },
   "cases": [
@@ -1151,6 +1156,45 @@
       "format": "JSON",
       "entry": "regression/aidc/gpu-oscillation/case.json",
       "selector": "scenarios"
+    },
+    {
+      "id": "mgsc-max",
+      "collection": "microgrid-short-circuit",
+      "title": "最大方式：外网与发电机并列，经 Yd11、Dyn11 与低电阻接地的三相、两相、单相接地和两相接地故障",
+      "studies": [
+        "short-circuit",
+        "protection"
+      ],
+      "delivery": "bundled",
+      "format": "JSON",
+      "entry": "regression/microgrid-short-circuit/case.json",
+      "selector": "max"
+    },
+    {
+      "id": "mgsc-min",
+      "collection": "microgrid-short-circuit",
+      "title": "最小方式：电缆按 80 °C，发电机退出后 10 kV 无零序通路",
+      "studies": [
+        "short-circuit",
+        "protection"
+      ],
+      "delivery": "bundled",
+      "format": "JSON",
+      "entry": "regression/microgrid-short-circuit/case.json",
+      "selector": "min"
+    },
+    {
+      "id": "mgsc-breaker-duty",
+      "collection": "microgrid-short-circuit",
+      "title": "10 kV 开断与热稳定：μ、q、直流分量百分数、发电机出口断路器两侧故障",
+      "studies": [
+        "short-circuit",
+        "protection"
+      ],
+      "delivery": "bundled",
+      "format": "JSON",
+      "entry": "regression/microgrid-short-circuit/case.json",
+      "selector": "duty"
     }
   ]
 }

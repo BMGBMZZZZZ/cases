@@ -1,0 +1,31 @@
+{
+  "id": "microgrid-short-circuit",
+  "method": "GB/T 15544.1-2023 / IEC 60909-0:2016 equivalent voltage source; sequence networks with Z(2) = Z(1); impedances referred to the fault location with rated transformer ratios",
+  "frequency_hz": 50,
+  "nominal_kv": {"B35": 35.0, "B35F": 35.0, "B10": 10.0, "B04": 0.4},
+  "voltage_factor": {"mv": {"max": 1.10, "min": 1.00}, "lv": {"max": 1.05, "min": 0.95}},
+  "grid": {"bus": "B35", "s_sc_mva": {"max": 400.0, "min": 250.0}, "r_over_x": 0.15, "zero_sequence": "isolated"},
+  "earthing_transformer": {"bus": "B35", "z0_ohm": [1.0, 20.0], "neutral_resistance_ohm": 55.0},
+  "cable": {"from": "B35", "to": "B35F", "length_km": 4.0, "z1_ohm_per_km": [0.125, 0.110], "z0_ohm_per_km": [0.50, 0.35],
+            "end_temperature_c": 80.0, "alpha_per_k": 0.004},
+  "transformers": {
+    "TD": {"hv": "B35", "lv": "B10", "s_r_mva": 8.0, "u_hv_kv": 35.0, "u_lv_kv": 10.5, "uk_percent": 7.5, "ur_percent": 0.6,
+           "vector_group": "Yd11", "z0_over_z1": 1.0},
+    "TA": {"hv": "B35F", "lv": "B04", "s_r_mva": 1.25, "u_hv_kv": 35.0, "u_lv_kv": 0.4, "uk_percent": 6.0, "ur_percent": 0.96,
+           "vector_group": "Dyn11", "z0_over_z1": 1.0}
+  },
+  "generator": {"bus": "B10", "s_r_mva": 6.25, "u_r_kv": 10.5, "xdss_pu": 0.16, "x0_pu": 0.07, "r_over_x": 0.07, "t_a_s": 0.10,
+                "cos_phi_r": 0.8, "neutral_resistance_ohm": 30.0},
+  "motors": {"bus": "B10", "count": 2, "p_mw": 0.8, "u_r_kv": 10.0, "efficiency": 0.95, "cos_phi": 0.87,
+             "ilr_over_ir": 6.0, "r_over_x": 0.15, "pole_pairs": 1},
+  "cases": {
+    "max": {"grid": "max", "generator": true, "motors": true},
+    "min": {"grid": "min", "generator": false, "motors": false}
+  },
+  "faults": {"B35": ["k3", "k2", "k1", "k2e"], "B35F": ["k3", "k2", "k1", "k2e"], "B10": ["k3", "k2", "k1", "k2e"],
+             "B04": ["k3", "k2", "k1"]},
+  "duty": {"bus": "B10", "t_min_s": 0.05, "tk_s": 1.0, "standard_dc_time_constant_s": 0.045},
+  "transfer": {"fault_bus": "B04", "transformer": "TA", "case": "max"},
+  "tolerance": {"ka": 1e-9, "ohm": 1e-9, "ratio": 1e-9},
+  "external_tolerance": {"relative": 0.001, "ka": 0.0005, "ohm": 1e-6, "ratio": 0.001}
+}
