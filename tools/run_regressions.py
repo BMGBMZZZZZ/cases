@@ -29,6 +29,9 @@ SUITES = {
     "feeder-blobs": {"steps": [("python", "public/ieee-feeders/verify.py")]},
     "ibr-protection": {"steps": [("python", "regression/ibr-fault-protection/verify.py")]},
     "capacitor-resonance": {"steps": [("python", "regression/capacitor-resonance/verify.py")]},
+    "aidc-mv-2n": {"steps": [("python", "regression/aidc/mv-2n/verify.py")]},
+    "aidc-ride-through": {"steps": [("python", "regression/aidc/ride-through/verify.py")]},
+    "aidc-gpu-oscillation": {"steps": [("python", "regression/aidc/gpu-oscillation/verify.py")]},
     "tr4-archive": {"steps": [UNPACK_TR4]},
     "storage": {"needs": ("node",), "steps": [("python", "regression/storage-dispatch/verify.py")]},
     "tr4-phase1": {"needs": ("node", "network"), "offline": ("--highs-archive", "highs_archive"),
@@ -48,6 +51,8 @@ SUITES = {
         ("power-python", "regression/ibr-fault-protection/verify.py", "--pandapower")]},
     "capacitor-resonance-dss": {"needs": ("power",), "steps": [
         ("power-python", "regression/capacitor-resonance/verify.py", "--opendss")]},
+    "aidc-mv-2n-pandapower": {"needs": ("power",), "steps": [
+        ("power-python", "regression/aidc/mv-2n/verify.py", "--pandapower")]},
     "matpower-pglib-ac": {"needs": ("power",),
                           "steps": [("power-python", "verification/ac/check_matpower_ac.py", "public")]},
     "pandapower-networks": {"needs": ("power",), "steps": [("power-python", "public/pandapower/run_cases.py")]},
@@ -64,7 +69,7 @@ SUITES = {
                                  ("python", "regression/ieee13-phase/verify.py", "{output}")]},
 }
 DEFAULT = ("catalog", "ac-limits", "faults", "harmonics", "smib", "rustpower-5bus", "feeder-blobs",
-           "ibr-protection", "capacitor-resonance")
+           "ibr-protection", "capacitor-resonance", "aidc-mv-2n", "aidc-ride-through", "aidc-gpu-oscillation")
 
 
 def needs(name, args):

@@ -1,0 +1,63 @@
+{
+  "id": "aidc-gpu-oscillation",
+  "frequency_hz": 50,
+  "description": "Periodic AI-training power swings at an AIDC inside a local area that oscillates against the main grid; tie-line import, rotor angle and frequency response, square-wave harmonics and BESS compensation",
+  "area": {
+    "base_mva": 20000.0,
+    "inertia_h_s": 5.0,
+    "mode_hz": 0.5,
+    "damping_ratio": 0.05
+  },
+  "load": {
+    "mean_mw": 600.0,
+    "swing_amplitude_mw": 150.0
+  },
+  "bess": {
+    "response_time_constant_s": 0.05
+  },
+  "scenarios": {
+    "sine-resonant": {
+      "waveform": "sine",
+      "period_s": 2.0,
+      "bess": false
+    },
+    "sine-off-mode": {
+      "waveform": "sine",
+      "period_s": 5.0,
+      "bess": false
+    },
+    "square-third-harmonic": {
+      "waveform": "square",
+      "period_s": 6.0,
+      "bess": false
+    },
+    "sine-resonant-bess": {
+      "waveform": "sine",
+      "period_s": 2.0,
+      "bess": true
+    },
+    "square-third-harmonic-bess": {
+      "waveform": "square",
+      "period_s": 6.0,
+      "bess": true
+    }
+  },
+  "pcc": {
+    "voltage_kv": 220.0,
+    "short_circuit_mva": 6000.0,
+    "r_over_x": 0.1,
+    "cos_phi": 1.0
+  },
+  "integration": {
+    "step_s": 0.004,
+    "horizon_s": 150.0
+  },
+  "tolerance": {
+    "mw": 1e-06,
+    "deg": 1e-06,
+    "mhz": 1e-06,
+    "mj": 1e-06,
+    "ratio": 1e-08,
+    "percent": 1e-09
+  }
+}

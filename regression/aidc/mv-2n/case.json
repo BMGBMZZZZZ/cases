@@ -1,0 +1,42 @@
+{
+  "id": "aidc-mv-2n",
+  "frequency_hz": 50,
+  "description": "110/10 kV AIDC substation: two 110 kV sources, two main transformers, single 10 kV busbar in sections I and II with a normally open bus tie; A-side UPS on section I, B-side UPS on section II",
+  "hv_kv": 110.0,
+  "lv_kv": 10.0,
+  "voltage_factor_max": 1.10,
+  "sources": {"S1": {"s_sc_max_mva": 3000.0, "r_over_x": 0.1}, "S2": {"s_sc_max_mva": 3000.0, "r_over_x": 0.1}},
+  "transformer": {"s_r_mva": 63.0, "u_hv_kv": 110.0, "u_lv_kv": 10.5, "uk_percent": 16.0, "ur_percent": 0.35},
+  "load_sets": {
+    "design": {"it_mw": 20.0, "it_cos_phi": 0.98, "mech_mw": 7.0, "aux_mw": 1.0, "other_cos_phi": 0.90},
+    "expansion": {"it_mw": 25.0, "it_cos_phi": 0.98, "mech_mw": 8.75, "aux_mw": 1.0, "other_cos_phi": 0.90}
+  },
+  "power_flow_states": {
+    "normal": {"transformers": ["T1", "T2"], "bus_tie_closed": false},
+    "n-1": {"transformers": ["T2"], "bus_tie_closed": true}
+  },
+  "limits": {"loading_pu": 1.0, "voltage_pu": [0.93, 1.07]},
+  "motors": {"per_section": 2, "p_mw": 1.6, "u_r_kv": 10.0, "efficiency": 0.95, "cos_phi": 0.88,
+             "ilr_over_ir": 6.0, "r_over_x": 0.10},
+  "short_circuit_states": {
+    "normal": {"transformers": ["T1"], "bus_tie_closed": false, "motor_sections": ["I"]},
+    "bus-tie-parallel": {"transformers": ["T1", "T2"], "bus_tie_closed": true, "motor_sections": ["I", "II"]},
+    "n-1": {"transformers": ["T2"], "bus_tie_closed": true, "motor_sections": ["I", "II"]}
+  },
+  "switchgear": {"breaking_ka": 31.5, "making_ka": 78.75},
+  "transfer": {
+    "fault_clear_s": 0.10,
+    "upstream_reclose_dead_time_s": 1.0,
+    "residual_voltage_start_pu": 0.85,
+    "residual_time_constant_s": 0.8,
+    "undervoltage_pickup_pu": 0.30,
+    "residual_close_limit_pu": 0.25,
+    "ats_delay_s": {"coordinated": 2.0, "instant": 0.0},
+    "breaker_open_s": 0.06,
+    "breaker_close_s": 0.08,
+    "ups": {"section_it_mw": 20.0, "rating_mw": 24.0, "autonomy_s": 600.0, "walk_in_s": 10.0, "recharge_fraction": 0.10},
+    "chiller": {"ride_through_s": 0.5, "restart_s": 120.0},
+    "thermal_storage_s": 600.0
+  },
+  "tolerance": {"kv": 1e-9, "ka": 1e-9, "ohm": 1e-12, "ratio": 1e-9, "s": 1e-9, "mj": 1e-6, "mw": 1e-9}
+}

@@ -1,0 +1,153 @@
+{
+  "power_flow": {
+    "design/normal": {
+      "load_mva": [
+        28.0,
+        7.935750051382904
+      ],
+      "v_kv": 10.238682174166707,
+      "v_pu": 1.0238682174166707,
+      "v_angle_deg": -4.15509126279471,
+      "loading_pu": 0.47374023682985195,
+      "s_over_sr": 0.46195006838241126,
+      "loss_mw": 0.04948677354414872,
+      "voltage_ok": true,
+      "loading_ok": true
+    },
+    "design/n-1": {
+      "load_mva": [
+        56.0,
+        15.871500102765808
+      ],
+      "v_kv": 9.897820259277232,
+      "v_pu": 0.9897820259277232,
+      "v_angle_deg": -8.621332673558442,
+      "loading_pu": 0.9801098809546406,
+      "s_over_sr": 0.9239001367648225,
+      "loss_mw": 0.21181569101325473,
+      "voltage_ok": true,
+      "loading_ok": true
+    },
+    "expansion/normal": {
+      "load_mva": [
+        34.75,
+        9.798607038019167
+      ],
+      "v_kv": 10.166096862204677,
+      "v_pu": 1.0166096862204677,
+      "v_angle_deg": -5.196318576729793,
+      "loading_pu": 0.5919193686168751,
+      "s_over_sr": 0.5730961558070654,
+      "loss_mw": 0.0772562628371079,
+      "voltage_ok": true,
+      "loading_ok": true
+    },
+    "expansion/n-1": {
+      "load_mva": [
+        69.5,
+        19.597214076038334
+      ],
+      "v_kv": 9.699568858885414,
+      "v_pu": 0.9699568858885413,
+      "v_angle_deg": -10.944000418460757,
+      "loading_pu": 1.2407787858450576,
+      "s_over_sr": 1.1461923116141308,
+      "loss_mw": 0.33946680498639126,
+      "voltage_ok": true,
+      "loading_ok": false
+    }
+  },
+  "short_circuit": {
+    "elements": {
+      "source_ohm": {
+        "S1": [
+          0.004022437841423882,
+          0.04022437841423882
+        ],
+        "S2": [
+          0.004022437841423882,
+          0.04022437841423882
+        ]
+      },
+      "transformer_ohm": [
+        0.006124999999999999,
+        0.27993299979637987
+      ],
+      "k_t": 0.9534871377994937,
+      "motor_ohm": [
+        0.8665115531411987,
+        8.665115531411987
+      ]
+    },
+    "normal": {
+      "z_k_ohm": [
+        0.010490860087894079,
+        0.28688612431339683
+      ],
+      "ikss_ka": 22.12240478349524,
+      "ikss_without_motors_ka": 20.666944770417793,
+      "kappa": 1.8986645159945783,
+      "ip_ka": 59.401247574530025,
+      "breaking_ok": true,
+      "making_ok": true
+    },
+    "bus-tie-parallel": {
+      "z_k_ohm": [
+        0.005245430043947042,
+        0.14344306215669844
+      ],
+      "ikss_ka": 44.24480956699047,
+      "ikss_without_motors_ka": 41.333889540835585,
+      "kappa": 1.8986645159945783,
+      "ip_ka": 118.80249514906001,
+      "breaking_ok": false,
+      "making_ok": false
+    },
+    "n-1": {
+      "z_k_ohm": [
+        0.010893299890226173,
+        0.26913182080369635
+      ],
+      "ikss_ka": 23.578249051012175,
+      "ikss_without_motors_ka": 20.666944770417793,
+      "kappa": 1.8887929553494465,
+      "ip_ka": 62.981195898441804,
+      "breaking_ok": true,
+      "making_ok": true
+    }
+  },
+  "transfer": {
+    "coordinated": {
+      "undervoltage_detected_s": 0.933163099862529,
+      "residual_below_limit_s": 1.0790203452976925,
+      "incomer_open_s": 2.993163099862529,
+      "tie_closed_s": 3.073163099862529,
+      "isolated_s": 2.973163099862529,
+      "residual_check_binding": false,
+      "waits_for_upstream_reclose": true,
+      "ups_battery_mj": 161.46326199725058,
+      "ups_battery_fraction": 0.013455271833104215,
+      "chiller_trips": true,
+      "cooling_outage_s": 123.07316309986253,
+      "thermal_storage_ok": true,
+      "loading_with_recharge_pu": 1.020389338192325,
+      "recharge_loading_ok": false
+    },
+    "instant": {
+      "undervoltage_detected_s": 0.933163099862529,
+      "residual_below_limit_s": 1.0790203452976925,
+      "incomer_open_s": 0.9931630998625289,
+      "tie_closed_s": 1.1590203452976926,
+      "isolated_s": 1.0590203452976925,
+      "residual_check_binding": true,
+      "waits_for_upstream_reclose": false,
+      "ups_battery_mj": 123.18040690595384,
+      "ups_battery_fraction": 0.010265033908829487,
+      "chiller_trips": true,
+      "cooling_outage_s": 121.15902034529769,
+      "thermal_storage_ok": true,
+      "loading_with_recharge_pu": 1.020389338192325,
+      "recharge_loading_ok": false
+    }
+  }
+}

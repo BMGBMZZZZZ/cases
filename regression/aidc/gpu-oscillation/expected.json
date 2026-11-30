@@ -1,0 +1,66 @@
+{
+  "model": {
+    "synchronizing_coefficient_pu_per_rad": 0.3141592653589793,
+    "damping_pu": 3.141592653589793,
+    "resonant_amplification": 10.0
+  },
+  "scenarios": {
+    "sine-resonant": {
+      "import_amplitude_mw": 1500.0,
+      "amplification": 10.0,
+      "rotor_angle_amplitude_deg": 13.6783597917156,
+      "frequency_amplitude_mhz": 119.3662073189215,
+      "net_load_peak_mw": 150.0,
+      "bess_power_amplitude_mw": 0.0,
+      "bess_energy_swing_mj": 0.0
+    },
+    "sine-off-mode": {
+      "import_amplitude_mw": 178.36931030793528,
+      "amplification": 1.1891287353862352,
+      "rotor_angle_amplitude_deg": 1.6265330681280696,
+      "frequency_amplitude_mhz": 5.677671486280012,
+      "net_load_peak_mw": 150.0,
+      "bess_power_amplitude_mw": 0.0,
+      "bess_energy_swing_mj": 0.0
+    },
+    "square-third-harmonic": {
+      "import_amplitude_mw": 831.2932384532958,
+      "amplification": 5.541954923021972,
+      "rotor_angle_amplitude_deg": 7.580485338656406,
+      "frequency_amplitude_mhz": 58.79818087190163,
+      "net_load_peak_mw": 150.0,
+      "bess_power_amplitude_mw": 0.0,
+      "bess_energy_swing_mj": 0.0
+    },
+    "sine-resonant-bess": {
+      "import_amplitude_mw": 232.76532039986185,
+      "amplification": 1.5517688026657457,
+      "rotor_angle_amplitude_deg": 2.1225651996421795,
+      "frequency_amplitude_mhz": 18.5228756610034,
+      "net_load_peak_mw": 23.276532039986186,
+      "bess_power_amplitude_mw": 148.18300528802718,
+      "bess_energy_swing_mj": 94.33623109520796
+    },
+    "square-third-harmonic-bess": {
+      "import_amplitude_mw": 114.64264578849183,
+      "amplification": 0.7642843052566122,
+      "rotor_angle_amplitude_deg": 1.0454155710461337,
+      "frequency_amplitude_mhz": 9.129316429230142,
+      "net_load_peak_mw": 300.0,
+      "bess_power_amplitude_mw": 150.0,
+      "bess_energy_swing_mj": 439.60279229160085
+    }
+  },
+  "pcc": {
+    "voltage_low_load_kv": 217.7145080702258,
+    "voltage_high_load_kv": 215.4234940658977,
+    "change_percent": 1.0413700019673204,
+    "changes_per_hour": {
+      "sine-resonant": 3600.0,
+      "sine-off-mode": 1440.0,
+      "square-third-harmonic": 1200.0,
+      "sine-resonant-bess": 3600.0,
+      "square-third-harmonic-bess": 1200.0
+    }
+  }
+}

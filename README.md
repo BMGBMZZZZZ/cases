@@ -1,8 +1,8 @@
 # 电力系统算例库
 
-收录电力电量平衡、潮流、最优潮流、短路与保护灵敏度、状态估计、谐波和机电暂态算例。工程部分保留 TR4 两个阶段的输入、逐时轨迹、网架与结果。共 21 个集合、[81 条算例与工况记录](catalog/cases.json)。同一网络可以有多个独立工况。
+收录电力电量平衡、潮流、最优潮流、短路与保护灵敏度、状态估计、谐波、机电暂态及 AIDC 供电并网算例。工程部分保留 TR4 两个阶段的输入、逐时轨迹、网架与结果。共 22 个集合、[86 条算例与工况记录](catalog/cases.json)。同一网络可以有多个独立工况。
 
-**测试仿真引擎**可从[测试覆盖与复算](regression/README.md)进入。12 个回归集合覆盖无功限值、移相与分岛、N−1、优化不可行、储能触限、分相结果、故障端口、坏数据、谐波、暂态稳定、限流逆变器故障与保护灵敏度、电容器谐振与电抗率；最大交流潮流基准为 PEGASE 9,241 母线。全库 27 项可执行检查由 `tools/run_regressions.py` 统一调度，见[复算与体检](#复算与体检)。
+**测试仿真引擎**可从[测试覆盖与复算](regression/README.md)进入。13 个回归集合覆盖无功限值、移相与分岛、N−1、优化不可行、储能触限、分相结果、故障端口、坏数据、谐波、暂态稳定、限流逆变器故障与保护灵敏度、电容器谐振与电抗率，以及 AIDC 的中压 2N 转供、大负荷暂降穿越和 GPU 负荷振荡；最大交流潮流基准为 PEGASE 9,241 母线。全库 31 项可执行检查由 `tools/run_regressions.py` 统一调度，见[复算与体检](#复算与体检)。
 
 ## 工程与公开基准
 
@@ -35,14 +35,14 @@ TR4 的负荷按设计工况构造，光伏采用 PVsyst 典型气象年计算�
 
 ## 复算与体检
 
-`tools/run_regressions.py` 可从任意目录调度全库 27 项检查。某项失败时继续执行其余项，最后以非零退出码汇总。无参数时运行 9 项仅需 Python 3.10+ 标准库的快速检查；`--all` 运行全部，`--without` 按依赖排除，`--suite` 指定若干项，`--list` 列出每项的依赖和入口。
+`tools/run_regressions.py` 可从任意目录调度全库 31 项检查。某项失败时继续执行其余项，最后以非零退出码汇总。无参数时运行 12 项仅需 Python 3.10+ 标准库的快速检查；`--all` 运行全部，`--without` 按依赖排除，`--suite` 指定若干项，`--list` 列出每项的依赖和入口。
 
 | 依赖 | 检查项 | 内容 |
 | --- | --- | --- |
-| Python 3.10+ 标准库（默认） | `catalog` `ac-limits` `faults` `harmonics` `smib` `rustpower-5bus` `feeder-blobs` `ibr-protection` `capacitor-resonance` | 索引与 SHA-256 清单；交流限值与分岛；序网短路与保护端口；谐波相量；单机首摆；雅可比稀疏结构；IEEE 馈线上游文件；限流逆变器故障与保护灵敏度；电容器谐振与电抗率 |
+| Python 3.10+ 标准库（默认） | `catalog` `ac-limits` `faults` `harmonics` `smib` `rustpower-5bus` `feeder-blobs` `ibr-protection` `capacitor-resonance` `aidc-mv-2n` `aidc-ride-through` `aidc-gpu-oscillation` | 索引与 SHA-256 清单；交流限值与分岛；序网短路与保护端口；谐波相量；单机首摆；雅可比稀疏结构；IEEE 馈线上游文件；限流逆变器故障与保护灵敏度；电容器谐振与电抗率；AIDC 主接线、暂降穿越与负荷振荡 |
 | Python 标准库 | `tr4-archive` | 解包 TR4 全部 123 个成员并逐一校验，临时占用约 111 MB |
 | Node.js 22+ | `storage` `tr4-phase1` `microgrid-bridge` | 储能边界；TR4 阶段一 10 个工况重放，首次联网下载 HiGHS 或用 `--highs-archive` 指定本地包；失网桥接，用 `--fsm-mg` 指向固定版本的执行器检出 |
-| pandapower 3.5.6 环境 | `dc-contingency` `dispatch-opf` `state-estimation` `large-ac` `faults-pandapower` `ibr-protection-pandapower` `capacitor-resonance-dss` `matpower-pglib-ac` `pandapower-networks` `iec60909-4` `tr4-phase2` | 分布因子与 N−1；DC-OPF；状态估计；PEGASE 9,241 母线；序网短路、限流逆变器短路的交叉核对；电容器谐振的 DSS-Extensions 独立求解；MATPOWER 与 PGLib 交流复算；教程与 CIGRE 网络；IEC TR 60909-4 回归，联网读取上游测试文件或用 `--iec-source` 指定本地文件；TR4 阶段二潮流与短路 |
+| pandapower 3.5.6 环境 | `dc-contingency` `dispatch-opf` `state-estimation` `large-ac` `faults-pandapower` `ibr-protection-pandapower` `capacitor-resonance-dss` `aidc-mv-2n-pandapower` `matpower-pglib-ac` `pandapower-networks` `iec60909-4` `tr4-phase2` | 分布因子与 N−1；DC-OPF；状态估计；PEGASE 9,241 母线；序网短路、限流逆变器短路、AIDC 主接线潮流与短路的交叉核对；电容器谐振的 DSS-Extensions 独立求解；MATPOWER 与 PGLib 交流复算；教程与 CIGRE 网络；IEC TR 60909-4 回归，联网读取上游测试文件或用 `--iec-source` 指定本地文件；TR4 阶段二潮流与短路 |
 | ANDES 2.0.0 环境 | `kundur` | Kundur 双区域四机故障轨迹 |
 | Windows 与 EPRI OpenDSS COM | `harmonics-opendss` `ieee13-opendss` | OpenDSS 谐波与 IEEE 13 逐相复算 |
 
@@ -56,7 +56,7 @@ python -m venv .venv-andes
 python tools/run_regressions.py --all --without opendss --power-python .venv-power/bin/python --andes-python .venv-andes/bin/python --fsm-mg ../fsm-mg
 ```
 
-2026-11-30 在 Linux、Python 3.13.18、Node.js 22.23.5 和上述锁定环境下执行 `--all`：需要 Windows COM 的两项和需要 fsm-mg 检出的一项未运行，其余 24 项全部通过，耗时约 91 s，其中 TR4 两阶段复算各约 27～28 s。修改任何受控文件后，`catalog` 会因 SHA-256 不符而失败；确认改动后按下节刷新清单。
+2026-11-30 在 Linux、Python 3.13.18、Node.js 22.23.5 和上述锁定环境下执行 `--all`：需要 Windows COM 的两项和需要 fsm-mg 检出的一项未运行，其余 28 项全部通过，耗时约 99 s，其中 TR4 两阶段复算各约 25 s。修改任何受控文件后，`catalog` 会因 SHA-256 不符而失败；确认改动后按下节刷新清单。
 
 ## 索引、版本与引用
 

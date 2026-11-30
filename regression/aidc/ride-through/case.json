@@ -1,0 +1,132 @@
+{
+  "id": "aidc-ride-through",
+  "frequency_hz": 50,
+  "description": "Four 300 MW AIDC facilities see the same reclosing dip sequence; per-facility disturbance counters decide UPS ride-through or transfer to on-site generation; system frequency follows a low-order SFR model",
+  "system": {
+    "base_mw": 25000.0,
+    "inertia_h_s": 4.0,
+    "droop_r_pu": 0.05,
+    "damping_d_pu": 1.0,
+    "mechanical_gain_km": 0.95,
+    "hp_fraction_fh": 0.3,
+    "reheat_time_constant_s": 7.0
+  },
+  "dips": [
+    {
+      "start_s": 1.0,
+      "duration_s": 0.1,
+      "voltage_pu": 0.4
+    },
+    {
+      "start_s": 2.0,
+      "duration_s": 0.1,
+      "voltage_pu": 0.4
+    },
+    {
+      "start_s": 17.0,
+      "duration_s": 0.1,
+      "voltage_pu": 0.4
+    }
+  ],
+  "facility_rules": {
+    "disturbance_voltage_pu": 0.85,
+    "disturbance_min_duration_s": 0.02,
+    "count_window_s": 60.0
+  },
+  "scenarios": {
+    "as-built": {
+      "return_delay_s": 2.0,
+      "walk_in_s": 10.0,
+      "facilities": {
+        "F1": {
+          "p_mw": 300.0,
+          "transfer_after_count": 2
+        },
+        "F2": {
+          "p_mw": 300.0,
+          "transfer_after_count": 3
+        },
+        "F3": {
+          "p_mw": 300.0,
+          "transfer_after_count": null
+        },
+        "F4": {
+          "p_mw": 300.0,
+          "transfer_after_count": 1
+        }
+      }
+    },
+    "no-transfer": {
+      "return_delay_s": 2.0,
+      "walk_in_s": 10.0,
+      "facilities": {
+        "F1": {
+          "p_mw": 300.0,
+          "transfer_after_count": null
+        },
+        "F2": {
+          "p_mw": 300.0,
+          "transfer_after_count": null
+        },
+        "F3": {
+          "p_mw": 300.0,
+          "transfer_after_count": null
+        },
+        "F4": {
+          "p_mw": 300.0,
+          "transfer_after_count": null
+        }
+      }
+    },
+    "fast-return": {
+      "return_delay_s": 0.2,
+      "walk_in_s": 1.0,
+      "facilities": {
+        "F1": {
+          "p_mw": 300.0,
+          "transfer_after_count": null
+        },
+        "F2": {
+          "p_mw": 300.0,
+          "transfer_after_count": null
+        },
+        "F3": {
+          "p_mw": 300.0,
+          "transfer_after_count": null
+        },
+        "F4": {
+          "p_mw": 300.0,
+          "transfer_after_count": null
+        }
+      }
+    }
+  },
+  "horizon_s": 60.0,
+  "sample_times_s": [
+    0.5,
+    1.0,
+    1.5,
+    2.0,
+    3.0,
+    4.1,
+    6.0,
+    10.0,
+    14.1,
+    17.0,
+    18.0,
+    20.0,
+    30.0,
+    45.0,
+    60.0
+  ],
+  "limits": {
+    "frequency_deviation_hz": 0.2
+  },
+  "integration_step_s": 0.001,
+  "tolerance": {
+    "hz": 1e-09,
+    "s": 1e-06,
+    "mw": 1e-09,
+    "ratio": 1e-09
+  }
+}
