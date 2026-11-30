@@ -61,8 +61,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pypower", action="store_true", help="also compare pandapower/PYPOWER sensitivity routines")
     args = parser.parse_args()
-    c = json.loads((HERE / "case.json").read_text())
-    e = json.loads((HERE / "expected.json").read_text())
+    c = json.loads((HERE / "case.json").read_text(encoding="utf-8"))
+    e = json.loads((HERE / "expected.json").read_text(encoding="utf-8"))
     names, lines = c["buses"], c["branches"]
     ids = [line["id"] for line in lines]
     if ids != e["branch_order"]:

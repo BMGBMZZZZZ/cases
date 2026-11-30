@@ -24,8 +24,12 @@ python -m pip install -r solvers/tr4-phase2/requirements.txt
 python solvers/tr4-phase2/replay.py --output ../tr4-phase2-run
 ```
 
+建模函数调用 `pp.runpp` 时未指定潮流后端。pandapower 默认 `lightsim2grid="auto"`，环境中装有 lightsim2grid 时会自动改用该后端，因此依赖清单将其列为注释中的可选项。2026-11-30 分别在装与不装 lightsim2grid 1.3.1 的环境中复算，两者均通过；62 个断面汇总、1,296 行母线和 1,080 行支路结果的最大差值不超过 10⁻¹⁰，168 行短路矩阵一致。
+
 - **潮流。** [建模代码](tr4-phase2/build_pandapower.py)取自 EL-grid 方案 C 的 `build_pandapower.py`，设备建模、开关初态和源荷还原沿用原模型。[断面求解代码](tr4-phase2/power_flow.py)取自阶段二 `工程/power_flow.py`。入口读取 62 个映射工况，计算 54 个获准断面的平衡交流潮流，对照 PCC P/Q、负荷、损耗、电压、设备负载率等 9 项指标及各母线电压；其余 8 项保留超容量状态。输出工况、母线、支路、PCC、电源和负荷逐项结果。
 - **短路。** 读取历史 168 行工况矩阵，两种主供接线分别执行最大、最小外网等值。保留原线路电阻和温度，切除电机、储能及其他站内电源，核对六个 10/35 kV 母线的三相金属性短路 `ikss_ka`、峰值电流及短路容量，共 24 项。其余 144 行保留参数待核状态。在 `short_circuit_matrix.csv` 可按工况 ID 对照，在 `verification.json` 可查看本轮覆盖数。
 - **对照范围。** 发布的阶段二参考结果来自 PowerSim 候选工具。此处采用 pandapower 的公共求解接口和原工程的建模函数，执行相同冻结输入及复算容差。历史候选工具的界面、用户目录和本机配置没有运行依赖。
 
 两阶段均支持 `--data <解包后的阶段目录>`，分别指定包含 `inputs/` 或 `mapped_inputs/` 的目录。
+
+统一运行器的 `tr4-archive`、`tr4-phase1` 和 `tr4-phase2` 三项分别对应解包校验、阶段一全部 10 个工况和阶段二全部断面。每项先在临时目录完整解包，运行结束后删除，不改动 `projects/tr4/data/`。

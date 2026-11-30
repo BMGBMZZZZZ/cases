@@ -1,2 +1,4 @@
 pandapower==3.5.6
-lightsim2grid==1.3.1
+# Optional: pandapower's default lightsim2grid="auto" switches to this power-flow backend when it is
+# installed. The replay passes with and without it; results differ by at most 1e-10 (checked 2026-11-30).
+# lightsim2grid==1.3.1

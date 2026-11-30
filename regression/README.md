@@ -17,7 +17,7 @@
 
 ## 运行
 
-在仓库根目录运行以下命令。默认执行标准库可运行的交流小网、解析短路、谐波和单机首摆四组。某一组异常时，运行器继续检查其余已选组，并以非零退出码报告失败。
+在仓库根目录运行以下命令。默认执行 7 项仅需 Python 3.10+ 标准库的快速检查：本目录的交流小网、解析短路、谐波和单机首摆四组，以及索引指纹、五母线雅可比和馈线上游文件校验。某一项异常时，运行器继续检查其余已选项，并以非零退出码报告失败。全库 23 项检查的依赖分组见[仓库首页](../README.md#复算与体检)。
 
 ```sh
 python tools/run_regressions.py --list
@@ -25,7 +25,7 @@ python tools/run_regressions.py
 python tools/run_regressions.py --suite ac-limits storage dc-contingency
 ```
 
-完整回归还需要 Node.js 22+、含 pandapower 3.5.6 和 SciPy 的 Python、含 ANDES 2.0.0 的 Python，以及 Windows 上已注册 COM 的 EPRI OpenDSS。本机有多个 Python 环境时可以分别指定解释器。命令中的路径替换为对应环境。OpenDSS 所需的 PowerShell 也可以通过 `--powershell` 指定。
+本目录的完整回归还需要 Node.js 22+、[锁定版本的 pandapower 环境](../tools/requirements-power.txt)、[ANDES 2.0.0 环境](../tools/requirements-andes.txt)，以及 Windows 上已注册 COM 的 EPRI OpenDSS。本机有多个 Python 环境时可以分别指定解释器，命令中的路径替换为对应环境。OpenDSS 所需的 PowerShell 也可以通过 `--powershell` 指定；没有 OpenDSS 的机器加 `--without opendss`。未给出 `--fsm-mg` 时，`--all` 跳过仓库外执行器的 microgrid-bridge，并在汇总中注明。
 
 ```powershell
 python tools/run_regressions.py --all --power-python D:/envs/power/Scripts/python.exe --andes-python D:/envs/andes/Scripts/python.exe

@@ -25,6 +25,23 @@ OPF_REFERENCE = {
     "pglib_opf_case300_ieee": "5.6522e+05",
 }
 PF_CASES = ("case89pegase", "case_ACTIVSg200", "case_ACTIVSg2000")
+BASELINE = Path(__file__).resolve().parent / "ac_baseline.csv"
+# Same order as the solvers' own stopping criteria; mismatch residuals are checked by threshold only.
+VM_ATOL_PU = 1e-6
+OBJECTIVE_RTOL = 1e-6
+
+
+def baseline_differences(row, expected):
+    problems = []
+    if row["analysis"] != expected["analysis"] or int(row["buses"]) != int(expected["buses"]):
+        problems.append("analysis type or bus count differs")
+    for key in ("vmin_pu", "vmax_pu"):
+        if abs(float(row[key]) - float(expected[key])) > VM_ATOL_PU:
+            problems.append(f"{key} {row[key]} vs baseline {expected[key]}")
+    if expected["objective"] and abs(float(row["objective"]) - float(expected["objective"])) > (
+            OBJECTIVE_RTOL * abs(float(expected["objective"]))):
+        problems.append(f"objective {row['objective']} vs baseline {expected['objective']}")
+    return problems
 
 
 def load_case(path):
@@ -101,9 +118,16 @@ def optimal_power_flow(case):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("public", type=Path, help="repository's public directory")
+    ap.add_argument("--no-baseline", action="store_true",
+                    help=f"only print results; skip the comparison with {BASELINE.name}")
     args = ap.parse_args()
+    columns = ["case", "analysis", "buses", "vmin_pu", "vmax_pu", "max_residual_MW_or_MVAr", "objective"]
+    expected = {}
+    if not args.no_baseline:
+        with BASELINE.open(encoding="utf-8", newline="") as handle:
+            expected = {row["case"]: row for row in csv.DictReader(handle)}
     writer = csv.writer(sys.stdout, lineterminator="\n")
-    writer.writerow(["case", "analysis", "buses", "vmin_pu", "vmax_pu", "max_residual_MW_or_MVAr", "objective"])
+    writer.writerow(columns)
     paths = [args.public / "matpower/data" / f"{name}.m" for name in PF_CASES]
     paths.extend(args.public / "ieee/pglib-opf" / f"{name}.m" for name in OPF_REFERENCE)
     errors = []
@@ -118,12 +142,24 @@ def main():
             else:
                 v, residual = power_flow(case)
                 obj, analysis = "", "AC PF"
-            writer.writerow([path.stem, analysis, len(v), f"{min(v):.9f}", f"{max(v):.9f}", f"{residual:.3e}", obj])
+            row = [path.stem, analysis, len(v), f"{min(v):.9f}", f"{max(v):.9f}", f"{residual:.3e}", obj]
+            writer.writerow(row)
             sys.stdout.flush()
+            if not args.no_baseline:
+                if path.stem not in expected:
+                    raise ValueError(f"no baseline row in {BASELINE.name}")
+                problems = baseline_differences(dict(zip(columns, row)), expected[path.stem])
+                if problems:
+                    raise ValueError("; ".join(problems))
         except Exception as exc:
             errors.append((path.name, str(exc)))
+    if expected and set(expected) != {path.stem for path in paths}:
+        errors.append((BASELINE.name, "baseline cases differ from the solved cases"))
     for item in errors:
         print(*item, file=sys.stderr)
+    if not errors and not args.no_baseline:
+        print(f"PASS: {len(paths)} cases match {BASELINE.name} "
+              f"(|dVm| <= {VM_ATOL_PU:g} pu, objective rel. <= {OBJECTIVE_RTOL:g})", file=sys.stderr)
     return bool(errors)
 
 

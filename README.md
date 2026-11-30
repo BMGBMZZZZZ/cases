@@ -2,7 +2,7 @@
 
 收录电力电量平衡、潮流、最优潮流、短路、状态估计、谐波和机电暂态算例。工程部分保留 TR4 两个阶段的输入、逐时轨迹、网架与结果。共 19 个集合、[75 条算例与工况记录](catalog/cases.json)。同一网络可以有多个独立工况。
 
-**测试仿真引擎**可从[测试覆盖与复算](regression/README.md)进入。10 个新增集合覆盖无功限值、移相与分岛、N−1、优化不可行、储能触限、分相结果、故障端口、坏数据、谐波和暂态稳定；最大交流潮流基准为 PEGASE 9,241 母线。在仓库根目录运行 `python tools/run_regressions.py` 可执行四组仅需 Python 标准库的回归。`--list` 显示全部测试入口。
+**测试仿真引擎**可从[测试覆盖与复算](regression/README.md)进入。10 个回归集合覆盖无功限值、移相与分岛、N−1、优化不可行、储能触限、分相结果、故障端口、坏数据、谐波和暂态稳定；最大交流潮流基准为 PEGASE 9,241 母线。全库 23 项可执行检查由 `tools/run_regressions.py` 统一调度，见[复算与体检](#复算与体检)。
 
 ## 工程与公开基准
 
@@ -32,6 +32,31 @@ python -X utf8 projects/tr4/local_case.py verify
 ```
 
 TR4 的负荷按设计工况构造，光伏采用 PVsyst 典型气象年计算。54 个阶段二潮流断面收敛，8 个断面触发设备容量限制。短路矩阵中，24 条给出典型外网单源三相短路电流，144 条保留待补参数、所缺数据及原因。设备选型或保护校核引用时应同时注明电源贡献范围和运行方式。[TR4 工况与结果口径](projects/tr4/README.md)
+
+## 复算与体检
+
+`tools/run_regressions.py` 可从任意目录调度全库 23 项检查。某项失败时继续执行其余项，最后以非零退出码汇总。无参数时运行 7 项仅需 Python 3.10+ 标准库的快速检查；`--all` 运行全部，`--without` 按依赖排除，`--suite` 指定若干项，`--list` 列出每项的依赖和入口。
+
+| 依赖 | 检查项 | 内容 |
+| --- | --- | --- |
+| Python 3.10+ 标准库（默认） | `catalog` `ac-limits` `faults` `harmonics` `smib` `rustpower-5bus` `feeder-blobs` | 索引与 SHA-256 清单；交流限值与分岛；序网短路与保护端口；谐波相量；单机首摆；雅可比稀疏结构；IEEE 馈线上游文件 |
+| Python 标准库 | `tr4-archive` | 解包 TR4 全部 123 个成员并逐一校验，临时占用约 111 MB |
+| Node.js 22+ | `storage` `tr4-phase1` `microgrid-bridge` | 储能边界；TR4 阶段一 10 个工况重放，首次联网下载 HiGHS 或用 `--highs-archive` 指定本地包；失网桥接，用 `--fsm-mg` 指向固定版本的执行器检出 |
+| pandapower 3.5.6 环境 | `dc-contingency` `dispatch-opf` `state-estimation` `large-ac` `faults-pandapower` `matpower-pglib-ac` `pandapower-networks` `iec60909-4` `tr4-phase2` | 分布因子与 N−1；DC-OPF；状态估计；PEGASE 9,241 母线；短路交叉核对；MATPOWER 与 PGLib 交流复算；教程与 CIGRE 网络；IEC TR 60909-4 回归，联网读取上游测试文件或用 `--iec-source` 指定本地文件；TR4 阶段二潮流与短路 |
+| ANDES 2.0.0 环境 | `kundur` | Kundur 双区域四机故障轨迹 |
+| Windows 与 EPRI OpenDSS COM | `harmonics-opendss` `ieee13-opendss` | OpenDSS 谐波与 IEEE 13 逐相复算 |
+
+两类 Python 环境的锁定版本见 [requirements-power.txt](tools/requirements-power.txt) 和 [requirements-andes.txt](tools/requirements-andes.txt)。ANDES 会自行解析 NumPy、pandas 版本，宜与 pandapower 分装。以下为 Linux 示例；Windows 的解释器位于 `.venv-power\Scripts\python.exe`。
+
+```sh
+python -m venv .venv-power
+.venv-power/bin/python -m pip install -r tools/requirements-power.txt
+python -m venv .venv-andes
+.venv-andes/bin/python -m pip install -r tools/requirements-andes.txt
+python tools/run_regressions.py --all --without opendss --power-python .venv-power/bin/python --andes-python .venv-andes/bin/python --fsm-mg ../fsm-mg
+```
+
+2026-11-30 在 Linux、Python 3.13.18、Node.js 22.23.5 和上述锁定环境下执行 `--all`：需要 Windows COM 的两项和需要 fsm-mg 检出的一项未运行，其余 20 项全部通过，耗时约 84 s，其中 TR4 两阶段复算各约 27 s。修改任何受控文件后，`catalog` 会因 SHA-256 不符而失败；确认改动后按下节刷新清单。
 
 ## 索引、版本与引用
 

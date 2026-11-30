@@ -48,7 +48,7 @@ def run():
 def main():
     with gzip.open(HERE / "expected.csv.gz", "rt", encoding="ascii", newline="") as handle:
         records = list(csv.DictReader(handle))
-    totals = json.loads((HERE / "expected.json").read_text())
+    totals = json.loads((HERE / "expected.json").read_text(encoding="utf-8"))
     for name, buses, vm, va, stats in run():
         label = "base" if name == "restored" else name
         np.testing.assert_array_equal(buses, [int(row["bus"]) for row in records])
