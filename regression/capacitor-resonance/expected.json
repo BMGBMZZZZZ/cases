@@ -1,0 +1,983 @@
+{
+  "grid-max/none": {
+    "source_ohm": [
+      0.03980148760839958,
+      0.3980148760839957
+    ],
+    "branch_ohm": [
+      0.0,
+      0.0,
+      20.0
+    ],
+    "resonance": {
+      "h_parallel_lossless": 7.08867957419465,
+      "h_parallel_zero_susceptance": 7.087974189118103,
+      "h_parallel_peak": 7.09712691141619,
+      "z_peak_ohm": 15.386142490772121,
+      "h_series_branch": null
+    },
+    "impedance": {
+      "3": {
+        "z11_ohm": 1.444747877671902,
+        "amplification": 1.215269730688613
+      },
+      "5": {
+        "z11_ohm": 3.8191839593386647,
+        "amplification": 1.9369120252484533
+      },
+      "7": {
+        "z11_ohm": 15.214882311321514,
+        "amplification": 5.549062148505346
+      },
+      "11": {
+        "z11_ohm": 3.0529813954131635,
+        "amplification": 0.7225592414651264
+      },
+      "13": {
+        "z11_ohm": 2.169834461166352,
+        "amplification": 0.4400446250790471
+      }
+    },
+    "harmonics": {
+      "5": {
+        "current_a": 24.309485018510564,
+        "b1_percent": 1.6080774565636482,
+        "b2_percent": 1.7165463098175269,
+        "capacitor_current_a": 23.21059881061978
+      },
+      "7": {
+        "current_a": 17.36391787036469,
+        "b1_percent": 4.5759044545327905,
+        "b2_percent": 4.609829103117994,
+        "capacitor_current_a": 92.46648840136801
+      },
+      "11": {
+        "current_a": 11.049765917504802,
+        "b1_percent": 0.5843026594092183,
+        "b2_percent": 0.48425240946387904,
+        "capacitor_current_a": 18.554101373396954
+      },
+      "13": {
+        "current_a": 9.34980193019637,
+        "b1_percent": 0.35139019614030004,
+        "b2_percent": 0.24958227390870458,
+        "capacitor_current_a": 13.186889581592848
+      },
+      "17": {
+        "current_a": 7.149848534856049,
+        "b1_percent": 0.17569654048065533,
+        "b2_percent": 0.07344267719752974,
+        "capacitor_current_a": 8.62226782008635
+      },
+      "19": {
+        "current_a": 6.397232899608044,
+        "b1_percent": 0.13512306615493255,
+        "b2_percent": 0.03400191454341505,
+        "capacitor_current_a": 7.411267168736405
+      },
+      "23": {
+        "current_a": 5.284670656197949,
+        "b1_percent": 0.0877999453084443,
+        "b2_percent": 0.020666184157331517,
+        "capacitor_current_a": 5.829502036746446
+      },
+      "25": {
+        "current_a": 4.861897003702113,
+        "b1_percent": 0.07315728662986475,
+        "b2_percent": 0.033468123849106274,
+        "capacitor_current_a": 5.279672391116879
+      }
+    },
+    "thd_percent": {
+      "b1": 4.904272391230389,
+      "b2": 4.949943885008293
+    },
+    "checks": {
+      "gb_t_14549_b1": false,
+      "ieee_519_b1": false,
+      "capacitor_iec_60871_1": true,
+      "capacitor_ieee_18": true,
+      "third_order_amplified": true
+    },
+    "capacitor_duty": {
+      "fundamental_output_mvar": 5.000000000000002,
+      "fundamental_voltage_rise": 0.9999999999999999,
+      "current_ratio": 0.9610500138876217,
+      "rms_voltage_ratio": 0.9101835201236851,
+      "peak_voltage_ratio": 0.9781041055019988,
+      "reactive_power_ratio": 0.8401690367892786
+    }
+  },
+  "grid-max/p6": {
+    "source_ohm": [
+      0.03980148760839958,
+      0.3980148760839957
+    ],
+    "branch_ohm": [
+      0.024,
+      1.2,
+      20.0
+    ],
+    "resonance": {
+      "h_parallel_lossless": 3.5377292217294993,
+      "h_parallel_zero_susceptance": 3.5375051257993615,
+      "h_parallel_peak": 3.53620519587588,
+      "z_peak_ohm": 10.854439188216734,
+      "h_series_branch": 4.08248290463863
+    },
+    "impedance": {
+      "3": {
+        "z11_ohm": 1.9288560089568902,
+        "amplification": 1.6224840048351237
+      },
+      "5": {
+        "z11_ohm": 0.994924148691526,
+        "amplification": 0.5045791374093415
+      },
+      "7": {
+        "z11_ohm": 1.840696815009587,
+        "amplification": 0.6713256674646523
+      },
+      "11": {
+        "z11_ohm": 3.102534992311276,
+        "amplification": 0.7342872557400785
+      },
+      "13": {
+        "z11_ohm": 3.6838558535313544,
+        "amplification": 0.7470896959766637
+      }
+    },
+    "harmonics": {
+      "5": {
+        "current_a": 24.309485018510564,
+        "b1_percent": 0.4189154310280114,
+        "b2_percent": 0.5261853996305889,
+        "capacitor_current_a": 12.092176238237036
+      },
+      "7": {
+        "current_a": 17.36391787036469,
+        "b1_percent": 0.5535930270705528,
+        "b2_percent": 0.6603853297964791,
+        "capacitor_current_a": 5.76623353107687
+      },
+      "11": {
+        "current_a": 11.049765917504802,
+        "b1_percent": 0.5937866013992874,
+        "b2_percent": 0.6994306563942704,
+        "capacitor_current_a": 3.0120151854284796
+      },
+      "13": {
+        "current_a": 9.34980193019637,
+        "b1_percent": 0.5965758467257258,
+        "b2_percent": 0.7015296670290266,
+        "capacitor_current_a": 2.4494668556821106
+      },
+      "17": {
+        "current_a": 7.149848534856049,
+        "b1_percent": 0.5928386643809995,
+        "b2_percent": 0.6961716775673669,
+        "capacitor_current_a": 1.7805018443108702
+      },
+      "19": {
+        "current_a": 6.397232899608044,
+        "b1_percent": 0.5884941325296726,
+        "b2_percent": 0.6909062801791379,
+        "capacitor_current_a": 1.5623363358472298
+      },
+      "23": {
+        "current_a": 5.284670656197949,
+        "b1_percent": 0.5769896667188049,
+        "b2_percent": 0.6773747479566017,
+        "capacitor_current_a": 1.246238633364143
+      },
+      "25": {
+        "current_a": 4.861897003702113,
+        "b1_percent": 0.5702453941094456,
+        "b2_percent": 0.6695401424842202,
+        "capacitor_current_a": 1.1275041800936978
+      }
+    },
+    "thd_percent": {
+      "b1": 1.5957194483625776,
+      "b2": 1.8877113178729894
+    },
+    "checks": {
+      "gb_t_14549_b1": true,
+      "ieee_519_b1": true,
+      "capacitor_iec_60871_1": true,
+      "capacitor_ieee_18": true,
+      "third_order_amplified": true
+    },
+    "capacitor_duty": {
+      "fundamental_output_mvar": 5.319140267584898,
+      "fundamental_voltage_rise": 1.0638289203751579,
+      "current_ratio": 0.968157364141528,
+      "rms_voltage_ratio": 0.9671513503229532,
+      "peak_voltage_ratio": 0.9796845549798333,
+      "reactive_power_ratio": 0.935669864372014
+    }
+  },
+  "grid-max/p12": {
+    "source_ohm": [
+      0.03980148760839958,
+      0.3980148760839957
+    ],
+    "branch_ohm": [
+      0.048,
+      2.4,
+      20.0
+    ],
+    "resonance": {
+      "h_parallel_lossless": 2.673560327976571,
+      "h_parallel_zero_susceptance": 2.673681455499679,
+      "h_parallel_peak": 2.6715067354452744,
+      "z_peak_ohm": 7.297473891462364,
+      "h_series_branch": 2.8867513459481287
+    },
+    "impedance": {
+      "3": {
+        "z11_ohm": 0.36920103403162907,
+        "amplification": 0.3105585743587221
+      },
+      "5": {
+        "z11_ohm": 1.5841063810367926,
+        "amplification": 0.8033848935714212
+      },
+      "7": {
+        "z11_ohm": 2.296180275481775,
+        "amplification": 0.8374463102707889
+      },
+      "11": {
+        "z11_ohm": 3.621174345292601,
+        "amplification": 0.8570353530744336
+      },
+      "13": {
+        "z11_ohm": 4.252346344280404,
+        "amplification": 0.8623801429392399
+      }
+    },
+    "harmonics": {
+      "5": {
+        "current_a": 24.309485018510564,
+        "b1_percent": 0.6669921604365444,
+        "b2_percent": 0.7746753545368418,
+        "capacitor_current_a": 4.813514649708694
+      },
+      "7": {
+        "current_a": 17.36391787036469,
+        "b1_percent": 0.6905805339794807,
+        "b2_percent": 0.7974774567185215,
+        "capacitor_current_a": 2.8595609239804016
+      },
+      "11": {
+        "current_a": 11.049765917504802,
+        "b1_percent": 0.6930477215871002,
+        "b2_percent": 0.7983929943013837,
+        "capacitor_current_a": 1.6277499200163696
+      },
+      "13": {
+        "current_a": 9.34980193019637,
+        "b1_percent": 0.6886390840939924,
+        "b2_percent": 0.7930819201931425,
+        "capacitor_current_a": 1.340407344353718
+      },
+      "17": {
+        "current_a": 7.149848534856049,
+        "b1_percent": 0.6751318396370394,
+        "b2_percent": 0.7774855700401533,
+        "capacitor_current_a": 0.9837267631999075
+      },
+      "19": {
+        "current_a": 6.397232899608044,
+        "b1_percent": 0.6668043197978285,
+        "b2_percent": 0.7679864862810082,
+        "capacitor_current_a": 0.8642024067722182
+      },
+      "23": {
+        "current_a": 5.284670656197949,
+        "b1_percent": 0.6480225523397727,
+        "b2_percent": 0.7466617334135619,
+        "capacitor_current_a": 0.6886303239004989
+      },
+      "25": {
+        "current_a": 4.861897003702113,
+        "b1_percent": 0.6378443448535043,
+        "b2_percent": 0.7351352872828848,
+        "capacitor_current_a": 0.6220599377580569
+      }
+    },
+    "thd_percent": {
+      "b1": 1.89829623265953,
+      "b2": 2.189684268078697
+    },
+    "checks": {
+      "gb_t_14549_b1": true,
+      "ieee_519_b1": true,
+      "capacitor_iec_60871_1": true,
+      "capacitor_ieee_18": true,
+      "third_order_amplified": false
+    },
+    "capacitor_duty": {
+      "fundamental_output_mvar": 5.681775920674971,
+      "fundamental_voltage_rise": 1.136359410241457,
+      "current_ratio": 0.9471349844182342,
+      "rms_voltage_ratio": 0.9469711610128253,
+      "peak_voltage_ratio": 0.9521059511594694,
+      "reactive_power_ratio": 0.8967975498565094
+    }
+  },
+  "grid-min/none": {
+    "source_ohm": [
+      0.05527984390055496,
+      0.5527984390055496
+    ],
+    "branch_ohm": [
+      0.0,
+      0.0,
+      20.0
+    ],
+    "resonance": {
+      "h_parallel_lossless": 6.014944075885926,
+      "h_parallel_zero_susceptance": 6.014112755513917,
+      "h_parallel_peak": 6.024891677236221,
+      "z_peak_ohm": 15.386734364648635,
+      "h_series_branch": null
+    },
+    "impedance": {
+      "3": {
+        "z11_ohm": 2.1769565583261623,
+        "amplification": 1.3227689311217399
+      },
+      "5": {
+        "z11_ohm": 7.672766206903365,
+        "amplification": 2.8224062126634553
+      },
+      "7": {
+        "z11_ohm": 8.961451111190406,
+        "amplification": 2.3847054772307335
+      },
+      "11": {
+        "z11_ohm": 2.561250161005734,
+        "amplification": 0.4496564884650276
+      },
+      "13": {
+        "z11_ohm": 1.9436591922213846,
+        "amplification": 0.29535056427634937
+      }
+    },
+    "harmonics": {
+      "5": {
+        "current_a": 24.309485018510564,
+        "b1_percent": 3.2306384029066813,
+        "b2_percent": 3.3345408702053305,
+        "capacitor_current_a": 46.63024878931289
+      },
+      "7": {
+        "current_a": 17.36391787036469,
+        "b1_percent": 2.6951732665234247,
+        "b2_percent": 2.620557113534379,
+        "capacitor_current_a": 54.46206538289939
+      },
+      "11": {
+        "current_a": 11.049765917504802,
+        "b1_percent": 0.49019141837430324,
+        "b2_percent": 0.3891631885306393,
+        "capacitor_current_a": 15.565668104406665
+      },
+      "13": {
+        "current_a": 9.34980193019637,
+        "b1_percent": 0.3147626222220865,
+        "b2_percent": 0.21264354952423214,
+        "capacitor_current_a": 11.812338503599019
+      },
+      "17": {
+        "current_a": 7.149848534856049,
+        "b1_percent": 0.16599055271672097,
+        "b2_percent": 0.06381297557742571,
+        "capacitor_current_a": 8.145948674984359
+      },
+      "19": {
+        "current_a": 6.397232899608044,
+        "b1_percent": 0.1293023974923667,
+        "b2_percent": 0.02863937320666877,
+        "capacitor_current_a": 7.092013529912782
+      },
+      "23": {
+        "current_a": 5.284670656197949,
+        "b1_percent": 0.08530201616274538,
+        "b2_percent": 0.022682071792251637,
+        "capacitor_current_a": 5.663651329307569
+      },
+      "25": {
+        "current_a": 4.861897003702113,
+        "b1_percent": 0.07141421920151592,
+        "b2_percent": 0.03509344065192454,
+        "capacitor_current_a": 5.153877334995269
+      }
+    },
+    "thd_percent": {
+      "b1": 4.254056294898786,
+      "b2": 4.264948534546959
+    },
+    "checks": {
+      "gb_t_14549_b1": false,
+      "ieee_519_b1": false,
+      "capacitor_iec_60871_1": true,
+      "capacitor_ieee_18": true,
+      "third_order_amplified": true
+    },
+    "capacitor_duty": {
+      "fundamental_output_mvar": 5.000000000000002,
+      "fundamental_voltage_rise": 0.9999999999999999,
+      "current_ratio": 0.9396549950626428,
+      "rms_voltage_ratio": 0.9099131279468009,
+      "peak_voltage_ratio": 0.9743888626872712,
+      "reactive_power_ratio": 0.8353756115726547
+    }
+  },
+  "grid-min/p6": {
+    "source_ohm": [
+      0.05527984390055496,
+      0.5527984390055496
+    ],
+    "branch_ohm": [
+      0.024,
+      1.2,
+      20.0
+    ],
+    "resonance": {
+      "h_parallel_lossless": 3.3779172705095917,
+      "h_parallel_zero_susceptance": 3.3775383521525777,
+      "h_parallel_peak": 3.3765293958109304,
+      "z_peak_ohm": 12.090295564728446,
+      "h_series_branch": 4.08248290463863
+    },
+    "impedance": {
+      "3": {
+        "z11_ohm": 3.4680197416442513,
+        "amplification": 2.1072486491375146
+      },
+      "5": {
+        "z11_ohm": 1.156489777317227,
+        "amplification": 0.42541162396491966
+      },
+      "7": {
+        "z11_ohm": 2.2548273444951037,
+        "amplification": 0.6000254927366143
+      },
+      "11": {
+        "z11_ohm": 3.850179841986057,
+        "amplification": 0.6759426994145964
+      },
+      "13": {
+        "z11_ohm": 4.566564748679134,
+        "amplification": 0.6939166499582738
+      }
+    },
+    "harmonics": {
+      "5": {
+        "current_a": 24.309485018510564,
+        "b1_percent": 0.48694306413356914,
+        "b2_percent": 0.5943088038932294,
+        "capacitor_current_a": 14.055823475016743
+      },
+      "7": {
+        "current_a": 17.36391787036469,
+        "b1_percent": 0.6781435622541656,
+        "b2_percent": 0.7850279929581081,
+        "capacitor_current_a": 7.063553831677024
+      },
+      "11": {
+        "current_a": 11.049765917504802,
+        "b1_percent": 0.7368765247820207,
+        "b2_percent": 0.8420753129430456,
+        "capacitor_current_a": 3.737846689701132
+      },
+      "13": {
+        "current_a": 9.34980193019637,
+        "b1_percent": 0.7395246556565407,
+        "b2_percent": 0.8436528297721207,
+        "capacitor_current_a": 3.036397036407724
+      },
+      "17": {
+        "current_a": 7.149848534856049,
+        "b1_percent": 0.7299531607452733,
+        "b2_percent": 0.8315760938120318,
+        "capacitor_current_a": 2.1923046303407787
+      },
+      "19": {
+        "current_a": 6.397232899608044,
+        "b1_percent": 0.7212540990597784,
+        "b2_percent": 0.8214766107932866,
+        "capacitor_current_a": 1.9147879716252438
+      },
+      "23": {
+        "current_a": 5.284670656197949,
+        "b1_percent": 0.6996612073952554,
+        "b2_percent": 0.7968730010944324,
+        "capacitor_current_a": 1.5111966075245333
+      },
+      "25": {
+        "current_a": 4.861897003702113,
+        "b1_percent": 0.6875135161973872,
+        "b2_percent": 0.7831474020349404,
+        "capacitor_current_a": 1.3593697930591147
+      }
+    },
+    "thd_percent": {
+      "b1": 1.9499014591034443,
+      "b2": 2.237181684403593
+    },
+    "checks": {
+      "gb_t_14549_b1": true,
+      "ieee_519_b1": true,
+      "capacitor_iec_60871_1": true,
+      "capacitor_ieee_18": true,
+      "third_order_amplified": true
+    },
+    "capacitor_duty": {
+      "fundamental_output_mvar": 5.319140267584898,
+      "fundamental_voltage_rise": 1.0638289203751579,
+      "current_ratio": 0.9685684402822402,
+      "rms_voltage_ratio": 0.9671639854542377,
+      "peak_voltage_ratio": 0.9820551417245049,
+      "reactive_power_ratio": 0.9358042989435604
+    }
+  },
+  "grid-min/p12": {
+    "source_ohm": [
+      0.05527984390055496,
+      0.5527984390055496
+    ],
+    "branch_ohm": [
+      0.048,
+      2.4,
+      20.0
+    ],
+    "resonance": {
+      "h_parallel_lossless": 2.6025440951236423,
+      "h_parallel_zero_susceptance": 2.6024555020255864,
+      "h_parallel_peak": 2.60041269401772,
+      "z_peak_ohm": 9.118614083653483,
+      "h_series_branch": 2.8867513459481287
+    },
+    "impedance": {
+      "3": {
+        "z11_ohm": 0.40409546676325264,
+        "amplification": 0.24553771024836554
+      },
+      "5": {
+        "z11_ohm": 2.0351183063286373,
+        "amplification": 0.7486127423143857
+      },
+      "7": {
+        "z11_ohm": 2.9741689859227662,
+        "amplification": 0.7914473875869477
+      },
+      "11": {
+        "z11_ohm": 4.669365582626148,
+        "amplification": 0.8197600387533684
+      },
+      "13": {
+        "z11_ohm": 5.454151525275251,
+        "amplification": 0.8287907350659012
+      }
+    },
+    "harmonics": {
+      "5": {
+        "current_a": 24.309485018510564,
+        "b1_percent": 0.856891918454164,
+        "b2_percent": 0.9648521584526486,
+        "capacitor_current_a": 6.183973436804005
+      },
+      "7": {
+        "current_a": 17.36391787036469,
+        "b1_percent": 0.8944869130594792,
+        "b2_percent": 1.001404998386072,
+        "capacitor_current_a": 3.703897949247355
+      },
+      "11": {
+        "current_a": 11.049765917504802,
+        "b1_percent": 0.8936584847131388,
+        "b2_percent": 0.9980934593120546,
+        "capacitor_current_a": 2.0989211589680488
+      },
+      "13": {
+        "current_a": 9.34980193019637,
+        "b1_percent": 0.8832634049028747,
+        "b2_percent": 0.9862099346860309,
+        "capacitor_current_a": 1.7192354925487938
+      },
+      "17": {
+        "current_a": 7.149848534856049,
+        "b1_percent": 0.8543787248434687,
+        "b2_percent": 0.9539392615856117,
+        "capacitor_current_a": 1.2449053180323733
+      },
+      "19": {
+        "current_a": 6.397232899608044,
+        "b1_percent": 0.8374523471656948,
+        "b2_percent": 0.9351673585728856,
+        "capacitor_current_a": 1.085368394429519
+      },
+      "23": {
+        "current_a": 5.284670656197949,
+        "b1_percent": 0.8008639130137736,
+        "b2_percent": 0.8947120834859091,
+        "capacitor_current_a": 0.8510493559639767
+      },
+      "25": {
+        "current_a": 4.861897003702113,
+        "b1_percent": 0.7818077491869336,
+        "b2_percent": 0.8736805325070169,
+        "capacitor_current_a": 0.7624607535082684
+      }
+    },
+    "thd_percent": {
+      "b1": 2.4077055738570055,
+      "b2": 2.692752817436165
+    },
+    "checks": {
+      "gb_t_14549_b1": true,
+      "ieee_519_b1": true,
+      "capacitor_iec_60871_1": true,
+      "capacitor_ieee_18": true,
+      "third_order_amplified": false
+    },
+    "capacitor_duty": {
+      "fundamental_output_mvar": 5.681775920674971,
+      "fundamental_voltage_rise": 1.136359410241457,
+      "current_ratio": 0.9472448975424786,
+      "rms_voltage_ratio": 0.9469744228269044,
+      "peak_voltage_ratio": 0.9535677073482668,
+      "reactive_power_ratio": 0.8968319696149168
+    }
+  },
+  "island-gen/none": {
+    "source_ohm": [
+      0.12437964877624866,
+      1.2437964877624865
+    ],
+    "branch_ohm": [
+      0.0,
+      0.0,
+      20.0
+    ],
+    "resonance": {
+      "h_parallel_lossless": 4.0099627172572845,
+      "h_parallel_zero_susceptance": 4.008715628950677,
+      "h_parallel_peak": 4.024832873995859,
+      "z_peak_ohm": 15.389363124845453,
+      "h_series_branch": null
+    },
+    "impedance": {
+      "3": {
+        "z11_ohm": 7.331659396025304,
+        "amplification": 2.026687429195229
+      },
+      "5": {
+        "z11_ohm": 9.142217592322973,
+        "amplification": 1.5790232919832077
+      },
+      "7": {
+        "z11_ohm": 4.113332029241779,
+        "amplification": 0.5360920075997843
+      },
+      "11": {
+        "z11_ohm": 2.0800449013832236,
+        "amplification": 0.19756523639292622
+      },
+      "13": {
+        "z11_ohm": 1.6913055560982546,
+        "amplification": 0.14629265553911272
+      }
+    },
+    "harmonics": {
+      "5": {
+        "current_a": 24.309485018510564,
+        "b1_percent": 3.8493547757149313,
+        "b2_percent": 3.779555226679049,
+        "capacitor_current_a": 55.56065039913469
+      },
+      "7": {
+        "current_a": 17.36391787036469,
+        "b1_percent": 1.2370923396215872,
+        "b2_percent": 1.1409175548537351,
+        "capacitor_current_a": 24.998245835253158
+      },
+      "11": {
+        "current_a": 11.049765917504802,
+        "b1_percent": 0.39809471796808094,
+        "b2_percent": 0.2962517016237435,
+        "capacitor_current_a": 12.641205092001185
+      },
+      "13": {
+        "current_a": 9.34980193019637,
+        "b1_percent": 0.27389563661510197,
+        "b2_percent": 0.17149016582590482,
+        "capacitor_current_a": 10.27869176942355
+      },
+      "17": {
+        "current_a": 7.149848534856049,
+        "b1_percent": 0.1538433609872798,
+        "b2_percent": 0.05185757931983879,
+        "capacitor_current_a": 7.5498279997186355
+      },
+      "19": {
+        "current_a": 6.397232899608044,
+        "b1_percent": 0.12180452270672695,
+        "b2_percent": 0.022124996170496895,
+        "capacitor_current_a": 6.680768027458058
+      },
+      "23": {
+        "current_a": 5.284670656197949,
+        "b1_percent": 0.08197007137052884,
+        "b2_percent": 0.025512191112469725,
+        "capacitor_current_a": 5.442425918695782
+      },
+      "25": {
+        "current_a": 4.861897003702113,
+        "b1_percent": 0.06906326795932034,
+        "b2_percent": 0.03730511927694437,
+        "capacitor_current_a": 4.984212043428607
+      }
+    },
+    "thd_percent": {
+      "b1": 4.078163902953635,
+      "b2": 3.963473955255463
+    },
+    "checks": {
+      "gb_t_14549_b1": false,
+      "ieee_519_b1": false,
+      "capacitor_iec_60871_1": true,
+      "capacitor_ieee_18": true,
+      "third_order_amplified": true
+    },
+    "capacitor_duty": {
+      "fundamental_output_mvar": 5.000000000000002,
+      "fundamental_voltage_rise": 0.9999999999999999,
+      "current_ratio": 0.9313641182240373,
+      "rms_voltage_ratio": 0.9098465687027192,
+      "peak_voltage_ratio": 0.9653192608449416,
+      "reactive_power_ratio": 0.8337584286365924
+    }
+  },
+  "island-gen/p6": {
+    "source_ohm": [
+      0.12437964877624866,
+      1.2437964877624865
+    ],
+    "branch_ohm": [
+      0.024,
+      1.2,
+      20.0
+    ],
+    "resonance": {
+      "h_parallel_lossless": 2.8607669491739274,
+      "h_parallel_zero_susceptance": 2.8599103494204092,
+      "h_parallel_peak": 2.8613366372244187,
+      "z_peak_ohm": 13.945466981585522,
+      "h_series_branch": 4.08248290463863
+    },
+    "impedance": {
+      "3": {
+        "z11_ohm": 10.836653964038467,
+        "amplification": 2.9955715585153744
+      },
+      "5": {
+        "z11_ohm": 1.5053951778085808,
+        "amplification": 0.2600084744641216
+      },
+      "7": {
+        "z11_ohm": 3.313805027945376,
+        "amplification": 0.43188937279954115
+      },
+      "11": {
+        "z11_ohm": 5.811858680463282,
+        "amplification": 0.5520175229508002
+      },
+      "13": {
+        "z11_ohm": 6.843906813681872,
+        "amplification": 0.5919765937182223
+      }
+    },
+    "harmonics": {
+      "5": {
+        "current_a": 24.309485018510564,
+        "b1_percent": 0.6338506011825608,
+        "b2_percent": 0.7414386792719954,
+        "capacitor_current_a": 18.296373469468865
+      },
+      "7": {
+        "current_a": 17.36391787036469,
+        "b1_percent": 0.996633091111392,
+        "b2_percent": 1.1035130223496559,
+        "capacitor_current_a": 10.380945689575846
+      },
+      "11": {
+        "current_a": 11.049765917504802,
+        "b1_percent": 1.11231745080637,
+        "b2_percent": 1.2152875072983291,
+        "capacitor_current_a": 5.642291430878863
+      },
+      "13": {
+        "current_a": 9.34980193019637,
+        "b1_percent": 1.1083249900699388,
+        "b2_percent": 1.2087974978677358,
+        "capacitor_current_a": 4.55064572828515
+      },
+      "17": {
+        "current_a": 7.149848534856049,
+        "b1_percent": 1.0656767477075102,
+        "b2_percent": 1.160649526523876,
+        "capacitor_current_a": 3.200599975566042
+      },
+      "19": {
+        "current_a": 6.397232899608044,
+        "b1_percent": 1.0364425622230107,
+        "b2_percent": 1.1285604215697471,
+        "capacitor_current_a": 2.7515514352183748
+      },
+      "23": {
+        "current_a": 5.284670656197949,
+        "b1_percent": 0.9724851403109376,
+        "b2_percent": 1.0589446295217564,
+        "capacitor_current_a": 2.1004683829436424
+      },
+      "25": {
+        "current_a": 4.861897003702113,
+        "b1_percent": 0.939826933219689,
+        "b2_percent": 1.023552937447848,
+        "capacitor_current_a": 1.8582505123512891
+      }
+    },
+    "thd_percent": {
+      "b1": 2.8106157022656477,
+      "b2": 3.0814554539320262
+    },
+    "checks": {
+      "gb_t_14549_b1": true,
+      "ieee_519_b1": true,
+      "capacitor_iec_60871_1": true,
+      "capacitor_ieee_18": true,
+      "third_order_amplified": true
+    },
+    "capacitor_duty": {
+      "fundamental_output_mvar": 5.319140267584898,
+      "fundamental_voltage_rise": 1.0638289203751579,
+      "current_ratio": 0.9697835290607969,
+      "rms_voltage_ratio": 0.9671994664525942,
+      "peak_voltage_ratio": 0.9875994758631929,
+      "reactive_power_ratio": 0.9361900369338819
+    }
+  },
+  "island-gen/p12": {
+    "source_ohm": [
+      0.12437964877624866,
+      1.2437964877624865
+    ],
+    "branch_ohm": [
+      0.048,
+      2.4,
+      20.0
+    ],
+    "resonance": {
+      "h_parallel_lossless": 2.342814705605169,
+      "h_parallel_zero_susceptance": 2.342194454565825,
+      "h_parallel_peak": 2.3410137806500035,
+      "z_peak_ohm": 12.459606838962639,
+      "h_series_branch": 2.8867513459481287
+    },
+    "impedance": {
+      "3": {
+        "z11_ohm": 0.4671331008432572,
+        "amplification": 0.12912940060380693
+      },
+      "5": {
+        "z11_ohm": 3.415284186807904,
+        "amplification": 0.5898802150848099
+      },
+      "7": {
+        "z11_ohm": 5.087759222338888,
+        "amplification": 0.6630894458064791
+      },
+      "11": {
+        "z11_ohm": 7.75400583637403,
+        "amplification": 0.736485060989136
+      },
+      "13": {
+        "z11_ohm": 8.840653312665356,
+        "amplification": 0.764688938168033
+      }
+    },
+    "harmonics": {
+      "5": {
+        "current_a": 24.309485018510564,
+        "b1_percent": 1.4380143944454369,
+        "b2_percent": 1.546486286504623,
+        "capacitor_current_a": 10.377788173139427
+      },
+      "7": {
+        "current_a": 17.36391787036469,
+        "b1_percent": 1.530153149575605,
+        "b2_percent": 1.6360522893176341,
+        "capacitor_current_a": 6.336069348809579
+      },
+      "11": {
+        "current_a": 11.049765917504802,
+        "b1_percent": 1.4840202557653648,
+        "b2_percent": 1.5829911814927944,
+        "capacitor_current_a": 3.485494255854295
+      },
+      "13": {
+        "current_a": 9.34980193019637,
+        "b1_percent": 1.4316847469903393,
+        "b2_percent": 1.526772116253776,
+        "capacitor_current_a": 2.78671483218213
+      },
+      "17": {
+        "current_a": 7.149848534856049,
+        "b1_percent": 1.3128635639403323,
+        "b2_percent": 1.400094895346913,
+        "capacitor_current_a": 1.9129582526761681
+      },
+      "19": {
+        "current_a": 6.397232899608044,
+        "b1_percent": 1.2526896467890534,
+        "b2_percent": 1.3361392211817429,
+        "capacitor_current_a": 1.6235308853757446
+      },
+      "23": {
+        "current_a": 5.284670656197949,
+        "b1_percent": 1.1381655415678937,
+        "b2_percent": 1.2146048937420293,
+        "capacitor_current_a": 1.209487698711039
+      },
+      "25": {
+        "current_a": 4.861897003702113,
+        "b1_percent": 1.085066686252609,
+        "b2_percent": 1.1583206714860201,
+        "capacitor_current_a": 1.058215097084012
+      }
+    },
+    "thd_percent": {
+      "b1": 3.7982790835321016,
+      "b2": 4.058039756290328
+    },
+    "checks": {
+      "gb_t_14549_b1": true,
+      "ieee_519_b1": true,
+      "capacitor_iec_60871_1": true,
+      "capacitor_ieee_18": true,
+      "third_order_amplified": false
+    },
+    "capacitor_duty": {
+      "fundamental_output_mvar": 5.681775920674971,
+      "fundamental_voltage_rise": 1.136359410241457,
+      "current_ratio": 0.947743060690529,
+      "rms_voltage_ratio": 0.9469894867091861,
+      "peak_voltage_ratio": 0.9579497651492035,
+      "reactive_power_ratio": 0.8969902618437857
+    }
+  }
+}

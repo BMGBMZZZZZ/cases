@@ -83,7 +83,8 @@
                 "contingency-analysis",
                 "harmonics",
                 "transient-stability",
-                "performance"
+                "performance",
+                "protection"
               ]
             }
           },

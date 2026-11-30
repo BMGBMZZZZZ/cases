@@ -95,6 +95,16 @@
       "title": "机电暂态与首摆稳定",
       "guide": "regression/transient-stability/README.md",
       "source": "原创单机无穷大母线；CURENT ANDES 2.0.0 官方 Kundur 网络与故障事件"
+    },
+    "ibr-fault-protection": {
+      "title": "限流逆变器电源短路与保护灵敏度",
+      "guide": "regression/ibr-fault-protection/README.md",
+      "source": "原创 10 kV 两母线微电网，GB/T 15544.1-2023 等效电压源法与限流规则，pandapower 3.5.6 交叉核对"
+    },
+    "capacitor-resonance": {
+      "title": "并联电容器组谐振与串联电抗率",
+      "guide": "regression/capacitor-resonance/README.md",
+      "source": "原创 10 kV 两母线谐波网络，解析频率扫描，DSS-Extensions 0.15.7 交叉核对"
     }
   },
   "cases": [
@@ -999,6 +1009,81 @@
       "delivery": "generator",
       "format": "ANDES XLSX + JSON + CSV",
       "entry": "regression/transient-stability/andes-kundur/case.json"
+    },
+    {
+      "id": "ibr-grid-reverse-infeed",
+      "collection": "ibr-fault-protection",
+      "title": "并网：外网、储能与馈线末端光伏，母线故障时馈线保护反向电流",
+      "studies": [
+        "short-circuit",
+        "protection"
+      ],
+      "delivery": "bundled",
+      "format": "JSON",
+      "entry": "regression/ibr-fault-protection/case.json",
+      "selector": "grid"
+    },
+    {
+      "id": "ibr-island-generator",
+      "collection": "ibr-fault-protection",
+      "title": "孤网：发电机带储能，K_G 修正与电流源叠加",
+      "studies": [
+        "short-circuit",
+        "protection"
+      ],
+      "delivery": "bundled",
+      "format": "JSON",
+      "entry": "regression/ibr-fault-protection/case.json",
+      "selector": "island-gen"
+    },
+    {
+      "id": "ibr-island-bess-limited",
+      "collection": "ibr-fault-protection",
+      "title": "孤网：储能单独构网，无电压源时的限流故障电流与进线灵敏度",
+      "studies": [
+        "short-circuit",
+        "protection"
+      ],
+      "delivery": "bundled",
+      "format": "JSON",
+      "entry": "regression/ibr-fault-protection/case.json",
+      "selector": "island-bess"
+    },
+    {
+      "id": "capacitor-no-reactor",
+      "collection": "capacitor-resonance",
+      "title": "电容器组不串电抗器，三种系统强度下的并联谐振",
+      "studies": [
+        "harmonics"
+      ],
+      "delivery": "bundled",
+      "format": "JSON",
+      "entry": "regression/capacitor-resonance/case.json",
+      "selector": "none"
+    },
+    {
+      "id": "capacitor-reactor-6pct",
+      "collection": "capacitor-resonance",
+      "title": "6% 电抗率：抑制 5 次及以上，谐振移至 3 次附近",
+      "studies": [
+        "harmonics"
+      ],
+      "delivery": "bundled",
+      "format": "JSON",
+      "entry": "regression/capacitor-resonance/case.json",
+      "selector": "p6"
+    },
+    {
+      "id": "capacitor-reactor-12pct",
+      "collection": "capacitor-resonance",
+      "title": "12% 电抗率：抑制 3 次，电容器端电压升高 13.6%",
+      "studies": [
+        "harmonics"
+      ],
+      "delivery": "bundled",
+      "format": "JSON",
+      "entry": "regression/capacitor-resonance/case.json",
+      "selector": "p12"
     }
   ]
 }

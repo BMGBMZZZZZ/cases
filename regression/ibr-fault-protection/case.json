@@ -1,0 +1,29 @@
+{
+  "id": "ibr-fault-protection",
+  "method": "GB/T 15544.1-2023 / IEC 60909-0:2016 equivalent voltage source (Type A); full-converter units as current sources in the maximum case only",
+  "frequency_hz": 50,
+  "nominal_kv": 10.0,
+  "voltage_factor": {"max": 1.10, "min": 1.00},
+  "units": {"impedance": "ohm", "current": "kA RMS, phasor angle in degrees against the equivalent source", "power": "MVA, MW"},
+  "grid": {"bus": "B1", "s_sc_mva": {"max": 250.0, "min": 180.0}, "r_over_x": 0.1},
+  "generator": {"bus": "B1", "s_r_mva": 12.5, "u_r_kv": 10.5, "xdss_pu": 0.14, "cos_phi_r": 0.8, "r_over_xdss": 0.07},
+  "feeder": {"from": "B1", "to": "B2", "length_km": 3.0, "r20_ohm_per_km": 0.125, "x_ohm_per_km": 0.1,
+             "end_temperature_c": 80.0, "alpha_per_k": 0.004},
+  "converters": {
+    "BESS": {"bus": "B1", "s_r_mva": 10.0, "k_max": 1.5, "k_min": 1.1, "angle_deg": -90.0, "grid_forming": true},
+    "PV": {"bus": "B2", "s_r_mva": 6.0, "k_max": 1.2, "k_min": null, "angle_deg": -90.0, "grid_forming": false}
+  },
+  "loads": {"B1": {"p_mw": 5.0, "cos_phi": 0.9}, "B2": {"p_mw": 3.0, "cos_phi": 0.9}},
+  "modes": {
+    "grid": {"voltage_source": "grid", "converters": ["BESS", "PV"]},
+    "island-gen": {"voltage_source": "generator", "converters": ["BESS"]},
+    "island-bess": {"voltage_source": null, "converters": ["BESS"]}
+  },
+  "faults": {"F1": "B1", "F2": "B2"},
+  "relays": {
+    "R_F": {"description": "feeder relay at B1, current positive from B1 to B2", "load_buses": ["B2"], "fault": "F2"},
+    "R_S": {"description": "incomer of the mode's main source at B1, current positive into B1", "load_buses": ["B1", "B2"], "fault": "F1"}
+  },
+  "protection": {"k_rel": 1.2, "k_ss": 1.5, "k_re": 0.95, "k_sen_required": 1.3},
+  "tolerance": {"current_ka": 1e-6, "ratio": 1e-6, "impedance_ohm": 1e-9}
+}

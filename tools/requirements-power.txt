@@ -6,3 +6,5 @@ numpy==2.4.6
 scipy==1.18.1
 pandas==2.3.3
 pytest==9.2.0
+# DSS-Extensions (DSS C-API 0.14.5), used only by capacitor-resonance-dss as an independent OpenDSS-language solver.
+dss-python==0.15.7

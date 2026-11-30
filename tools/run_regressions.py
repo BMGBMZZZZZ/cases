@@ -27,6 +27,8 @@ SUITES = {
     "smib": {"steps": [("python", "regression/transient-stability/smib/replay.py")]},
     "rustpower-5bus": {"steps": [("python", "examples/rustpower-5bus/verify.py")]},
     "feeder-blobs": {"steps": [("python", "public/ieee-feeders/verify.py")]},
+    "ibr-protection": {"steps": [("python", "regression/ibr-fault-protection/verify.py")]},
+    "capacitor-resonance": {"steps": [("python", "regression/capacitor-resonance/verify.py")]},
     "tr4-archive": {"steps": [UNPACK_TR4]},
     "storage": {"needs": ("node",), "steps": [("python", "regression/storage-dispatch/verify.py")]},
     "tr4-phase1": {"needs": ("node", "network"), "offline": ("--highs-archive", "highs_archive"),
@@ -42,6 +44,10 @@ SUITES = {
     "large-ac": {"needs": ("power",), "steps": [("power-python", "regression/large-ac/verify.py")]},
     "faults-pandapower": {"needs": ("power",),
                           "steps": [("power-python", "regression/sequence-faults/run.py", "--pandapower")]},
+    "ibr-protection-pandapower": {"needs": ("power",), "steps": [
+        ("power-python", "regression/ibr-fault-protection/verify.py", "--pandapower")]},
+    "capacitor-resonance-dss": {"needs": ("power",), "steps": [
+        ("power-python", "regression/capacitor-resonance/verify.py", "--opendss")]},
     "matpower-pglib-ac": {"needs": ("power",),
                           "steps": [("power-python", "verification/ac/check_matpower_ac.py", "public")]},
     "pandapower-networks": {"needs": ("power",), "steps": [("power-python", "public/pandapower/run_cases.py")]},
@@ -57,7 +63,8 @@ SUITES = {
                        "steps": [("powershell", "regression/ieee13-phase/solve.ps1", "-Output", "{output}"),
                                  ("python", "regression/ieee13-phase/verify.py", "{output}")]},
 }
-DEFAULT = ("catalog", "ac-limits", "faults", "harmonics", "smib", "rustpower-5bus", "feeder-blobs")
+DEFAULT = ("catalog", "ac-limits", "faults", "harmonics", "smib", "rustpower-5bus", "feeder-blobs",
+           "ibr-protection", "capacitor-resonance")
 
 
 def needs(name, args):
@@ -69,13 +76,14 @@ def needs(name, args):
 
 
 def describe():
-    print(f"{'suite':20} {'default':8} {'needs':22} entry")
+    width = max(map(len, SUITES)) + 1
+    print(f"{'suite':{width}} {'default':8} {'needs':16} entry")
     for name, suite in SUITES.items():
         need = list(suite.get("needs", ()))
         if "requires" in suite:
             need.append(suite["requires"][0])
         entry = " + ".join(step[1] for step in suite["steps"] if step is not UNPACK_TR4 or len(suite["steps"]) == 1)
-        print(f"{name:20} {'yes' if name in DEFAULT else '-':8} {', '.join(need) or '-':22} {entry}")
+        print(f"{name:{width}} {'yes' if name in DEFAULT else '-':8} {', '.join(need) or '-':16} {entry}")
 
 
 def main():

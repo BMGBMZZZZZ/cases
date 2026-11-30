@@ -3,3 +3,5 @@ __pycache__/
 .venv/
 .venv-*/
 artifacts/
+# OpenDSS harmonic solutions write this next to the data path.
+*_SavedVoltages.dbl
