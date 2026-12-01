@@ -1,0 +1,278 @@
+{
+  "motor": {
+    "rated_current_pu": 1.000516490545969,
+    "rated_power_factor": 0.8721945278867752,
+    "rated_mechanical_power_mw": 0.8148336657850455,
+    "copper_loss_efficiency": 0.9828964128814125,
+    "rated_torque_pu": 0.8646367421318395,
+    "locked_rotor_current_ratio": 6.002730413670018,
+    "locked_rotor_power_factor": 0.16364374234301599,
+    "locked_rotor_torque_ratio": 0.8029459808477186,
+    "breakdown_slip": 0.04045733788120677,
+    "breakdown_torque_ratio": 2.4012802352848395,
+    "no_load_current_pu": 0.3072659329544085
+  },
+  "scenarios": {
+    "grid-dol": {
+      "status": "started",
+      "locked_rotor": {
+        "mode": "voltage",
+        "v_bus_pu": 0.9462853406925448,
+        "v_motor_pu": 0.9443345446204601,
+        "source_current_ka": 0.36215033655692835,
+        "source_current_pu": null,
+        "motor_current_pu": 5.671513462591226,
+        "torque_ratio": 0.716041316390392,
+        "load_torque_ratio": 0.10000000000000002
+      },
+      "v_bus_min_pu": 0.9462853406925448,
+      "v_motor_min_pu": 0.9443345446204601,
+      "acceleration_time_s": 2.113391153457272,
+      "limit_time_s": null,
+      "over_rated_time_s": null,
+      "source_current_max_ka": 0.36215033655692835,
+      "source_current_max_pu": null,
+      "source_p_max_mw": 3.4144192030688627,
+      "motor_i2t_ratio": 0.16167148394848915,
+      "final_slip": 0.007542132364096954,
+      "stall_speed_pu": null,
+      "pcs_trip_s": null,
+      "motor_thermal_trip_s": null,
+      "checks": {
+        "started": true,
+        "bus_sensitive_loads": true,
+        "bus_other_loads": true,
+        "above_contactor_dropout": true,
+        "motor_thermal": true
+      }
+    },
+    "gen-dol": {
+      "status": "started",
+      "locked_rotor": {
+        "mode": "voltage",
+        "v_bus_pu": 0.815475581784514,
+        "v_motor_pu": 0.8137944540174262,
+        "source_current_ka": 0.3197750647311056,
+        "source_current_pu": 0.8861866545726423,
+        "motor_current_pu": 4.887511770097233,
+        "torque_ratio": 0.5317601401516451,
+        "load_torque_ratio": 0.10000000000000002
+      },
+      "v_bus_min_pu": 0.815475581784514,
+      "v_motor_min_pu": 0.8137944540174262,
+      "acceleration_time_s": 3.095634196168204,
+      "limit_time_s": null,
+      "over_rated_time_s": 0.0,
+      "source_current_max_ka": 0.3197750647311056,
+      "source_current_max_pu": 0.8861866545726423,
+      "source_p_max_mw": 3.0868848507710918,
+      "motor_i2t_ratio": 0.17940151104357213,
+      "final_slip": 0.0078032500445692765,
+      "stall_speed_pu": null,
+      "pcs_trip_s": null,
+      "motor_thermal_trip_s": null,
+      "checks": {
+        "started": true,
+        "bus_sensitive_loads": false,
+        "bus_other_loads": true,
+        "above_contactor_dropout": true,
+        "motor_thermal": true
+      }
+    },
+    "bess-dol-k1.2": {
+      "status": "started",
+      "locked_rotor": {
+        "mode": "limit",
+        "v_bus_pu": 0.6774446674581481,
+        "v_motor_pu": 0.6760480946280493,
+        "source_current_ka": 0.27712812921102037,
+        "source_current_pu": 1.2,
+        "motor_current_pu": 4.060230446809661,
+        "torque_ratio": 0.36697925511012724,
+        "load_torque_ratio": 0.10000000000000002
+      },
+      "v_bus_min_pu": 0.6774446674581481,
+      "v_motor_min_pu": 0.6760480946280493,
+      "acceleration_time_s": 4.868701444396318,
+      "limit_time_s": 4.7681404185820755,
+      "over_rated_time_s": 4.852218181085734,
+      "source_current_max_ka": 0.2771281292110205,
+      "source_current_max_pu": 1.2000000000000002,
+      "source_p_max_mw": 3.23850192236156,
+      "motor_i2t_ratio": 0.21094089594555998,
+      "final_slip": 0.007669789951302519,
+      "stall_speed_pu": null,
+      "pcs_trip_s": null,
+      "motor_thermal_trip_s": null,
+      "checks": {
+        "started": true,
+        "bus_sensitive_loads": false,
+        "bus_other_loads": false,
+        "above_contactor_dropout": false,
+        "pcs_overload": true,
+        "motor_thermal": true
+      }
+    },
+    "bess-dol-k1.5": {
+      "status": "started",
+      "locked_rotor": {
+        "mode": "voltage",
+        "v_bus_pu": 0.8759240670837524,
+        "v_motor_pu": 0.8741183229217845,
+        "source_current_ka": 0.3391840919693561,
+        "source_current_pu": 1.4687102010250987,
+        "motor_current_pu": 5.24980671795828,
+        "torque_ratio": 0.6135172473940541,
+        "load_torque_ratio": 0.10000000000000002
+      },
+      "v_bus_min_pu": 0.8759240670837524,
+      "v_motor_min_pu": 0.8741183229217845,
+      "acceleration_time_s": 2.560240771466672,
+      "limit_time_s": 0.0,
+      "over_rated_time_s": 2.5437575081560886,
+      "source_current_max_ka": 0.3391840919693561,
+      "source_current_max_pu": 1.4687102010250987,
+      "source_p_max_mw": 3.23850192236156,
+      "motor_i2t_ratio": 0.16969504282531336,
+      "final_slip": 0.007669789951302519,
+      "stall_speed_pu": null,
+      "pcs_trip_s": null,
+      "motor_thermal_trip_s": null,
+      "checks": {
+        "started": true,
+        "bus_sensitive_loads": true,
+        "bus_other_loads": true,
+        "above_contactor_dropout": true,
+        "pcs_overload": true,
+        "motor_thermal": true
+      }
+    },
+    "bess-soft-k1.2": {
+      "status": "started",
+      "locked_rotor": {
+        "mode": "voltage",
+        "v_bus_pu": 0.929141577573801,
+        "v_motor_pu": 0.49951457446898595,
+        "source_current_ka": 0.2216330491102306,
+        "source_current_pu": 0.9596992542383187,
+        "motor_current_pu": 3.0000000000000004,
+        "torque_ratio": 0.20034691393734294,
+        "load_torque_ratio": 0.10000000000000002
+      },
+      "v_bus_min_pu": 0.929141577573801,
+      "v_motor_min_pu": 0.49951457446898573,
+      "acceleration_time_s": 25.630427832627845,
+      "limit_time_s": 0.0,
+      "over_rated_time_s": 6.03035857434552,
+      "source_current_max_ka": 0.2478617288418221,
+      "source_current_max_pu": 1.07327276901474,
+      "source_p_max_mw": 3.2385019223615603,
+      "motor_i2t_ratio": 0.6393238330352348,
+      "final_slip": 0.007669789951302519,
+      "stall_speed_pu": null,
+      "pcs_trip_s": null,
+      "motor_thermal_trip_s": null,
+      "checks": {
+        "started": true,
+        "bus_sensitive_loads": true,
+        "bus_other_loads": true,
+        "above_contactor_dropout": true,
+        "pcs_overload": true,
+        "motor_thermal": true
+      }
+    },
+    "bess-vfd-k1.2": {
+      "status": "started",
+      "v_bus_min_pu": 0.9892452740938683,
+      "source_current_max_pu": 0.6612891783125009,
+      "source_p_max_mw": 2.486447696472139,
+      "drive_input_p_mw": 1.0025103868537473,
+      "torque_margin": 1.3215290717997725,
+      "acceleration_time_s": 9.8,
+      "checks": {
+        "started": true,
+        "bus_sensitive_loads": true,
+        "bus_other_loads": true,
+        "above_contactor_dropout": true,
+        "pcs_overload": true
+      }
+    },
+    "bess-dol-k1.2-compressor": {
+      "status": "stall",
+      "locked_rotor": {
+        "mode": "limit",
+        "v_bus_pu": 0.6774446674581481,
+        "v_motor_pu": 0.6760480946280493,
+        "source_current_ka": 0.27712812921102037,
+        "source_current_pu": 1.2,
+        "motor_current_pu": 4.060230446809661,
+        "torque_ratio": 0.36697925511012724,
+        "load_torque_ratio": 0.5
+      },
+      "v_bus_min_pu": 0.6774446674581481,
+      "v_motor_min_pu": 0.6760480946280493,
+      "acceleration_time_s": null,
+      "limit_time_s": null,
+      "over_rated_time_s": null,
+      "source_current_max_ka": 0.27712812921102037,
+      "source_current_max_pu": 1.2,
+      "source_p_max_mw": 1.513949628587169,
+      "motor_i2t_ratio": null,
+      "final_slip": null,
+      "stall_speed_pu": 0.0,
+      "pcs_trip_s": 60.0,
+      "motor_thermal_trip_s": 21.879873852999157,
+      "checks": {
+        "started": false,
+        "bus_sensitive_loads": false,
+        "bus_other_loads": false,
+        "above_contactor_dropout": false,
+        "pcs_overload": false
+      }
+    },
+    "bess-dol-k1.2-cpl": {
+      "status": "no_operating_point",
+      "locked_rotor": null,
+      "v_bus_min_pu": null,
+      "v_motor_min_pu": null,
+      "acceleration_time_s": null,
+      "limit_time_s": null,
+      "over_rated_time_s": null,
+      "source_current_max_ka": null,
+      "source_current_max_pu": null,
+      "source_p_max_mw": null,
+      "motor_i2t_ratio": null,
+      "final_slip": null,
+      "stall_speed_pu": null,
+      "pcs_trip_s": null,
+      "motor_thermal_trip_s": null,
+      "checks": {
+        "started": false,
+        "bus_sensitive_loads": false,
+        "bus_other_loads": false,
+        "above_contactor_dropout": false,
+        "pcs_overload": false
+      }
+    }
+  },
+  "pcs_multiple_required": {
+    "bess-dol-k1.2": {
+      "operating_point": 0.8808078218644902,
+      "bus_0.80_pu": 1.3634037162921326,
+      "bus_0.85_pu": 1.4324878229626825,
+      "breakaway": 0.8860923087029291
+    },
+    "bess-dol-k1.2-compressor": {
+      "operating_point": 0.8808078218644902,
+      "bus_0.80_pu": 1.3634037162921326,
+      "bus_0.85_pu": 1.4324878229626825,
+      "breakaway": 1.3507474940208348
+    },
+    "bess-dol-k1.2-cpl": {
+      "operating_point": 1.4821856461646459,
+      "bus_0.80_pu": 1.5582356369570731,
+      "bus_0.85_pu": 1.5955675562265055,
+      "breakaway": 1.7796011490699326
+    }
+  }
+}

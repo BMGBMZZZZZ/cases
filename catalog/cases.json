@@ -115,6 +115,11 @@
       "title": "光储微电网不对称短路与开断校核",
       "guide": "regression/microgrid-short-circuit/README.md",
       "source": "原创 35/10/0.4 kV 微电网，GB/T 15544.1-2023 序网等效电压源法，pandapower 3.5.6 与 DSS-Extensions 相域交叉核对"
+    },
+    "island-motor-starting": {
+      "title": "孤网电动机起动与构网储能限流",
+      "guide": "regression/island-motor-starting/README.md",
+      "source": "原创 10 kV 孤网，IEEE 3002.7-2018 准稳态动态起动法，速度域积分与带事件定位的 RK4 独立复算，pandapower 3.5.6 潮流核对"
     }
   },
   "cases": [
@@ -1195,6 +1200,57 @@
       "format": "JSON",
       "entry": "regression/microgrid-short-circuit/case.json",
       "selector": "duty"
+    },
+    {
+      "id": "ims-direct-on-line",
+      "collection": "island-motor-starting",
+      "title": "直接起动：外网、发电机与构网储能 k=1.2/1.5 对照，限流切换、起动时间与母线电压判据",
+      "studies": [
+        "motor-starting",
+        "power-flow"
+      ],
+      "delivery": "bundled",
+      "format": "JSON",
+      "entry": "regression/island-motor-starting/case.json",
+      "selector": "scenarios: grid-dol, gen-dol, bess-dol-k1.2, bess-dol-k1.5"
+    },
+    {
+      "id": "ims-soft-starter-vfd",
+      "collection": "island-motor-starting",
+      "title": "储能孤网的软起动器与变频起动：母线电压、起动时间、电动机 I²t 与 PCS 电流",
+      "studies": [
+        "motor-starting"
+      ],
+      "delivery": "bundled",
+      "format": "JSON",
+      "entry": "regression/island-motor-starting/case.json",
+      "selector": "scenarios: bess-soft-k1.2, bess-vfd-k1.2"
+    },
+    {
+      "id": "ims-constant-torque-stall",
+      "collection": "island-motor-starting",
+      "title": "恒转矩负载在限流电源下堵转：热保护与 PCS 过载动作时间、所需过载倍数",
+      "studies": [
+        "motor-starting",
+        "protection"
+      ],
+      "delivery": "bundled",
+      "format": "JSON",
+      "entry": "regression/island-motor-starting/case.json",
+      "selector": "scenarios: bess-dol-k1.2-compressor"
+    },
+    {
+      "id": "ims-constant-power-collapse",
+      "collection": "island-motor-starting",
+      "title": "恒功率负荷占比高时起动瞬间无运行点，及有解所需的 PCS 过载倍数",
+      "studies": [
+        "motor-starting",
+        "power-flow"
+      ],
+      "delivery": "bundled",
+      "format": "JSON",
+      "entry": "regression/island-motor-starting/case.json",
+      "selector": "scenarios: bess-dol-k1.2-cpl"
     }
   ]
 }

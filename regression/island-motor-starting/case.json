@@ -1,0 +1,41 @@
+{
+  "id": "island-motor-starting",
+  "method": "quasi-static (dynamic) motor starting per IEEE 3002.7-2018: phasor network solved at each rotor speed, double-cage induction-motor equivalent circuit, rotor equation of motion; frequency held at 50 Hz, source EMFs held at their pre-start values",
+  "frequency_hz": 50,
+  "base": {"s_mva": 10.0, "u_kv": 10.0},
+  "loads": {"p_mw": 1.5, "q_mvar": 0.4932, "zip_p": [0.4, 0.2, 0.4], "zip_q": [0.6, 0.2, 0.2]},
+  "sources": {
+    "grid": {"s_sc_mva": 100.0, "r_over_x": 0.1},
+    "gen": {"s_r_mva": 6.25, "r_pu": 0.005, "x_pu": 0.25},
+    "bess": {"s_r_mva": 4.0, "r_pu": 0.005, "x_pu": 0.10}
+  },
+  "motor": {"u_r_kv": 10.0, "s_base_mva": 0.95, "rated_slip": 0.008, "h_s": 0.8, "feeder_ohm": [0.058, 0.027],
+            "locked_rotor_time_s": 10.0,
+            "circuit_pu": {"rs": 0.008, "xs": 0.1275, "xm": 3.127, "r1": 0.03165, "x1": 0.04397, "r2": 0.01076, "x2": 0.1646}},
+  "load_torque": {"pump": {"kind": "quadratic", "breakaway": 0.10, "at_synchronous_speed": 0.95},
+                  "compressor": {"kind": "constant", "value": 0.50}},
+  "scenarios": {
+    "grid-dol": {"source": "grid", "starter": {"kind": "dol"}, "load_torque": "pump"},
+    "gen-dol": {"source": "gen", "starter": {"kind": "dol"}, "load_torque": "pump"},
+    "bess-dol-k1.2": {"source": "bess", "current_limit_pu": 1.2, "overload_s": 60.0, "starter": {"kind": "dol"},
+                      "load_torque": "pump"},
+    "bess-dol-k1.5": {"source": "bess", "current_limit_pu": 1.5, "overload_s": 10.0, "starter": {"kind": "dol"},
+                      "load_torque": "pump"},
+    "bess-soft-k1.2": {"source": "bess", "current_limit_pu": 1.2, "overload_s": 60.0,
+                       "starter": {"kind": "soft", "current_limit_pu": 3.0}, "load_torque": "pump"},
+    "bess-vfd-k1.2": {"source": "bess", "current_limit_pu": 1.2, "overload_s": 60.0,
+                      "starter": {"kind": "vfd", "ramp_s": 10.0, "efficiency": 0.93, "power_factor": 0.95,
+                                  "torque_limit_pu": 1.5}, "load_torque": "pump"},
+    "bess-dol-k1.2-compressor": {"source": "bess", "current_limit_pu": 1.2, "overload_s": 60.0,
+                                 "starter": {"kind": "dol"}, "load_torque": "compressor"},
+    "bess-dol-k1.2-cpl": {"source": "bess", "current_limit_pu": 1.2, "overload_s": 60.0, "starter": {"kind": "dol"},
+                          "load_torque": "pump",
+                          "loads": {"p_mw": 2.0, "q_mvar": 0.6574, "zip_p": [0.0, 0.0, 1.0], "zip_q": [0.0, 0.0, 1.0]}}
+  },
+  "sizing": ["bess-dol-k1.2", "bess-dol-k1.2-compressor", "bess-dol-k1.2-cpl"],
+  "criteria": {"acceleration_speed_pu": 0.98, "bus_sensitive_loads_pu": 0.85, "bus_other_loads_pu": 0.80,
+               "contactor_dropout_pu": 0.75, "voltage_targets_pu": [0.80, 0.85]},
+  "integration": {"rk4_step_s": 0.005, "stall_window_s": 30.0},
+  "tolerance": {"reference": 1e-9, "time_domain": {"s": 2e-6, "pu": 2e-7, "ratio": 2e-6}},
+  "external_tolerance": {"relative": 0.001, "s": 0.01, "pu": 0.001, "ka": 0.0005, "mw": 0.001, "ratio": 0.001}
+}

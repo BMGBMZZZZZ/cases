@@ -84,7 +84,8 @@
                 "harmonics",
                 "transient-stability",
                 "performance",
-                "protection"
+                "protection",
+                "motor-starting"
               ]
             }
           },

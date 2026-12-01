@@ -33,6 +33,7 @@ SUITES = {
     "aidc-ride-through": {"steps": [("python", "regression/aidc/ride-through/verify.py")]},
     "aidc-gpu-oscillation": {"steps": [("python", "regression/aidc/gpu-oscillation/verify.py")]},
     "microgrid-sc": {"steps": [("python", "regression/microgrid-short-circuit/verify.py")]},
+    "motor-starting": {"steps": [("python", "regression/island-motor-starting/verify.py")]},
     "results-csv": {"steps": [("python", "tools/results_csv.py", "selftest")]},
     "tr4-archive": {"steps": [UNPACK_TR4]},
     "storage": {"needs": ("node",), "steps": [("python", "regression/storage-dispatch/verify.py")]},
@@ -59,6 +60,8 @@ SUITES = {
         ("power-python", "regression/microgrid-short-circuit/verify.py", "--pandapower")]},
     "microgrid-sc-dss": {"needs": ("power",), "steps": [
         ("power-python", "regression/microgrid-short-circuit/verify.py", "--opendss")]},
+    "motor-starting-pandapower": {"needs": ("power",), "steps": [
+        ("power-python", "regression/island-motor-starting/verify.py", "--pandapower")]},
     "matpower-pglib-ac": {"needs": ("power",),
                           "steps": [("power-python", "verification/ac/check_matpower_ac.py", "public")]},
     "pandapower-networks": {"needs": ("power",), "steps": [("power-python", "public/pandapower/run_cases.py")]},
@@ -76,7 +79,7 @@ SUITES = {
 }
 DEFAULT = ("catalog", "ac-limits", "faults", "harmonics", "smib", "rustpower-5bus", "feeder-blobs",
            "ibr-protection", "capacitor-resonance", "aidc-mv-2n", "aidc-ride-through", "aidc-gpu-oscillation",
-           "microgrid-sc", "results-csv")
+           "microgrid-sc", "motor-starting", "results-csv")
 
 
 def needs(name, args):
