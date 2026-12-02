@@ -1,0 +1,33 @@
+{
+  "id": "S5",
+  "drawing": 5,
+  "name": "35 kV 并离网，50 MW 光伏 + 50 MW/200 MWh 储能，低负荷连续性",
+  "grid_connected": true,
+  "kv_station": 35,
+  "pv_mw": 50,
+  "ess_mw": 50,
+  "ess_mwh": 200,
+  "n_pv": 2,
+  "n_ess": 2,
+  "ess_blackstart": [
+    2
+  ],
+  "trafo": {
+    "count": 1,
+    "sn_mva": 25
+  },
+  "load_mw_per_section": 9.0,
+  "link35": {
+    "count": 2,
+    "r_ohm": 0.18,
+    "x_ohm": 0.25,
+    "length_km": 1.5,
+    "c_nf_per_km": 270.0,
+    "rated_a": 500.0,
+    "h_tie": false,
+    "basis": "图册 3～6 号图有电源出线 TL-O 和电源进线 TL-I 各两回，负荷侧另设 35 kV 母线。线路阻抗借用 R2 的 S–H 值。",
+    "single_h": true
+  },
+  "bus10_tie_normal": "closed",
+  "load_basis": "单台 25 MVA 主变带两段 10 kV 母线，每段负荷按 9 MW 假设。"
+}

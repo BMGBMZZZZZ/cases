@@ -1,0 +1,32 @@
+{
+  "id": "S1",
+  "drawing": 1,
+  "name": "35 kV 并离网，100 MW 光伏 + 100 MW/400 MWh 储能，8 回集电",
+  "grid_connected": true,
+  "kv_station": 35,
+  "pv_mw": 100,
+  "ess_mw": 100,
+  "ess_mwh": 400,
+  "n_pv": 4,
+  "n_ess": 4,
+  "ess_blackstart": [
+    2,
+    4
+  ],
+  "trafo": {
+    "count": 2,
+    "sn_mva": 25
+  },
+  "load_mw_per_section": 18.0,
+  "link35": {
+    "count": 2,
+    "r_ohm": 0.18,
+    "x_ohm": 0.25,
+    "length_km": 1.5,
+    "c_nf_per_km": 270.0,
+    "rated_a": 500.0,
+    "h_tie": false,
+    "basis": "R2 的 S–H 线路。图册 1、2 号图主变直接挂站内 35 kV 母线，没有这段线路；为了延续 R2 的 13 个断面保留，定版时按实际填 0 或删去。"
+  },
+  "bus10_tie_normal": "open"
+}

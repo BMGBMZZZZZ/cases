@@ -1,0 +1,307 @@
+{
+  "_说明": "八套典设的公共参数。value 为基准取值；interval 为缺资料时的假设区间 [下限, 上限]；basis 注明取值依据。各方案文件只写与本文件不同的项。",
+  "limits": {
+    "v_min_pu": 0.95,
+    "v_max_pu": 1.05,
+    "loading_max_pct": 100.0,
+    "pcc_pf_min": 0.98,
+    "basis": "沿用 1 号 R2 算例限值 0.95～1.05 p.u.；PCC 功率因数取任务书 §2.2 的 0.98。工程定版时改为批准的电压范围。"
+  },
+  "station": {
+    "vref_grid_pu": 1.0,
+    "vref_island_pu": 1.0,
+    "vref_island_options_pu": [
+      0.98,
+      1.0,
+      1.02,
+      1.04
+    ]
+  },
+  "grid": {
+    "sk_max_mva": 300.0,
+    "sk_min_mva": 180.0,
+    "rx": 0.1,
+    "z0_over_z1": null,
+    "import_cap_mw": 30.0,
+    "export_cap_mw": 0.0,
+    "basis": "短路容量和 R/X 取 1 号 R2 的常规/弱网值；z0_over_z1 为 null 表示外网不提供零序通路（35 kV 外网按非有效接地假设）；购电上限取一次方案的母线穿越功率 30 MVA；不上网为假设。"
+  },
+  "collector": {
+    "pv": {
+      "length_km": 2.0,
+      "r_ohm_per_km": 0.0692,
+      "x_ohm_per_km": 0.1218,
+      "c_nf_per_km": 231.5,
+      "rated_a": 555.0
+    },
+    "ess": {
+      "length_km": 0.2,
+      "r_ohm_per_km": 0.0692,
+      "x_ohm_per_km": 0.1218,
+      "c_nf_per_km": 231.5,
+      "rated_a": 555.0
+    },
+    "basis": "取 TR4 方案 C 的 3×300 mm² 铜缆参数及长度。10 kV 方案同样借用，定版时按实际敷设改。"
+  },
+  "sequence": {
+    "line_r0_over_r1": {
+      "value": 4.0,
+      "interval": [
+        2.0,
+        9.0
+      ]
+    },
+    "line_x0_over_x1": {
+      "value": 3.0,
+      "interval": [
+        2.0,
+        9.0
+      ]
+    },
+    "line_c0_over_c1": {
+      "value": 1.0,
+      "interval": [
+        0.6,
+        1.0
+      ]
+    },
+    "basis": "方案 C 导出值在 2（500 mm²）到 9（300 mm²）之间，且标注为占位，未经实测。"
+  },
+  "transformer": {
+    "vk_percent": 8.0,
+    "vkr_percent": 0.8,
+    "tap_step_percent": 2.5,
+    "tap_min": -3,
+    "tap_max": 3,
+    "vector_group": "YNd11",
+    "hv_neutral_grounded": false,
+    "oltc": true,
+    "basis": "图册：SZ 型有载调压，35±3×2.5%/10.5 kV，YNd11，Uk=8%。电阻 0.8% 取 R2。高压侧中性点按不接地运行（35 kV 接地点由接地变提供）为假设。"
+  },
+  "grounding": {
+    "ngr35": {
+      "r_ohm": {
+        "value": 50.5,
+        "interval": [
+          20.0,
+          101.0
+        ]
+      },
+      "x0_zig_ohm": {
+        "value": 40.0,
+        "interval": [
+          20.0,
+          60.0
+        ]
+      }
+    },
+    "coil10": {
+      "detuning": {
+        "value": -0.08,
+        "interval": [
+          -0.15,
+          -0.05
+        ]
+      },
+      "damping": 0.03
+    },
+    "basis": "35 kV 小电阻接地、10 kV 消弧线圈接地取一次方案模板条件。电阻 50.5 Ω、接地变零序电抗 40 Ω 取方案 C 导出值，actual_grounding_confirmed=false。消弧线圈按过补偿 5%～15% 假设。 每段 10 kV 母线下游电缆的对地电容另按 500～8000 nF 假设（模板只画到 X 点）。",
+    "c_extra_10kv_nf": {
+      "value": 2000.0,
+      "interval": [
+        500.0,
+        8000.0
+      ]
+    }
+  },
+  "pv_inverter": {
+    "k_limit": {
+      "value": 1.2,
+      "interval": [
+        1.1,
+        1.5
+      ]
+    },
+    "k_q": {
+      "value": 2.0,
+      "interval": [
+        1.5,
+        3.0
+      ]
+    },
+    "v_lvrt_pu": 0.9,
+    "neg_seq": {
+      "value": "suppressed",
+      "options": [
+        "suppressed",
+        "y2"
+      ]
+    },
+    "y2_pu": 2.0,
+    "lvrt_withstand_s": {
+      "value": 0.625,
+      "interval": [
+        0.15,
+        2.0
+      ]
+    },
+    "basis": "限流倍数取方案 C 的 1.2；无功电流系数、负序控制方式、低穿耐受时间没有厂家资料，按区间处理。"
+  },
+  "pcs": {
+    "gfm": true,
+    "xv_pu": 0.1,
+    "k_limit": {
+      "value": 1.2,
+      "interval": [
+        1.1,
+        1.5
+      ]
+    },
+    "neg_seq": {
+      "value": "suppressed",
+      "options": [
+        "suppressed",
+        "y2"
+      ]
+    },
+    "y2_pu": 2.0,
+    "limit_duration_s": {
+      "value": 0.3,
+      "interval": [
+        0.2,
+        2.0
+      ]
+    },
+    "soc_min": 0.1,
+    "soc_max": 1.0,
+    "soc_island_reserve": 0.3,
+    "soc_init": 0.5,
+    "eff_charge": 1.0,
+    "eff_discharge": 0.95,
+    "q_cap_frac": 0.4,
+    "basis": "虚拟电抗 0.1 p.u.、限流 1.2 倍、放电效率 0.95 取 R2；限流平台 0.3 s 取验收对照页的例证；方案 C 记录为 1.5 倍/0.2 s，故列区间。"
+  },
+  "diesel": {
+    "enabled": false,
+    "sn_mva": 2.5,
+    "cos_phi": 0.8,
+    "xd2_pu": {
+      "value": 0.15,
+      "interval": [
+        0.12,
+        0.25
+      ]
+    },
+    "x2_over_xd2": {
+      "value": 1.0,
+      "interval": [
+        1.0,
+        1.5
+      ]
+    },
+    "x0_pu": 0.08,
+    "rn_ohm": null,
+    "rx": 0.05,
+    "basis": "图册 10 kV 侧每段有柴油发电机组间隔（应急模块），容量未标注，按 2.5 MVA 假设；默认不投，纯离网方案可改 enabled。"
+  },
+  "motor": {
+    "lrc": 6.0,
+    "rx": 0.1,
+    "cos_phi": 0.82,
+    "eff": 0.91,
+    "kss": {
+      "value": 1.5,
+      "interval": [
+        1.3,
+        2.5
+      ]
+    },
+    "basis": "堵转倍数等取方案 C 电动机记录；综合自启动系数为假设区间。"
+  },
+  "svg": {
+    "q_mvar_per_section": 10.0,
+    "basis": "R2 的站端补偿算例取 10 Mvar。"
+  },
+  "cap10": {
+    "step_mvar": 3.0,
+    "steps_per_section": 1,
+    "bus": "L",
+    "basis": "图册电容器间隔在 10 kV 母线；容量取 R2 就地补偿算例的每段 3 Mvar。"
+  },
+  "feeder": {
+    "LF": {
+      "r_ohm": 0.04,
+      "x_ohm": 0.07,
+      "length_km": 0.5,
+      "c_nf_per_km": 300.0,
+      "rated_a": 1200.0
+    },
+    "FX": {
+      "r_ohm": 0.05,
+      "x_ohm": 0.075,
+      "length_km": 0.6,
+      "c_nf_per_km": 300.0,
+      "rated_a": 800.0
+    },
+    "basis": "阻抗和载流量取 R2；长度和电容仅用于接地电容电流，属假设。"
+  },
+  "load": {
+    "pf_F": 0.95,
+    "pf_X": 0.9,
+    "share_F": 0.5556,
+    "class_F": "二级及以上",
+    "class_X": "三级",
+    "motor_mw_per_section": 2.5,
+    "basis": "R2：F 点 10 MW/0.95，X 点 8 MW/0.90。电动机 2.5 MW 取方案 C，计入 F 点负荷内，仅用于短路和自启动。"
+  },
+  "equipment": {
+    "breaker_ka": 31.5,
+    "peak_ka": 80.0,
+    "thermal_s": 3.0,
+    "ct": {
+      "pcc": 800,
+      "collector": 600,
+      "tie35": 800,
+      "tl": 800,
+      "trafo_hv": 600,
+      "trafo_lv": 2000,
+      "tie10": 2000,
+      "feeder10": 600,
+      "cap": 300,
+      "gs": 50,
+      "svg": 300,
+      "dg": 300
+    },
+    "basis": "图册：开关柜 31.5 kA/3 s；CT 取图册多变比的上档。峰值耐受按 2.5 倍取 80 kA 为假设。"
+  },
+  "protection": {
+    "k_rel_I": 1.3,
+    "k_rel_II": 1.1,
+    "k_rel_III": 1.2,
+    "k_re": 0.95,
+    "k_sen_main": 1.5,
+    "k_sen_backup": 1.2,
+    "k_sen_I": 1.0,
+    "dt_s": 0.3,
+    "t_min_s": 0.0,
+    "k_rel_51v": 1.2,
+    "u_lv_block_pu": 0.7,
+    "u2_block_pu": 0.06,
+    "k_rel_87_unbal": 1.5,
+    "diff_min_pickup_in": 0.3,
+    "k_sen_87": 2.0,
+    "k_rel_0": 1.5,
+    "k_sen_0": 1.5,
+    "u0_59n_pu": 0.15,
+    "basis": "可靠系数、返回系数、灵敏系数、级差为保护整定的常用取值（行业惯例）。DL/T 584-2017 的对应条款未逐条核对，定版前须由整定人员按规程和装置说明书确认。"
+  },
+  "transient": {
+    "f_min_hz": 49.2,
+    "f_max_hz": 50.2,
+    "f_out_s": 0.2,
+    "basis": "任务书 §2.2 的频率范围及越界时间。"
+  },
+  "mode_rules": {
+    "basis": "R1 单岛、R2 辐射不成环、R3 无空充元件、R4 35 kV 接地点唯一、R5 10 kV 消弧线圈唯一。"
+  }
+}

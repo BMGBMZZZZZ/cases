@@ -1,0 +1,31 @@
+{
+  "id": "S7",
+  "drawing": 7,
+  "name": "10 kV 并离网，20 MW 光伏 + 20 MW/80 MWh 储能，4 回集电",
+  "grid_connected": true,
+  "kv_station": 10,
+  "pv_mw": 20,
+  "ess_mw": 20,
+  "ess_mwh": 80,
+  "n_pv": 2,
+  "n_ess": 2,
+  "ess_blackstart": [
+    2
+  ],
+  "trafo": null,
+  "load_mw_per_section": 3.6,
+  "link35": null,
+  "bus10_tie_normal": "closed",
+  "grid_override": {
+    "sk_max_mva": 150.0,
+    "sk_min_mva": 80.0,
+    "import_cap_mw": 10.0
+  },
+  "svg_override": {
+    "q_mvar_per_section": 3.0
+  },
+  "cap10_override": {
+    "steps_per_section": 0
+  },
+  "load_basis": "10 kV 直配，无主变。每段负荷 3.6 MW、外网短路容量 80～150 MVA、购电上限 10 MW 均为假设。图册 7、8 号图 10 kV 侧无电容器间隔，无功由 SVG 提供。"
+}
