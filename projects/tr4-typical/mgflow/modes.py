@@ -103,6 +103,12 @@ def enumerate_modes(m) -> tuple[list, dict]:
         legal.append({"switches": mode, "regime": regime, "category": cat, "out": out})
     # 排序并编号：正常方式在前
     legal.sort(key=lambda x: (x["regime"] != "grid", x["category"] != "正常", len(x["out"]), tuple(-v for v in x["switches"].values())))
+    # 图册“全部合上”的接线在带双联络的方案里本身成环、不合法；此时把全部主设备投入的方式都算作正常方式（编号不变）
+    for rg in {x["regime"] for x in legal}:
+        if not any(x["category"] == "正常" for x in legal if x["regime"] == rg):
+            for x in legal:
+                if x["regime"] == rg and not x["out"]:
+                    x["category"] = "正常"
     cnt = {"grid": 0, "island": 0}
     pf_seen = {}
     for x in legal:

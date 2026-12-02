@@ -225,8 +225,8 @@
   "cap10": {
     "step_mvar": 3.0,
     "steps_per_section": 1,
-    "bus": "L",
-    "basis": "图册电容器间隔在 10 kV 母线；容量取 R2 就地补偿算例的每段 3 Mvar。"
+    "bus": "F",
+    "basis": "图册电容器间隔在 10 kV 母线；容量取 R2 就地补偿算例的每段 3 Mvar。 2026-12 用户决定：电容器由 L 母线改为 F 点就地补偿（每段 3 Mvar×1），原因是 stress 场景 L–F 馈线满载。"
   },
   "feeder": {
     "LF": {

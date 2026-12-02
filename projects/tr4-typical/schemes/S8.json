@@ -13,7 +13,7 @@
     2
   ],
   "trafo": null,
-  "load_mw_per_section": 3.6,
+  "load_mw_per_section": 1.44,
   "link35": null,
   "bus10_tie_normal": "closed",
   "grid_override": {
@@ -27,5 +27,8 @@
   "cap10_override": {
     "steps_per_section": 0
   },
-  "load_basis": "10 kV 直配，无主变。每段负荷 3.6 MW、外网短路容量 80～150 MVA、购电上限 10 MW 均为假设。图册 7、8 号图 10 kV 侧无电容器间隔，无功由 SVG 提供。"
+  "load_basis": "2026-12 用户决定纯离网方案降负荷规模。每段由 3.6 MW 降到 1.44 MW（×0.4），取值准则：能量层 base 场景孤网供电率 ≥ 99%（实得 99.19%，stress 96.04%）；最大单台电动机同比例降到 1.0 MW。倍数为暂定，可改。",
+  "load": {
+    "motor_mw_per_section": 1.0
+  }
 }

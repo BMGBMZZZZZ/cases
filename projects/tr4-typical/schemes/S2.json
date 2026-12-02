@@ -17,7 +17,7 @@
     "count": 2,
     "sn_mva": 25
   },
-  "load_mw_per_section": 18.0,
+  "load_mw_per_section": 7.2,
   "link35": {
     "count": 2,
     "r_ohm": 0.18,
@@ -28,5 +28,9 @@
     "h_tie": false,
     "basis": "R2 的 S–H 线路。图册 1、2 号图主变直接挂站内 35 kV 母线，没有这段线路；为了延续 R2 的 13 个断面保留，定版时按实际填 0 或删去。"
   },
-  "bus10_tie_normal": "open"
+  "bus10_tie_normal": "open",
+  "load": {
+    "motor_mw_per_section": 1.0
+  },
+  "load_basis": "2026-12 用户决定纯离网方案降负荷规模。每段由 18.0 MW 降到 7.2 MW（×0.4），取值准则：能量层 base 场景孤网供电率 ≥ 99%（实得 99.19%，stress 96.04%）；最大单台电动机同比例降到 1.0 MW。倍数为暂定，可改。"
 }

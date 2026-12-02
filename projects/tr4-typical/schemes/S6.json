@@ -16,7 +16,7 @@
     "count": 1,
     "sn_mva": 25
   },
-  "load_mw_per_section": 9.0,
+  "load_mw_per_section": 3.6,
   "link35": {
     "count": 2,
     "r_ohm": 0.18,
@@ -29,5 +29,8 @@
     "single_h": true
   },
   "bus10_tie_normal": "closed",
-  "load_basis": "单台 25 MVA 主变带两段 10 kV 母线，每段负荷按 9 MW 假设。"
+  "load_basis": "2026-12 用户决定纯离网方案降负荷规模。每段由 9.0 MW 降到 3.6 MW（×0.4），取值准则：能量层 base 场景孤网供电率 ≥ 99%（实得 99.19%，stress 96.04%）；最大单台电动机同比例降到 1.0 MW。倍数为暂定，可改。",
+  "load": {
+    "motor_mw_per_section": 1.0
+  }
 }
