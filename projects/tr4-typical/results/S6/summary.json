@@ -1,0 +1,47 @@
+{
+ "overview": {
+  "scheme": "S6",
+  "name": "35 kV 纯离网，50 MW 光伏 + 50 MW/200 MWh 储能，低负荷连续性",
+  "switches": 9,
+  "combinations": 512,
+  "legal_modes": 12,
+  "pf_distinct": 3,
+  "sc_distinct": 3,
+  "selected_modes": "I01 I05 I09",
+  "uncovered_normal_hours": 0,
+  "sections": 30,
+  "ik_max_ka": 10.67,
+  "equipment_ok": true,
+  "sc_nonconverged": 0,
+  "setting_zones": 2,
+  "settings": 189,
+  "settings_feasible": 59,
+  "settings_partly": 0,
+  "settings_infeasible": 130,
+  "transient_tasks": 4,
+  "island_served_pct_base": 72.124
+ },
+ "mode_stats": {
+  "total": 512,
+  "legal": 12,
+  "rejected_first_rule": {
+   "R1": 448,
+   "R2": 16,
+   "R3": 0,
+   "R4": 24,
+   "R5": 12
+  }
+ },
+ "zone_conflicts": [
+  [
+   "I01",
+   "I09",
+   1,
+   [
+    "TL2",
+    "L35-7",
+    "零序过流"
+   ]
+  ]
+ ]
+}

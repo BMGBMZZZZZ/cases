@@ -1,7 +1,8 @@
 """验算 4：I_L.max 手算抽查 + 手算一组定值（S1，1 号二级馈线 FX1 与 1 号主变 T1）。
 
 需先运行 run.py 生成 results/S1。
-  I_L.max：取正常并网方式里 FX1 电流最大的断面，用该断面 X1 的负荷和电压手算 I = S/(√3·U)。
+  电流抽查：取入选断面里正常并网方式 FX1 电流最大的一个，用该断面 X1 的负荷和电压手算 I = S/(√3·U)，
+            与潮流结果比较（差值来自电缆充电电流）；并确认全年 I_L.max 不小于它。
   F-3 过流Ⅲ段下限 = K_rel·K_ss/K_re·I_L.max = 1.2×1.5/0.95×I_L.max
   F-4 复压过流下限 = K_rel/K_re·I_L.max = 1.2/0.95×I_L.max
   T-1 纵差最小动作电流下限 = 1.5×(0.1+0.075+0.05)·I_n，I_n = S_n/(√3·U_n)
@@ -31,8 +32,10 @@ s = max(secs, key=lambda x: x["expect"]["i_a"]["FX1"])
 p, q, u = s["loads_mw"]["LD_X1"], s["loads_mvar"]["LD_X1"], s["expect"]["vm_pu"]["X1"]
 i_hand = 1000 * math.hypot(p, q) / (math.sqrt(3) * 10.5 * u)
 print(f"断面 {s['id']}（{s['scenario']} 第 {s['hour']} h）：X1 负荷 {p:.3f} MW + j{q:.3f} Mvar，电压 {u:.4f} p.u.")
+cmp("FX1 该断面电流 (A)", i_hand, s["expect"]["i_a"]["FX1"], tol=1e-2)
 il = next(float(r["i_lmax_a"]) for r in rd("03_ilmax.csv") if r["mode"] == "G01" and r["branch"] == "FX1")
-cmp("FX1 I_L.max (A)", i_hand, il)
+print(f"G01 全年 FX1 的 I_L.max = {il:.1f} A（不小于上面抽查断面的电流）")
+ok &= il >= s["expect"]["i_a"]["FX1"] - 0.1
 st = rd("07_settings.csv")
 zone = next(r["zone"] for r in rd("07_zones.csv") if r["mode"] == "G01")
 get = lambda relay, func: next(r for r in st if r["zone"] == zone and r["relay"] == relay and r["function"] == func)

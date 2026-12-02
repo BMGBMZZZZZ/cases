@@ -1,0 +1,77 @@
+{
+ "overview": {
+  "scheme": "S2",
+  "name": "35 kV 纯离网，100 MW 光伏 + 100 MW/400 MWh 储能，8 回集电",
+  "switches": 10,
+  "combinations": 1024,
+  "legal_modes": 12,
+  "pf_distinct": 4,
+  "sc_distinct": 4,
+  "selected_modes": "I01 I05 I09",
+  "uncovered_normal_hours": 167,
+  "sections": 30,
+  "ik_max_ka": 18.917,
+  "equipment_ok": true,
+  "sc_nonconverged": 8,
+  "setting_zones": 2,
+  "settings": 266,
+  "settings_feasible": 114,
+  "settings_partly": 0,
+  "settings_infeasible": 152,
+  "transient_tasks": 6,
+  "island_served_pct_base": 72.124
+ },
+ "mode_stats": {
+  "total": 1024,
+  "legal": 12,
+  "rejected_first_rule": {
+   "R1": 880,
+   "R2": 16,
+   "R3": 64,
+   "R4": 36,
+   "R5": 16
+  }
+ },
+ "zone_conflicts": [
+  [
+   "I01",
+   "I05",
+   4,
+   [
+    "FX2",
+    "F-2",
+    "过流Ⅱ段"
+   ]
+  ],
+  [
+   "I01",
+   "I09",
+   4,
+   [
+    "FX2",
+    "F-2",
+    "过流Ⅱ段"
+   ]
+  ],
+  [
+   "I03",
+   "I05",
+   4,
+   [
+    "FX2",
+    "F-2",
+    "过流Ⅱ段"
+   ]
+  ],
+  [
+   "I03",
+   "I09",
+   4,
+   [
+    "FX2",
+    "F-2",
+    "过流Ⅱ段"
+   ]
+  ]
+ ]
+}

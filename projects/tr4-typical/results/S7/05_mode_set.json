@@ -1,0 +1,77 @@
+{
+ "selection": {
+  "grid": {
+   "candidates": 1,
+   "selected": [
+    "G01"
+   ],
+   "roles": {
+    "G01": {
+     "category": "正常",
+     "hours_covered": 17520,
+     "outages_covered": [],
+     "equivalents": [
+      "G02"
+     ]
+    }
+   },
+   "uncovered_normal_hours": 0,
+   "uncovered_by_scenario": {
+    "base": 0,
+    "stress": 0
+   },
+   "outage_without_feasible_mode": [],
+   "outage_without_legal_mode": [
+    "BC10"
+   ]
+  },
+  "island": {
+   "candidates": 1,
+   "selected": [
+    "I01"
+   ],
+   "roles": {
+    "I01": {
+     "category": "正常",
+     "hours_covered": 17517,
+     "outages_covered": [],
+     "equivalents": [
+      "I02"
+     ]
+    }
+   },
+   "uncovered_normal_hours": 3,
+   "uncovered_by_scenario": {
+    "base": 0,
+    "stress": 3
+   },
+   "outage_without_feasible_mode": [],
+   "outage_without_legal_mode": [
+    "BC10"
+   ]
+  }
+ },
+ "upgrade_trials": [
+  {
+   "regime": "island",
+   "mode": "I01",
+   "option": "每段 10 kV 电容器增至 2 组（2×3 Mvar）",
+   "remaining_uncovered_hours": 3,
+   "before": 3
+  },
+  {
+   "regime": "island",
+   "mode": "I01",
+   "option": "电容器改为 F 点就地补偿（每段 3 Mvar）",
+   "remaining_uncovered_hours": 3,
+   "before": 3
+  },
+  {
+   "regime": "island",
+   "mode": "I01",
+   "option": "L–F、F–X 馈线改双回（阻抗减半、载流量加倍）",
+   "remaining_uncovered_hours": 3,
+   "before": 3
+  }
+ ]
+}

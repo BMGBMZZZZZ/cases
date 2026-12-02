@@ -1,0 +1,10 @@
+﻿mode,branch,role,i_lmax_a,hour,scenario,i_lmax_incl_n1_a,n1_from_mode,rated_a,loading_incl_n1_pct
+I01,C_PV1,col_pv,552.7,1500,stress,552.7,,555.0,99.6
+I01,C_PV2,col_pv,552.7,1500,stress,552.7,,555.0,99.6
+I01,C_ESS1,col_ess,419.8,227,stress,419.8,,555.0,75.6
+I01,C_ESS2,col_ess,419.8,227,stress,419.8,,555.0,75.6
+I01,LF1,feeder,245.7,42,stress,245.7,,1200.0,20.5
+I01,FX1,feeder,112.9,42,stress,112.9,,800.0,14.1
+I01,LF2,feeder,245.7,42,stress,245.7,,1200.0,20.5
+I01,FX2,feeder,112.9,42,stress,112.9,,800.0,14.1
+I01,BC10,tie,91.8,3202,stress,91.8,,1250.0,7.3

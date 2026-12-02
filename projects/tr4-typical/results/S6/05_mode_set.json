@@ -1,0 +1,61 @@
+{
+ "selection": {
+  "island": {
+   "candidates": 3,
+   "selected": [
+    "I01",
+    "I05",
+    "I09"
+   ],
+   "roles": {
+    "I01": {
+     "category": "非正常联络",
+     "hours_covered": 17520,
+     "outages_covered": [
+      "BC35"
+     ],
+     "equivalents": [
+      "I02",
+      "I03",
+      "I04"
+     ]
+    },
+    "I05": {
+     "category": "检修或N-1：TL2 退出",
+     "hours_covered": 17520,
+     "outages_covered": [
+      "TL2"
+     ],
+     "equivalents": [
+      "I06",
+      "I07",
+      "I08"
+     ]
+    },
+    "I09": {
+     "category": "检修或N-1：TL1 退出",
+     "hours_covered": 17520,
+     "outages_covered": [
+      "TL1"
+     ],
+     "equivalents": [
+      "I10",
+      "I11",
+      "I12"
+     ]
+    }
+   },
+   "uncovered_normal_hours": 0,
+   "uncovered_by_scenario": {
+    "base": 0,
+    "stress": 0
+   },
+   "outage_without_feasible_mode": [],
+   "outage_without_legal_mode": [
+    "T1",
+    "BC10"
+   ]
+  }
+ },
+ "upgrade_trials": []
+}

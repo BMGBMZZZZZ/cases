@@ -1,0 +1,110 @@
+{
+ "scenarios": {
+  "base": {
+   "load_factor": 1.0,
+   "pv_shape": "pv_pu",
+   "cloudy_weeks": [],
+   "desc": "首年基准"
+  },
+  "stress": {
+   "load_factor": 1.15,
+   "pv_shape": "pv_aged_pu",
+   "cloudy_weeks": [
+    [
+     336,
+     504
+    ],
+    [
+     4704,
+     4872
+    ]
+   ],
+   "cloudy_factor": 0.2,
+   "desc": "压力场景：负荷增长 15%、光伏老化、冬夏各一周阴雨（光伏按 20%）；系数为假设"
+  }
+ },
+ "result": {
+  "grid/base": {
+   "demand_mwh": 117441.0,
+   "served_pct": 100.0,
+   "shed_mwh": 0.0,
+   "shed_hours": 0,
+   "pv_used_pct": 92.71,
+   "import_mwh": 36422.7,
+   "dg_mwh": 0.0,
+   "soc_min": 0.3,
+   "states_triggered": {
+    "G_PV_CHARGE": 2094,
+    "G_PV_CURTAIL": 517,
+    "G_ESS_DISCHARGE": 2761,
+    "G_IMPORT": 3388
+   },
+   "states_removed": [
+    "G_PV_EXPORT",
+    "G_RESERVE_USED",
+    "G_SHED"
+   ]
+  },
+  "grid/stress": {
+   "demand_mwh": 135057.2,
+   "served_pct": 100.0,
+   "shed_mwh": 0.0,
+   "shed_hours": 0,
+   "pv_used_pct": 94.24,
+   "import_mwh": 51836.9,
+   "dg_mwh": 0.0,
+   "soc_min": 0.3,
+   "states_triggered": {
+    "G_PV_CHARGE": 1967,
+    "G_PV_CURTAIL": 441,
+    "G_ESS_DISCHARGE": 2209,
+    "G_IMPORT": 4143
+   },
+   "states_removed": [
+    "G_PV_EXPORT",
+    "G_RESERVE_USED",
+    "G_SHED"
+   ]
+  },
+  "island/base": {
+   "demand_mwh": 117441.0,
+   "served_pct": 72.124,
+   "shed_mwh": 32737.4,
+   "shed_hours": 3037,
+   "pv_used_pct": 97.01,
+   "import_mwh": 0.0,
+   "dg_mwh": 0.0,
+   "soc_min": 0.1,
+   "states_triggered": {
+    "I_PV_CHARGE": 2398,
+    "I_PV_CURTAIL": 213,
+    "I_ESS_DISCHARGE": 3112,
+    "I_SHED_L3": 436,
+    "I_SHED_L2": 2601
+   },
+   "states_removed": [
+    "I_DIESEL"
+   ]
+  },
+  "island/stress": {
+   "demand_mwh": 135057.2,
+   "served_pct": 64.106,
+   "shed_mwh": 48476.8,
+   "shed_hours": 3859,
+   "pv_used_pct": 98.13,
+   "import_mwh": 0.0,
+   "dg_mwh": 0.0,
+   "soc_min": 0.1,
+   "states_triggered": {
+    "I_PV_CHARGE": 2261,
+    "I_PV_CURTAIL": 147,
+    "I_ESS_DISCHARGE": 2493,
+    "I_SHED_L3": 468,
+    "I_SHED_L2": 3391
+   },
+   "states_removed": [
+    "I_DIESEL"
+   ]
+  }
+ }
+}

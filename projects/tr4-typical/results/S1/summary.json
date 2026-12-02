@@ -1,0 +1,157 @@
+{
+ "overview": {
+  "scheme": "S1",
+  "name": "35 kV 并离网，100 MW 光伏 + 100 MW/400 MWh 储能，8 回集电",
+  "switches": 11,
+  "combinations": 2048,
+  "legal_modes": 24,
+  "pf_distinct": 8,
+  "sc_distinct": 8,
+  "selected_modes": "G01 G05 G09 I01 I05 I09",
+  "uncovered_normal_hours": 640,
+  "sections": 30,
+  "ik_max_ka": 23.465,
+  "equipment_ok": true,
+  "sc_nonconverged": 8,
+  "setting_zones": 2,
+  "settings": 272,
+  "settings_feasible": 119,
+  "settings_partly": 105,
+  "settings_infeasible": 48,
+  "transient_tasks": 13,
+  "island_served_pct_base": 72.124
+ },
+ "mode_stats": {
+  "total": 2048,
+  "legal": 24,
+  "rejected_first_rule": {
+   "R1": 1760,
+   "R2": 32,
+   "R3": 128,
+   "R4": 72,
+   "R5": 32
+  }
+ },
+ "zone_conflicts": [
+  [
+   "G01",
+   "G05",
+   1,
+   [
+    "IN1",
+    "P-1",
+    "过流Ⅲ段（外网侧供给）"
+   ]
+  ],
+  [
+   "G01",
+   "G09",
+   1,
+   [
+    "IN1",
+    "P-1",
+    "过流Ⅲ段（外网侧供给）"
+   ]
+  ],
+  [
+   "G01",
+   "I05",
+   4,
+   [
+    "FX2",
+    "F-2",
+    "过流Ⅱ段"
+   ]
+  ],
+  [
+   "G01",
+   "I09",
+   4,
+   [
+    "FX2",
+    "F-2",
+    "过流Ⅱ段"
+   ]
+  ],
+  [
+   "G03",
+   "G05",
+   1,
+   [
+    "IN1",
+    "P-1",
+    "过流Ⅲ段（外网侧供给）"
+   ]
+  ],
+  [
+   "G03",
+   "G09",
+   1,
+   [
+    "IN1",
+    "P-1",
+    "过流Ⅲ段（外网侧供给）"
+   ]
+  ],
+  [
+   "G03",
+   "I05",
+   4,
+   [
+    "FX2",
+    "F-2",
+    "过流Ⅱ段"
+   ]
+  ],
+  [
+   "G03",
+   "I09",
+   4,
+   [
+    "FX2",
+    "F-2",
+    "过流Ⅱ段"
+   ]
+  ],
+  [
+   "I01",
+   "I05",
+   4,
+   [
+    "FX2",
+    "F-2",
+    "过流Ⅱ段"
+   ]
+  ],
+  [
+   "I01",
+   "I09",
+   4,
+   [
+    "FX2",
+    "F-2",
+    "过流Ⅱ段"
+   ]
+  ],
+  [
+   "I03",
+   "I05",
+   4,
+   [
+    "FX2",
+    "F-2",
+    "过流Ⅱ段"
+   ]
+  ],
+  [
+   "I03",
+   "I09",
+   4,
+   [
+    "FX2",
+    "F-2",
+    "过流Ⅱ段"
+   ]
+  ]
+ ]
+}

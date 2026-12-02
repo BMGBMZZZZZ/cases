@@ -1,0 +1,4 @@
+﻿mode,outage,successor,transfer,result,note
+G01,PCC,I01,无需操作,可转供,非计划孤岛，须暂态复核
+G01,BC10,,,失去单岛供电（部分或全部负荷失电）,
+I01,BC10,,,失去单岛供电（部分或全部负荷失电）,

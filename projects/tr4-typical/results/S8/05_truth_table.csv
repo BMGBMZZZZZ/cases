@@ -1,0 +1,2 @@
+﻿mode,regime,category,BC10,GS10_1,GS10_2,condition,grounding_alternatives
+I01,island,正常,1,1,0,孤网（PCC 分或无外网）；全部主设备投入,I02

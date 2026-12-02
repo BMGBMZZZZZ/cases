@@ -1,0 +1,117 @@
+{
+ "selection": {
+  "grid": {
+   "candidates": 11,
+   "selected": [
+    "G03",
+    "G23",
+    "G31"
+   ],
+   "roles": {
+    "G03": {
+     "category": "非正常联络",
+     "hours_covered": 17520,
+     "outages_covered": [
+      "BC10",
+      "BC35"
+     ],
+     "equivalents": [
+      "G04"
+     ]
+    },
+    "G23": {
+     "category": "检修或N-1：TL2、T2 退出",
+     "hours_covered": 5190,
+     "outages_covered": [
+      "BCH",
+      "T2",
+      "TL2"
+     ],
+     "equivalents": [
+      "G24",
+      "G25",
+      "G26"
+     ]
+    },
+    "G31": {
+     "category": "检修或N-1：TL1、T1 退出",
+     "hours_covered": 5190,
+     "outages_covered": [
+      "BCH",
+      "T1",
+      "TL1"
+     ],
+     "equivalents": [
+      "G32",
+      "G33",
+      "G34"
+     ]
+    }
+   },
+   "uncovered_normal_hours": 0,
+   "uncovered_by_scenario": {
+    "base": 0,
+    "stress": 0
+   },
+   "outage_without_feasible_mode": [],
+   "outage_without_legal_mode": []
+  },
+  "island": {
+   "candidates": 11,
+   "selected": [
+    "I03",
+    "I23",
+    "I31"
+   ],
+   "roles": {
+    "I03": {
+     "category": "非正常联络",
+     "hours_covered": 17520,
+     "outages_covered": [
+      "BC10",
+      "BC35"
+     ],
+     "equivalents": [
+      "I04"
+     ]
+    },
+    "I23": {
+     "category": "检修或N-1：TL2、T2 退出",
+     "hours_covered": 9593,
+     "outages_covered": [
+      "BCH",
+      "T2",
+      "TL2"
+     ],
+     "equivalents": [
+      "I24",
+      "I25",
+      "I26"
+     ]
+    },
+    "I31": {
+     "category": "检修或N-1：TL1、T1 退出",
+     "hours_covered": 9593,
+     "outages_covered": [
+      "BCH",
+      "T1",
+      "TL1"
+     ],
+     "equivalents": [
+      "I32",
+      "I33",
+      "I34"
+     ]
+    }
+   },
+   "uncovered_normal_hours": 0,
+   "uncovered_by_scenario": {
+    "base": 0,
+    "stress": 0
+   },
+   "outage_without_feasible_mode": [],
+   "outage_without_legal_mode": []
+  }
+ },
+ "upgrade_trials": []
+}

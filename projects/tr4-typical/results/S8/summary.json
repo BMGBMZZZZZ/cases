@@ -1,0 +1,36 @@
+{
+ "overview": {
+  "scheme": "S8",
+  "name": "10 kV 纯离网，20 MW 光伏 + 20 MW/80 MWh 储能，4 回集电",
+  "switches": 3,
+  "combinations": 8,
+  "legal_modes": 2,
+  "pf_distinct": 1,
+  "sc_distinct": 1,
+  "selected_modes": "I01",
+  "uncovered_normal_hours": 3,
+  "sections": 10,
+  "ik_max_ka": 5.724,
+  "equipment_ok": true,
+  "sc_nonconverged": 30,
+  "setting_zones": 1,
+  "settings": 62,
+  "settings_feasible": 17,
+  "settings_partly": 0,
+  "settings_infeasible": 45,
+  "transient_tasks": 3,
+  "island_served_pct_base": 72.124
+ },
+ "mode_stats": {
+  "total": 8,
+  "legal": 2,
+  "rejected_first_rule": {
+   "R1": 4,
+   "R2": 0,
+   "R3": 0,
+   "R4": 0,
+   "R5": 2
+  }
+ },
+ "zone_conflicts": []
+}

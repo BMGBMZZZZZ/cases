@@ -1,0 +1,7 @@
+﻿zone,mode,regime,category,also_applies_to
+1,G01,grid,非正常联络,G02、G03、G04
+1,G05,grid,检修或N-1：TL2 退出,G06、G07、G08
+1,I01,island,非正常联络,I02、I03、I04
+1,I05,island,检修或N-1：TL2 退出,I06、I07、I08
+2,G09,grid,检修或N-1：TL1 退出,G10、G11、G12
+2,I09,island,检修或N-1：TL1 退出,I10、I11、I12

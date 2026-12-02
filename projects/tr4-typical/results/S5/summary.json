@@ -1,0 +1,77 @@
+{
+ "overview": {
+  "scheme": "S5",
+  "name": "35 kV 并离网，50 MW 光伏 + 50 MW/200 MWh 储能，低负荷连续性",
+  "switches": 10,
+  "combinations": 1024,
+  "legal_modes": 24,
+  "pf_distinct": 6,
+  "sc_distinct": 6,
+  "selected_modes": "G01 G05 G09 I01 I05 I09",
+  "uncovered_normal_hours": 0,
+  "sections": 30,
+  "ik_max_ka": 15.359,
+  "equipment_ok": true,
+  "sc_nonconverged": 0,
+  "setting_zones": 2,
+  "settings": 195,
+  "settings_feasible": 65,
+  "settings_partly": 91,
+  "settings_infeasible": 39,
+  "transient_tasks": 11,
+  "island_served_pct_base": 72.124
+ },
+ "mode_stats": {
+  "total": 1024,
+  "legal": 24,
+  "rejected_first_rule": {
+   "R1": 896,
+   "R2": 32,
+   "R3": 0,
+   "R4": 48,
+   "R5": 24
+  }
+ },
+ "zone_conflicts": [
+  [
+   "G01",
+   "G09",
+   1,
+   [
+    "TL2",
+    "L35-7",
+    "零序过流"
+   ]
+  ],
+  [
+   "G01",
+   "I09",
+   1,
+   [
+    "TL2",
+    "L35-7",
+    "零序过流"
+   ]
+  ],
+  [
+   "G09",
+   "I01",
+   1,
+   [
+    "TL2",
+    "L35-7",
+    "零序过流"
+   ]
+  ],
+  [
+   "I01",
+   "I09",
+   1,
+   [
+    "TL2",
+    "L35-7",
+    "零序过流"
+   ]
+  ]
+ ]
+}
