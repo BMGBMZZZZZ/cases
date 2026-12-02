@@ -120,9 +120,14 @@ def main():
         for k, v in ex.map(_scan_task, scans, chunksize=1):
             scan[k] = v
     print(f"短路扫描完成，已用 {time.time() - t0:.0f} s", flush=True)
-    if not a.report_only and a.scheme == "all":
+    if not a.report_only:  # 只重算部分方案时并入已有缓存
         cache.parent.mkdir(exist_ok=True)
-        cache.write_bytes(pickle.dumps((runs, scan)))
+        allr, alls = pickle.loads(cache.read_bytes()) if cache.exists() and a.scheme != "all" else ({}, {})
+        allr = {k: v for k, v in allr.items() if k[0] not in sids}
+        alls = {k: v for k, v in alls.items() if k[0] not in sids}
+        allr.update(runs)
+        alls.update(scan)
+        cache.write_bytes(pickle.dumps((allr, alls)))
     overview = []
     for sid in sids:
         overview.append(report(sid, ctx[sid], {k[1:]: v for k, v in runs.items() if k[0] == sid}, {k[1]: v for k, v in scan.items() if k[0] == sid}, shapes, a))
@@ -190,7 +195,7 @@ def report(sid, c, runs, scan, shapes, a):
                     tot += int((~(r["ok"] & ~r["shed_net"])).sum())
                 upgrades.append({"regime": rg, "mode": norm, "option": name, "remaining_uncovered_hours": tot,
                                  "before": int(sum((~(runs[(norm, s)]["ok"] & ~runs[(norm, s)]["shed_net"])).sum() for s in SCEN))})
-    (out / "05_mode_set.json").write_text(json.dumps({"selection": sel, "upgrade_trials": upgrades}, ensure_ascii=False, indent=1, default=_json), encoding="utf-8")
+    (out / "05_mode_set.json").write_text(json.dumps({"operation_policy": cfg.get("operation_policy"), "selection": sel, "upgrade_trials": upgrades}, ensure_ascii=False, indent=1, default=_json), encoding="utf-8")
     _wcsv(out / "05_truth_table.csv", [{"mode": x["id"], "regime": x["regime"], "category": x["category"], **x["switches"],
                                         "condition": _condition(x), "grounding_alternatives": "、".join(y["id"] for y in legal if y["pf_rep"] == x["id"] and y["id"] != x["id"])}
                                        for x in legal if x["id"] in chosen])
@@ -302,7 +307,8 @@ def transient_tasks(sid, cfg, m, legal, runs, rows, sel):
                         fcrit + "；不足功率由储能在限流内承担，否则核低频减载量", "RMS，控制模式切换另做 EMT", "时序潮流只给出孤岛前后的稳态点，判不了能否存活")
                     add("非计划孤岛", f"{mid} 方式外网侧三相故障后 PCC 跳开", "同上", fcrit + f"；故障清除时间小于储能限流持续时间 {lim_t[0]}～{lim_t[1]} s", "EMT", "故障期间构网储能已限流，清除后能否重建电压需时域验证")
     slow = [r for r in rows if r["status"] == "有解" and r["t_s"] not in ("", None) and isinstance(r["t_s"], (int, float)) and r["t_s"] + 0.1 > lim_t[0]
-            and r["function"] in ("过流Ⅲ段", "复压闭锁过流（电流元件）", "低压侧过流", "高压侧复压过流（电流元件）", "充电/过流")]
+            and r["function"] in ("过流Ⅲ段", "复压闭锁过流（电流元件）", "低压侧过流", "高压侧复压过流（电流元件）", "充电/过流",
+                              "低电压（电压型后备）", "负序过压（电压型后备）")]
     zones_island = {r["zone"] for r in rows if any(next((y["regime"] for y in legal if y["id"] == mo), "") == "island" for mo in r["modes"].split("、"))}
     worst = sorted([r for r in slow if r["zone"] in zones_island], key=lambda r: -r["t_s"])[:4]
     for r in worst:

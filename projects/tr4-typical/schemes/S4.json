@@ -32,5 +32,9 @@
   "note": "图纸目录规模栏写“高负荷连续性”，负荷要求栏为“中”，图面标题为高负荷连续性；此处按图面。",
   "load": {
     "motor_mw_per_section": 1.0
-  }
+  },
+  "protection": {
+    "philosophy": "diff_voltage"
+  },
+  "protection_basis": "2026-12 用户决定：纯离网方案保护按“差动 + 电压型”配置，线路、主变、母联间隔不再配过流类。"
 }
