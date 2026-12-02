@@ -56,7 +56,8 @@ def theta_anchor(cfg: dict, which: str) -> dict:
         "name": which, "grid_sk": cfg["grid"]["sk_max_mva"] if which != "min" else cfg["grid"]["sk_min_mva"],
         "c": 1.0 if which == "min" else 1.1,
         "k_pv": pick(pvi["k_limit"]), "k_pcs": pick(pcs["k_limit"]), "k_q": pick(pvi["k_q"]),
-        "neg": "y2" if hi else "suppressed", "pv_on": which != "min", "ess_units": "all" if which != "min" else "min",
+        "neg": "y2" if hi else "suppressed",
+        "neg_pcs": "y2" if (hi or pcs["neg_seq"].get("required") == "y2") else "suppressed", "pv_on": which != "min", "ess_units": "all" if which != "min" else "min",
         "motors": which != "min", "dg": cfg["diesel"]["enabled"] and which != "min",
         "r0r1": pick_inv(sq["line_r0_over_r1"]), "x0x1": pick_inv(sq["line_x0_over_x1"]), "c0c1": pick(sq["line_c0_over_c1"]),
         "ngr_r": pick_inv(gr["ngr35"]["r_ohm"]), "x0zig": pick_inv(gr["ngr35"]["x0_zig_ohm"]),
@@ -81,7 +82,8 @@ def theta_samples(cfg: dict) -> list:
             alt = hi if base[key] == lo else lo
             if alt == base[key]:
                 continue
-            out.append(dict(base, **{key: alt, "name": f"{anchor}|{key}={alt}"}))
+            extra = {"neg_pcs": alt} if key == "neg" and cfg["pcs"]["neg_seq"].get("required") != "y2" else {}
+            out.append(dict(base, **{key: alt, "name": f"{anchor}|{key}={alt}"}, **extra))
     return out
 
 
@@ -261,7 +263,8 @@ class SeqNet:
         k = self.ix[fault_bus] if fault_bus else None
         yf = fault_y012(kind) if fault_bus else None
         c = self.th["c"]
-        neg_y2 = (not self.linear) and self.th["neg"] == "y2"
+        neg_y2 = (not self.linear) and self.th["neg"] == "y2"                       # 光伏逆变器
+        neg_pcs = (not self.linear) and self.th.get("neg_pcs", self.th["neg"]) == "y2"  # 储能变流器
         Ybig = np.zeros((3 * n, 3 * n), complex)
         for s in range(3):
             Ybig[s * n:(s + 1) * n, s * n:(s + 1) * n] = self.Y[s]
@@ -278,7 +281,7 @@ class SeqNet:
                 y = 1 / cv["z"]
                 Ybig[n + i, n + i] += y
                 rhs0[n + i] += y * c * cmath.exp(1j * self.ang0[i])
-                if neg_y2:
+                if neg_pcs:
                     Ybig[2 * n + i, 2 * n + i] += y
         if k is not None:
             for p_ in range(3):
@@ -302,7 +305,7 @@ class SeqNet:
                 lim = cv["k"] * cv["in"]
                 if cv["kind"] == "gfm":
                     y = 1 / cv["z"]
-                    i2u = -y * V2[i] if neg_y2 else 0j
+                    i2u = -y * V2[i] if neg_pcs else 0j
                     i2 = i2u if abs(i2u) <= 0.5 * lim else 0.5 * lim * i2u / abs(i2u)
                     lim1 = max(lim - abs(i2), 0.2 * lim)
                     iun = y * (c * cmath.exp(1j * self.ang0[i]) - V1[i])
@@ -366,7 +369,7 @@ class SeqNet:
                 dmax = max([abs(T1[i] - J1[i]) for i in ids] + [abs(T2[i] - J2[i]) for i in ids] + [0.0])
                 ok = dmax < 1e-4
                 it = 160 + sol.nfev
-        self.last = dict(V=V, J1=J1, J2=J2, sat=sat, ok=ok, iters=it + 1, neg_y2=neg_y2)
+        self.last = dict(V=V, J1=J1, J2=J2, sat=sat, ok=ok, iters=it + 1, neg_y2=neg_y2, neg_pcs=neg_pcs)
         return self._collect(V, k, yf, ok)
 
     def _collect(self, V, k, yf, ok):
@@ -408,7 +411,7 @@ class SeqNet:
                 if cv["kind"] == "gfm" and not self.linear:
                     y = 1 / cv["z"]
                     E = self.th["c"] * cmath.exp(1j * self.ang0[i])
-                    return np.array([0, y * (E - V012[1, i]) + j1, (-y * V012[2, i] if self.last["neg_y2"] else 0) + j2]), i
+                    return np.array([0, y * (E - V012[1, i]) + j1, (-y * V012[2, i] if self.last["neg_pcs"] else 0) + j2]), i
                 return np.array([0, j1, j2]), i
         return None, None
 

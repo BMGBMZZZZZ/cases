@@ -87,6 +87,7 @@ def main():
     ap.add_argument("--scheme", default="all")
     ap.add_argument("--step", type=int, default=1)
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--scan-only", action="store_true", help="时序潮流读缓存，只重做短路扫描和报表")
     ap.add_argument("--report-only", action="store_true", help="不重算，读 runs/ 下的缓存重新出报表")
     a = ap.parse_args()
     sids = [f"S{i}" for i in range(1, 9)] if a.scheme == "all" else a.scheme.split(",")
@@ -107,11 +108,13 @@ def main():
     print(f"方式枚举完成；时序潮流任务 {len(tasks)} 个，短路扫描任务 {len(scans)} 个", flush=True)
     runs, scan = {}, {}
     cache = ROOT / "runs" / f"cache_step{a.step}.pkl"
-    if a.report_only:
+    if a.report_only or a.scan_only:
         allr, alls = pickle.loads(cache.read_bytes())
         runs = {k: v for k, v in allr.items() if k[0] in sids}
-        scan = {k: v for k, v in alls.items() if k[0] in sids}
-        tasks, scans = [], []
+        tasks = []
+        if a.report_only:
+            scan = {k: v for k, v in alls.items() if k[0] in sids}
+            scans = []
     with ProcessPoolExecutor(a.workers) as ex:
         for i, (k, v) in enumerate(ex.map(_qsts_task, tasks, chunksize=1), 1):
             runs[k] = v
@@ -122,12 +125,16 @@ def main():
     print(f"短路扫描完成，已用 {time.time() - t0:.0f} s", flush=True)
     if not a.report_only:  # 只重算部分方案时并入已有缓存
         cache.parent.mkdir(exist_ok=True)
-        allr, alls = pickle.loads(cache.read_bytes()) if cache.exists() and a.scheme != "all" else ({}, {})
-        allr = {k: v for k, v in allr.items() if k[0] not in sids}
+        allr, alls = pickle.loads(cache.read_bytes()) if cache.exists() and (a.scheme != "all" or a.scan_only) else ({}, {})
+        if a.scan_only:
+            runs = {}
+        else:
+            allr = {k: v for k, v in allr.items() if k[0] not in sids}
         alls = {k: v for k, v in alls.items() if k[0] not in sids}
         allr.update(runs)
         alls.update(scan)
         cache.write_bytes(pickle.dumps((allr, alls)))
+        runs = {k: v for k, v in allr.items() if k[0] in sids}
     overview = []
     for sid in sids:
         overview.append(report(sid, ctx[sid], {k[1:]: v for k, v in runs.items() if k[0] == sid}, {k[1]: v for k, v in scan.items() if k[0] == sid}, shapes, a))
