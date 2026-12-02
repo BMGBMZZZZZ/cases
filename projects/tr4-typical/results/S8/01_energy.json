@@ -25,40 +25,40 @@
  },
  "result": {
   "island/base": {
-   "demand_mwh": 46976.4,
-   "served_pct": 72.124,
-   "shed_mwh": 13095.0,
-   "shed_hours": 3037,
-   "pv_used_pct": 97.01,
+   "demand_mwh": 18790.6,
+   "served_pct": 99.186,
+   "shed_mwh": 153.0,
+   "shed_hours": 85,
+   "pv_used_pct": 53.69,
    "import_mwh": 0.0,
    "dg_mwh": 0.0,
    "soc_min": 0.1,
    "states_triggered": {
-    "I_PV_CHARGE": 2398,
-    "I_PV_CURTAIL": 213,
-    "I_ESS_DISCHARGE": 3112,
-    "I_SHED_L3": 436,
-    "I_SHED_L2": 2601
+    "I_PV_CHARGE": 1562,
+    "I_PV_CURTAIL": 1857,
+    "I_ESS_DISCHARGE": 5256,
+    "I_SHED_L3": 15,
+    "I_SHED_L2": 70
    },
    "states_removed": [
     "I_DIESEL"
    ]
   },
   "island/stress": {
-   "demand_mwh": 54022.9,
-   "served_pct": 64.106,
-   "shed_mwh": 19390.7,
-   "shed_hours": 3859,
-   "pv_used_pct": 98.13,
+   "demand_mwh": 21609.1,
+   "served_pct": 96.04,
+   "shed_mwh": 855.8,
+   "shed_hours": 426,
+   "pv_used_pct": 59.24,
    "import_mwh": 0.0,
    "dg_mwh": 0.0,
    "soc_min": 0.1,
    "states_triggered": {
-    "I_PV_CHARGE": 2261,
-    "I_PV_CURTAIL": 147,
-    "I_ESS_DISCHARGE": 2493,
-    "I_SHED_L3": 468,
-    "I_SHED_L2": 3391
+    "I_PV_CHARGE": 1673,
+    "I_PV_CURTAIL": 1592,
+    "I_ESS_DISCHARGE": 5069,
+    "I_SHED_L3": 62,
+    "I_SHED_L2": 364
    },
    "states_removed": [
     "I_DIESEL"

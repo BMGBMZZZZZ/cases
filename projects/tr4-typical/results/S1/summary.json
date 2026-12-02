@@ -8,7 +8,7 @@
   "pf_distinct": 8,
   "sc_distinct": 8,
   "selected_modes": "G01 G05 G09 I01 I05 I09",
-  "uncovered_normal_hours": 640,
+  "uncovered_normal_hours": 0,
   "sections": 30,
   "ik_max_ka": 23.465,
   "equipment_ok": true,

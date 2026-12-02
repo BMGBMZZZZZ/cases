@@ -1,18 +1,18 @@
 ﻿zone,mode,regime,category,also_applies_to
-1,G01,grid,非正常联络,G02
+1,G01,grid,正常,G02
 1,G09,grid,检修或N-1：TL1 退出,G10
-1,I01,island,非正常联络,I02
+1,I01,island,正常,I02
 1,I09,island,检修或N-1：TL1 退出,I10
-2,G03,grid,非正常联络,G04
+2,G03,grid,正常,G04
 2,G07,grid,检修或N-1：TL2 退出,G08
 2,G19,grid,检修或N-1：TL2、T1 退出,G20、G21、G22
 2,G23,grid,检修或N-1：TL2、T2 退出,G24、G25、G26
-2,I03,island,非正常联络,I04
+2,I03,island,正常,I04
 2,I07,island,检修或N-1：TL2 退出,I08
-3,G05,grid,非正常联络,G06
+3,G05,grid,正常,G06
 3,G27,grid,检修或N-1：TL1、T2 退出,G28、G29、G30
 3,G31,grid,检修或N-1：TL1、T1 退出,G32、G33、G34
-3,I05,island,非正常联络,I06
+3,I05,island,正常,I06
 4,G11,grid,检修或N-1：T2 退出,G12、G13、G14
 4,G15,grid,检修或N-1：T1 退出,G16、G17、G18
 4,I11,island,检修或N-1：T2 退出,I12、I13、I14

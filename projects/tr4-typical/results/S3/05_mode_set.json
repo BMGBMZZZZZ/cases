@@ -9,7 +9,7 @@
    ],
    "roles": {
     "G03": {
-     "category": "非正常联络",
+     "category": "正常",
      "hours_covered": 17520,
      "outages_covered": [
       "BC10",
@@ -65,7 +65,7 @@
    ],
    "roles": {
     "I03": {
-     "category": "非正常联络",
+     "category": "正常",
      "hours_covered": 17520,
      "outages_covered": [
       "BC10",
@@ -77,7 +77,7 @@
     },
     "I23": {
      "category": "检修或N-1：TL2、T2 退出",
-     "hours_covered": 9593,
+     "hours_covered": 9594,
      "outages_covered": [
       "BCH",
       "T2",
@@ -91,7 +91,7 @@
     },
     "I31": {
      "category": "检修或N-1：TL1、T1 退出",
-     "hours_covered": 9593,
+     "hours_covered": 9594,
      "outages_covered": [
       "BCH",
       "T1",

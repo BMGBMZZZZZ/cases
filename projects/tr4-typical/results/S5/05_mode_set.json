@@ -9,7 +9,7 @@
    ],
    "roles": {
     "G01": {
-     "category": "非正常联络",
+     "category": "正常",
      "hours_covered": 17520,
      "outages_covered": [
       "BC35"
@@ -65,7 +65,7 @@
    ],
    "roles": {
     "I01": {
-     "category": "非正常联络",
+     "category": "正常",
      "hours_covered": 17520,
      "outages_covered": [
       "BC35"

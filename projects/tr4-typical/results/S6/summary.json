@@ -9,17 +9,17 @@
   "sc_distinct": 3,
   "selected_modes": "I01 I05 I09",
   "uncovered_normal_hours": 0,
-  "sections": 30,
-  "ik_max_ka": 10.67,
+  "sections": 26,
+  "ik_max_ka": 9.216,
   "equipment_ok": true,
   "sc_nonconverged": 0,
   "setting_zones": 2,
-  "settings": 189,
+  "settings": 193,
   "settings_feasible": 59,
   "settings_partly": 0,
-  "settings_infeasible": 130,
+  "settings_infeasible": 134,
   "transient_tasks": 4,
-  "island_served_pct_base": 72.124
+  "island_served_pct_base": 99.186
  },
  "mode_stats": {
   "total": 512,
@@ -35,12 +35,22 @@
  "zone_conflicts": [
   [
    "I01",
-   "I09",
+   "I05",
    1,
    [
-    "TL2",
-    "L35-7",
-    "零序过流"
+    "GS35_1",
+    "GS-3",
+    "中性点零序过流"
+   ]
+  ],
+  [
+   "I01",
+   "I09",
+   2,
+   [
+    "GS35_1",
+    "GS-3",
+    "中性点零序过流"
    ]
   ]
  ]

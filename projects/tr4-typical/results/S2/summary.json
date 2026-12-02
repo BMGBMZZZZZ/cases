@@ -8,18 +8,18 @@
   "pf_distinct": 4,
   "sc_distinct": 4,
   "selected_modes": "I01 I05 I09",
-  "uncovered_normal_hours": 167,
-  "sections": 30,
-  "ik_max_ka": 18.917,
+  "uncovered_normal_hours": 0,
+  "sections": 24,
+  "ik_max_ka": 17.464,
   "equipment_ok": true,
-  "sc_nonconverged": 8,
-  "setting_zones": 2,
-  "settings": 266,
-  "settings_feasible": 114,
+  "sc_nonconverged": 69,
+  "setting_zones": 1,
+  "settings": 136,
+  "settings_feasible": 44,
   "settings_partly": 0,
-  "settings_infeasible": 152,
-  "transient_tasks": 6,
-  "island_served_pct_base": 72.124
+  "settings_infeasible": 92,
+  "transient_tasks": 4,
+  "island_served_pct_base": 99.186
  },
  "mode_stats": {
   "total": 1024,
@@ -32,46 +32,5 @@
    "R5": 16
   }
  },
- "zone_conflicts": [
-  [
-   "I01",
-   "I05",
-   4,
-   [
-    "FX2",
-    "F-2",
-    "过流Ⅱ段"
-   ]
-  ],
-  [
-   "I01",
-   "I09",
-   4,
-   [
-    "FX2",
-    "F-2",
-    "过流Ⅱ段"
-   ]
-  ],
-  [
-   "I03",
-   "I05",
-   4,
-   [
-    "FX2",
-    "F-2",
-    "过流Ⅱ段"
-   ]
-  ],
-  [
-   "I03",
-   "I09",
-   4,
-   [
-    "FX2",
-    "F-2",
-    "过流Ⅱ段"
-   ]
-  ]
- ]
+ "zone_conflicts": []
 }

@@ -10,7 +10,7 @@
    "roles": {
     "G01": {
      "category": "正常",
-     "hours_covered": 17047,
+     "hours_covered": 17520,
      "outages_covered": [
       "BC10"
      ],
@@ -45,10 +45,10 @@
      ]
     }
    },
-   "uncovered_normal_hours": 473,
+   "uncovered_normal_hours": 0,
    "uncovered_by_scenario": {
     "base": 0,
-    "stress": 473
+    "stress": 0
    },
    "outage_without_feasible_mode": [
     "BC35"
@@ -65,7 +65,7 @@
    "roles": {
     "I01": {
      "category": "正常",
-     "hours_covered": 17353,
+     "hours_covered": 17520,
      "outages_covered": [
       "BC10"
      ],
@@ -75,7 +75,7 @@
     },
     "I05": {
      "category": "检修或N-1：TL2、T2 退出",
-     "hours_covered": 8181,
+     "hours_covered": 8712,
      "outages_covered": [
       "T2",
       "TL2"
@@ -88,7 +88,7 @@
     },
     "I09": {
      "category": "检修或N-1：TL1、T1 退出",
-     "hours_covered": 8181,
+     "hours_covered": 8712,
      "outages_covered": [
       "T1",
       "TL1"
@@ -100,10 +100,10 @@
      ]
     }
    },
-   "uncovered_normal_hours": 167,
+   "uncovered_normal_hours": 0,
    "uncovered_by_scenario": {
     "base": 0,
-    "stress": 167
+    "stress": 0
    },
    "outage_without_feasible_mode": [
     "BC35"
@@ -111,48 +111,5 @@
    "outage_without_legal_mode": []
   }
  },
- "upgrade_trials": [
-  {
-   "regime": "grid",
-   "mode": "G01",
-   "option": "每段 10 kV 电容器增至 2 组（2×3 Mvar）",
-   "remaining_uncovered_hours": 476,
-   "before": 473
-  },
-  {
-   "regime": "grid",
-   "mode": "G01",
-   "option": "电容器改为 F 点就地补偿（每段 3 Mvar）",
-   "remaining_uncovered_hours": 0,
-   "before": 473
-  },
-  {
-   "regime": "grid",
-   "mode": "G01",
-   "option": "L–F、F–X 馈线改双回（阻抗减半、载流量加倍）",
-   "remaining_uncovered_hours": 0,
-   "before": 473
-  },
-  {
-   "regime": "island",
-   "mode": "I01",
-   "option": "每段 10 kV 电容器增至 2 组（2×3 Mvar）",
-   "remaining_uncovered_hours": 168,
-   "before": 167
-  },
-  {
-   "regime": "island",
-   "mode": "I01",
-   "option": "电容器改为 F 点就地补偿（每段 3 Mvar）",
-   "remaining_uncovered_hours": 0,
-   "before": 167
-  },
-  {
-   "regime": "island",
-   "mode": "I01",
-   "option": "L–F、F–X 馈线改双回（阻抗减半、载流量加倍）",
-   "remaining_uncovered_hours": 0,
-   "before": 167
-  }
- ]
+ "upgrade_trials": []
 }

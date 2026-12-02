@@ -1,4 +1,4 @@
 ﻿mode,regime,category,BC35,TL1,TL2,T1,BC10,GS35_1,GS35_2,GS10_1,GS10_2,condition,grounding_alternatives
-I01,island,非正常联络,0,1,1,1,1,1,0,1,0,孤网（PCC 分或无外网）；全部主设备投入,I02、I03、I04
+I01,island,正常,0,1,1,1,1,1,0,1,0,孤网（PCC 分或无外网）；全部主设备投入,I02、I03、I04
 I05,island,检修或N-1：TL2 退出,1,1,0,1,1,1,0,1,0,孤网（PCC 分或无外网）；TL2 退出时,I06、I07、I08
 I09,island,检修或N-1：TL1 退出,1,0,1,1,1,1,0,1,0,孤网（PCC 分或无外网）；TL1 退出时,I10、I11、I12
