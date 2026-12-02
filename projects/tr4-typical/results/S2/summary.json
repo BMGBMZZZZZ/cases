@@ -12,13 +12,13 @@
   "sections": 24,
   "ik_max_ka": 17.464,
   "equipment_ok": true,
-  "sc_nonconverged": 69,
-  "setting_zones": 1,
-  "settings": 136,
-  "settings_feasible": 44,
+  "sc_nonconverged": 86,
+  "setting_zones": 2,
+  "settings": 200,
+  "settings_feasible": 171,
   "settings_partly": 0,
-  "settings_infeasible": 92,
-  "transient_tasks": 4,
+  "settings_infeasible": 29,
+  "transient_tasks": 7,
   "island_served_pct_base": 99.186
  },
  "mode_stats": {
@@ -32,5 +32,36 @@
    "R5": 16
   }
  },
- "zone_conflicts": []
+ "zone_conflicts": [
+  [
+   "I01",
+   "I03",
+   2,
+   [
+    "T1H",
+    "V-1",
+    "低电压（电压型后备）"
+   ]
+  ],
+  [
+   "I03",
+   "I05",
+   1,
+   [
+    "T1H",
+    "V-1",
+    "低电压（电压型后备）"
+   ]
+  ],
+  [
+   "I03",
+   "I09",
+   1,
+   [
+    "T2H",
+    "V-1",
+    "低电压（电压型后备）"
+   ]
+  ]
+ ]
 }

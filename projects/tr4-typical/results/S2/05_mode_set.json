@@ -1,4 +1,8 @@
 {
+ "operation_policy": {
+  "single_transformer_outage": "计划限电",
+  "basis": "2026-12 用户决定：单主变检修（或 N-1 后）方式下的切负荷可接受，按计划限电处理，检修安排在低负荷时段；不为此加大主变容量。限电量见 03_qsts_summary.csv 的 net_shed_mwh。"
+ },
  "selection": {
   "island": {
    "candidates": 4,

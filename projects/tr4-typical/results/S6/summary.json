@@ -14,11 +14,11 @@
   "equipment_ok": true,
   "sc_nonconverged": 0,
   "setting_zones": 2,
-  "settings": 193,
-  "settings_feasible": 59,
+  "settings": 150,
+  "settings_feasible": 118,
   "settings_partly": 0,
-  "settings_infeasible": 134,
-  "transient_tasks": 4,
+  "settings_infeasible": 32,
+  "transient_tasks": 7,
   "island_served_pct_base": 99.186
  },
  "mode_stats": {
@@ -35,22 +35,12 @@
  "zone_conflicts": [
   [
    "I01",
-   "I05",
+   "I09",
    1,
    [
-    "GS35_1",
-    "GS-3",
-    "中性点零序过流"
-   ]
-  ],
-  [
-   "I01",
-   "I09",
-   2,
-   [
-    "GS35_1",
-    "GS-3",
-    "中性点零序过流"
+    "TL2",
+    "L35-7",
+    "零序过流"
    ]
   ]
  ]

@@ -34,7 +34,8 @@ xt = math.sqrt(uk ** 2 - ur ** 2)
 KT = 0.95 * c / (1 + 0.6 * xt)
 Zt = complex(ur, xt) * Ul ** 2 / Sn * KT             # Ω，10.5 kV 侧
 t2 = (Ul / Un) ** 2
-Zk = (Zq + Ztl) * t2 + Zt + complex(0.04, 0.07) + complex(0.05, 0.075)
+fd = cfg["feeder"]
+Zk = (Zq + Ztl) * t2 + Zt + complex(fd["LF"]["r_ohm"], fd["LF"]["x_ohm"]) + complex(fd["FX"]["r_ohm"], fd["FX"]["x_ohm"])
 ik_hand = c * Ul / (math.sqrt(3) * abs(Zk))
 th0 = dict(th, pv_on=False, k_pcs=0.0, motors=False)
 net0 = SC.SeqNet(m, mode, th0, True)

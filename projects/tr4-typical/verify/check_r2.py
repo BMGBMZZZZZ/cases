@@ -35,6 +35,7 @@ def run(cap_model):
     for no, regime, k, vref, tap, _svg, capf, u_end, umin, umax, load_ref, nvio in REF:
         cfg = M.load_scheme("S1", {"pf_with_capacitance": False,
                                    "cap10": {"bus": "F", "model": cap_model},
+                                   "feeder": {"LF": {"r_ohm": 0.04, "x_ohm": 0.07, "rated_a": 1200.0}},  # R2 原值（S1 现已加大截面）
                                    "station": {"vref_grid_pu": vref, "vref_island_pu": vref}})
         m = M.build(cfg)
         mode = M.normal_mode(m, regime)

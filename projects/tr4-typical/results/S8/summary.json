@@ -14,11 +14,11 @@
   "equipment_ok": true,
   "sc_nonconverged": 32,
   "setting_zones": 1,
-  "settings": 62,
-  "settings_feasible": 16,
+  "settings": 49,
+  "settings_feasible": 29,
   "settings_partly": 0,
-  "settings_infeasible": 46,
-  "transient_tasks": 3,
+  "settings_infeasible": 20,
+  "transient_tasks": 6,
   "island_served_pct_base": 99.186
  },
  "mode_stats": {

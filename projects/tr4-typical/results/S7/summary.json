@@ -15,10 +15,10 @@
   "sc_nonconverged": 46,
   "setting_zones": 1,
   "settings": 65,
-  "settings_feasible": 20,
-  "settings_partly": 29,
+  "settings_feasible": 34,
+  "settings_partly": 15,
   "settings_infeasible": 16,
-  "transient_tasks": 6,
+  "transient_tasks": 10,
   "island_served_pct_base": 72.124
  },
  "mode_stats": {

@@ -31,7 +31,7 @@ python verify/check_r2.py && python verify/check_modes.py && python verify/check
 | 6 短路扫描 | `mgflow/sc.py` | `06_fault_levels.csv`、`06_equipment_check.csv` |
 | 7 保护判定与整定 | `mgflow/protection.py` | `07_settings.csv`、`07_protection_scheme.csv`、`07_zones.csv`、`07_transient_tasks.csv` |
 
-总览在 `results/overview.csv`，公式目录（46 条）在 `results/formula_catalogue.csv`。
+总览在 `results/overview.csv`，公式目录（50 条）在 `results/formula_catalogue.csv`。
 
 ## 主要假设与适用范围
 
@@ -43,6 +43,18 @@ python verify/check_r2.py && python verify/check_modes.py && python verify/check
 - 保护系数为行业常用值，**DL/T 584-2017 条款未逐条核对**。
 - 稳态工具判不了的内容（孤岛存活、限流持续时间、电动机启动、空充主变、同期）只列任务单，不给结论。
 - 柴发默认不投（`diesel.enabled=false`）；S1/S2 保留了 R2 模型的 S–H 线路，图册 1 号图没有这段线路。
+
+## 已定的设计决定（2026-12）
+
+| 决定 | 落实位置 |
+|---|---|
+| 10 kV 电容器改为 F 点就地补偿 | `base.json` `cap10.bus` |
+| 纯离网方案（S2/S4/S6/S8）负荷降到 0.4 倍 | 各方案 `load_mw_per_section` |
+| 最小方式按“只有黑启动储能单元在线” | `sc.theta_anchor` |
+| 单主变检修方式的切负荷按计划限电 | `base.json` `operation_policy` |
+| S1 的 L–F 馈线加大截面（1200→1600 A，等效截面 4/3 倍为假设） | `S1.json` `feeder.LF` |
+| 纯离网方案保护按差动 + 电压型 | 各方案 `protection.philosophy` |
+| 储能变流器故障期间提供负序电流（规格要求） | `base.json` `pcs.neg_seq`、`pcs.spec_requirements` |
 
 ## 验算
 
