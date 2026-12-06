@@ -1,0 +1,30 @@
+{
+  "version": "1.1",
+  "description": "存活判据阈值。所有阈值均可修改；电压按标称电压的标幺值偏差给出。",
+  "voltage": {
+    "basis": "GB/T 12325-2008",
+    "limits_pu_deviation": {
+      "35": { "upper": 0.05, "lower": -0.05 },
+      "10": { "upper": 0.07, "lower": -0.07 }
+    }
+  },
+  "loading": {
+    "line_max_percent": 100.0,
+    "trafo_max_percent": 100.0
+  },
+  "short_circuit": {
+    "basis": "assumed_pending_equipment_data",
+    "ik_max_ka": { "35": 31.5, "10": 31.5 }
+  },
+  "supply": {
+    "critical_loads": ["LOAD_I_IMPORTANT", "LOAD_II_IMPORTANT"]
+  },
+  "interlocks": {
+    "forbid_parallel_pcc": true,
+    "forbid_dead_island": true,
+    "forbid_deenergized_bus": true,
+    "forbid_station_ring_via_both_ties": true,
+    "loop_rule_scope": "pending: (a) ring via ties only, or (b) any closed loop"
+  },
+  "record_only": ["margins", "protection_feasibility_flag"]
+}
