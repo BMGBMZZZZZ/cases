@@ -2,9 +2,9 @@
 
 C1  T4 与母本：除 topology_variant、model_id、name 外逐字段相同；用 T4 复算 TR4 已发布的 54 个
     获准断面，各母线电压与发布值的偏差不超过 1e-6 p.u.，摘要指标按 phase2 replay 的容差。
-C2  等效性：同一断面、母联全合（即发布断面的开关位）时，T1～T3 与 T4 的潮流一致：
+C2  等效性：同一断面、两台 35 kV 母联合位且 10 kV 母联分位（即发布断面的开关位）时，T1～T3 与 T4 的潮流一致：
     逐母线电压（合并母线对应 T4 的Ⅰ、Ⅱ两段）偏差不超过 1e-6 p.u.，PCC 交换功率和网损偏差不超过 1e-6 MW。
-C3  外网单源三相短路（IEC 60909，最大方式，母联全合）：T1～T3 与 T4 各站内母线 Ik" 偏差不超过 1e-6 kA。
+C3  外网单源三相短路（IEC 60909，最大方式，开关位同 C2）：T1～T3 与 T4 各站内母线 Ik" 偏差不超过 1e-6 kA。
 C4  元件计数守恒：只少被合并的母线和被删除的母联。
 发布断面两台 35 kV 母联均为合位，在 T4 中属于已闭锁的站内环网方式；这里只用来校验拓扑等效，不代表推荐方式。
 用法：python check_topologies.py [--data DIR]；结果写入 topologies/checks.json，任一项不通过则退出码为 1。
@@ -89,7 +89,7 @@ def main():
     t4 = models["T4"]
     diff_keys = sorted(k for k in set(mother) | set(t4)
                        if k not in ("topology_variant", "model_id", "name") and mother.get(k) != t4.get(k))
-    c1_dv, c1_sum, t4_results = 0.0, 0.0, {}
+    c1_dv, t4_results = 0.0, {}
     c1_fail = []
     for c in cases:
         res = solve(t4, c["scenario"])
@@ -105,7 +105,6 @@ def main():
             if ref in ("", None) and val is None:
                 continue
             d = abs(float(ref) - val)
-            c1_sum = max(c1_sum, d / tol)
             if d > tol:
                 c1_fail.append(f"{c['case_id']}/{k}")
     c1_ok = not diff_keys and c1_dv <= TOL_V and not c1_fail

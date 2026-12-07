@@ -165,7 +165,9 @@ def judge(model: dict, ties_state: dict, pcc: str, criteria: dict, out_of_servic
         bess = [x for x in forming if x.startswith("BESS")]
         basis = "grid" if grids else ("BESS" if bess else ("GEN_ONLY" if forming else "NONE"))
         islands.append({"buses": buses, "grid": grids, "grid_forming": forming, "basis": basis})
-        if il.get("forbid_dead_island", True) and not grids and not forming:
+        # 无源孤岛与母线失电同义：岛内既无外网也无构网电源，则岛内母线全部失电
+        if (il.get("forbid_dead_island", True) or il.get("forbid_deenergized_bus", True)) \
+                and not grids and not forming:
             violations.append("DEAD_ISLAND")
         if il.get("forbid_parallel_pcc", True) and len(grids) > 1:
             violations.append("PARALLEL_PCC")
@@ -182,10 +184,9 @@ def judge(model: dict, ties_state: dict, pcc: str, criteria: dict, out_of_servic
             violations.append("SPLIT_WHEN_GRID_CONNECTED")
         if pcc == "ISLAND" and split.get("island", "allow_if_each_island_grid_forming") == "forbid":
             violations.append("SPLIT_ISLANDS")
-    if not il.get("allow_parallel_station_lines", True):
-        sub = g.subgraph(n for n in g if not n.startswith("GRID:"))
-        if sub.number_of_edges() > sub.number_of_nodes() - nx.number_connected_components(sub):
-            violations.append("CLOSED_LOOP")
+    if not il.get("allow_parallel_station_lines", True) and \
+            "PARALLEL_STATION_LINES" in loop_flags(model, ties_state, out_of_service):
+        violations.append("PARALLEL_STATION_LINES")
     return not violations, sorted(set(violations)), islands
 
 
