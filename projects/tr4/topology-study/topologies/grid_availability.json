@@ -1,0 +1,21 @@
+{
+ "description": "场景的外网可用状态维度（四套拓扑共用），值为该状态下允许的 PCC 方式",
+ "states": {
+  "BOTH": [
+   "MINE",
+   "NEW",
+   "ISLAND"
+  ],
+  "MINE_ONLY": [
+   "MINE",
+   "ISLAND"
+  ],
+  "NEW_ONLY": [
+   "NEW",
+   "ISLAND"
+  ],
+  "NONE": [
+   "ISLAND"
+  ]
+ }
+}

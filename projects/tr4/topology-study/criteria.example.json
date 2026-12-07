@@ -1,0 +1,62 @@
+{
+  "version": "1.6",
+  "description": "存活判据阈值。所有阈值均可修改；电压按标称电压的标幺值偏差给出。",
+  "voltage": {
+    "basis": "GB/T 12325-2008",
+    "limits_pu_deviation": {
+      "35": {
+        "upper": 0.05,
+        "lower": -0.05
+      },
+      "10": {
+        "upper": 0.07,
+        "lower": -0.07
+      }
+    }
+  },
+  "loading": {
+    "line_max_percent": 100.0,
+    "trafo_max_percent": 100.0
+  },
+  "short_circuit": {
+    "basis": "assumed_pending_equipment_data",
+    "ik_max_ka": {
+      "35": 31.5,
+      "10": 31.5
+    }
+  },
+  "supply": {
+    "critical_loads": [
+      "LOAD_I_IMPORTANT",
+      "LOAD_II_IMPORTANT"
+    ],
+    "exclude_loads_on_faulted_bus": true,
+    "_note": "母线故障时，直接挂在故障母线上的负荷属于不可避免的损失，不计入保供判据"
+  },
+  "interlocks": {
+    "forbid_parallel_pcc": true,
+    "forbid_dead_island": true,
+    "forbid_deenergized_bus": true,
+    "forbid_station_ring_via_both_ties": true,
+    "loop_rule_scope": "ring_via_both_ties_only",
+    "allow_parallel_station_lines": true,
+    "forbid_em_ring_35_10": true,
+    "split_islands": {
+      "grid_connected": "forbid",
+      "island": "allow_if_each_island_grid_forming",
+      "_note": "离网分岛：每个岛须有各自的构网电源；正常由本岛储能构网，极端情况（含黑启动）由本岛柴发构网"
+    }
+  },
+  "record_only": [
+    "margins",
+    "protection_feasibility_flag"
+  ],
+  "source_capacity": {
+    "max_percent_of_sn": 100.0,
+    "_note": "离网或分岛时，构网电源（BESS、柴发）及其他电源的视在功率不超过额定容量"
+  },
+  "grid_forming_assumption": {
+    "GEN_A": "柴发，可构网（模型名：高压发电机_CASE 1_A）",
+    "GEN_B": "柴发，可构网（模型名：高压发电机_CASE 1_B）"
+  }
+}
