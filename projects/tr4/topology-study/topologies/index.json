@@ -1,0 +1,62 @@
+{
+ "mother": {
+  "file": "phase2/topology/tr4_network.json",
+  "sha256": "0d8599c1ed8c9db695af08cc0d0982ef362e281164dc12575ffd50de0ba3c300"
+ },
+ "criteria": "criteria.example.json",
+ "pandapower": "3.5.6",
+ "topologies": {
+  "T1": {
+   "description": "新能源站单母线 + 负荷站35 kV单母线 + 负荷站10 kV单母线分段",
+   "network_sha256": "70bdac8b455b621d56e3a58a0ca995ba94ce4e431123df51b2d01f1c0940e22c",
+   "ties": [
+    "SW_TIE_LOAD_10"
+   ],
+   "modes_total": 6,
+   "modes_legal": 6,
+   "n1_events": 10,
+   "ac_buses": 22,
+   "switches": 25
+  },
+  "T2": {
+   "description": "新能源站单母线分段 + 负荷站35 kV单母线 + 负荷站10 kV单母线分段",
+   "network_sha256": "7c87f744b7fb136e442303992c82238ee1d960638799cd2e69d778dc1bde5379",
+   "ties": [
+    "SW_TIE_NEW_35",
+    "SW_TIE_LOAD_10"
+   ],
+   "modes_total": 12,
+   "modes_legal": 12,
+   "n1_events": 11,
+   "ac_buses": 23,
+   "switches": 26
+  },
+  "T3": {
+   "description": "新能源站单母线 + 负荷站35 kV单母线分段 + 负荷站10 kV单母线分段",
+   "network_sha256": "0edaa486a401300ca39c22f0a49c46117cfdbbaa366614ad1e4b55f85bb03a9e",
+   "ties": [
+    "SW_TIE_LOAD_35",
+    "SW_TIE_LOAD_10"
+   ],
+   "modes_total": 12,
+   "modes_legal": 12,
+   "n1_events": 11,
+   "ac_buses": 23,
+   "switches": 26
+  },
+  "T4": {
+   "description": "新能源站单母线分段 + 负荷站35 kV单母线分段 + 负荷站10 kV单母线分段（母本）",
+   "network_sha256": "2ed53695ffde422c54a71d2758136b4b32cd904d752cc83e292b9029332a0991",
+   "ties": [
+    "SW_TIE_NEW_35",
+    "SW_TIE_LOAD_35",
+    "SW_TIE_LOAD_10"
+   ],
+   "modes_total": 24,
+   "modes_legal": 18,
+   "n1_events": 12,
+   "ac_buses": 24,
+   "switches": 27
+  }
+ }
+}

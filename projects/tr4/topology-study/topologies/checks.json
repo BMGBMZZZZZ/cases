@@ -1,0 +1,123 @@
+{
+ "pandapower": "3.5.6",
+ "cases": 54,
+ "checks": {
+  "C1_T4_vs_published": {
+   "pass": true,
+   "structural_diff_keys": [],
+   "max_bus_dv_pu": 1.1723955140041653e-13,
+   "summary_failures": []
+  },
+  "C2_T1_vs_T4_loadflow": {
+   "pass": true,
+   "max_bus_dv_pu": 0.0,
+   "max_dP_mw": 0.0,
+   "failures": []
+  },
+  "C2_T2_vs_T4_loadflow": {
+   "pass": true,
+   "max_bus_dv_pu": 0.0,
+   "max_dP_mw": 0.0,
+   "failures": []
+  },
+  "C2_T3_vs_T4_loadflow": {
+   "pass": true,
+   "max_bus_dv_pu": 0.0,
+   "max_dP_mw": 0.0,
+   "failures": []
+  },
+  "C3_T1_vs_T4_ikss_SW_PCC_MINE_35": {
+   "pass": true,
+   "max_dIk_ka": 5.329070518200751e-15,
+   "T4_ikss_ka": {
+    "BUS_NEW_35_I": 16.052196,
+    "BUS_NEW_35_II": 16.052196,
+    "BUS_LOAD_10_I": 15.56037,
+    "BUS_LOAD_10_II": 15.56037,
+    "BUS_LOAD_35_I": 16.759654,
+    "BUS_LOAD_35_II": 16.759654
+   }
+  },
+  "C3_T2_vs_T4_ikss_SW_PCC_MINE_35": {
+   "pass": true,
+   "max_dIk_ka": 3.552713678800501e-15,
+   "T4_ikss_ka": {
+    "BUS_NEW_35_I": 16.052196,
+    "BUS_NEW_35_II": 16.052196,
+    "BUS_LOAD_10_I": 15.56037,
+    "BUS_LOAD_10_II": 15.56037,
+    "BUS_LOAD_35_I": 16.759654,
+    "BUS_LOAD_35_II": 16.759654
+   }
+  },
+  "C3_T3_vs_T4_ikss_SW_PCC_MINE_35": {
+   "pass": true,
+   "max_dIk_ka": 3.552713678800501e-15,
+   "T4_ikss_ka": {
+    "BUS_NEW_35_I": 16.052196,
+    "BUS_NEW_35_II": 16.052196,
+    "BUS_LOAD_10_I": 15.56037,
+    "BUS_LOAD_10_II": 15.56037,
+    "BUS_LOAD_35_I": 16.759654,
+    "BUS_LOAD_35_II": 16.759654
+   }
+  },
+  "C3_T1_vs_T4_ikss_SW_PCC_NEW_35": {
+   "pass": true,
+   "max_dIk_ka": 1.7763568394002505e-14,
+   "T4_ikss_ka": {
+    "BUS_NEW_35_I": 16.759654,
+    "BUS_NEW_35_II": 16.759654,
+    "BUS_LOAD_10_I": 15.383021,
+    "BUS_LOAD_10_II": 15.383021,
+    "BUS_LOAD_35_I": 16.052196,
+    "BUS_LOAD_35_II": 16.052196
+   }
+  },
+  "C3_T2_vs_T4_ikss_SW_PCC_NEW_35": {
+   "pass": true,
+   "max_dIk_ka": 3.552713678800501e-15,
+   "T4_ikss_ka": {
+    "BUS_NEW_35_I": 16.759654,
+    "BUS_NEW_35_II": 16.759654,
+    "BUS_LOAD_10_I": 15.383021,
+    "BUS_LOAD_10_II": 15.383021,
+    "BUS_LOAD_35_I": 16.052196,
+    "BUS_LOAD_35_II": 16.052196
+   }
+  },
+  "C3_T3_vs_T4_ikss_SW_PCC_NEW_35": {
+   "pass": true,
+   "max_dIk_ka": 3.552713678800501e-15,
+   "T4_ikss_ka": {
+    "BUS_NEW_35_I": 16.759654,
+    "BUS_NEW_35_II": 16.759654,
+    "BUS_LOAD_10_I": 15.383021,
+    "BUS_LOAD_10_II": 15.383021,
+    "BUS_LOAD_35_I": 16.052196,
+    "BUS_LOAD_35_II": 16.052196
+   }
+  },
+  "C4_T1_element_count": {
+   "pass": true,
+   "buses": 30,
+   "switches": 25
+  },
+  "C4_T2_element_count": {
+   "pass": true,
+   "buses": 31,
+   "switches": 26
+  },
+  "C4_T3_element_count": {
+   "pass": true,
+   "buses": 31,
+   "switches": 26
+  },
+  "C4_T4_element_count": {
+   "pass": true,
+   "buses": 32,
+   "switches": 27
+  }
+ },
+ "all_pass": true
+}

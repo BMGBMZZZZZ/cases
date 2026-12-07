@@ -1,0 +1,3014 @@
+{
+ "schema_version": "1.1.0",
+ "model_id": "TR4_MINING_MICROGRID_GRID_C_T1",
+ "name": "矿山微电网技术项TR4－35 kV 双点一用一备｜T1：新能源站单母线 + 负荷站35 kV单母线 + 负荷站10 kV单母线分段",
+ "source_version_mark": "VER00004",
+ "base": {
+  "power_mva": 100.0,
+  "frequency_hz": 50.0,
+  "power_base_basis": "verified_against_exported_line_impedances",
+  "frequency_basis": "assumption_for_capacitance_conversion"
+ },
+ "source_files": [
+  {
+   "filename": "矿山微电网技术项TR4 仿真.csv-Z型变压器.csv",
+   "sha256": "5f0d49e46485efe22c820ba70920a46f97b8ad6ca9469e9155a1bd3de0b4199e"
+  },
+  {
+   "filename": "矿山微电网技术项TR4 仿真.csv-两绕组变压器.csv",
+   "sha256": "22b606ff5d7050d5b2e66c17bacc4717da498238930b2b8d92314f670da54017"
+  },
+  {
+   "filename": "矿山微电网技术项TR4 仿真.csv-光伏.csv",
+   "sha256": "cdcf4f7110de6d76662285a1b7009ac4f36f5b80c7fb2112632a91cc5835989d"
+  },
+  {
+   "filename": "矿山微电网技术项TR4 仿真.csv-发电机.csv",
+   "sha256": "4efbbd569e8c39f1fe6be6da030d810f702c259fdb80ac452b80595d08d873b2"
+  },
+  {
+   "filename": "矿山微电网技术项TR4 仿真.csv-电动机.csv",
+   "sha256": "388b4d1a96050f2f30a012f944a3077d00bb904dcfcea788c1f0502f64b2979c"
+  },
+  {
+   "filename": "矿山微电网技术项TR4 仿真.csv-电容器.csv",
+   "sha256": "a3ea24672540485db59233f3e1821f0ed1e20d08476ce733a4cac0137309a947"
+  },
+  {
+   "filename": "矿山微电网技术项TR4 仿真.csv-电池.csv",
+   "sha256": "661f73c64b2e5b283fbd14d390417c1cde1ce09f82da2bbad0ef692c75ebeeba"
+  },
+  {
+   "filename": "矿山微电网技术项TR4 仿真.csv-电缆.csv",
+   "sha256": "53de03c8c2c564fd836f4a16ce3aec9d12eee5b3e78deaee2a893089f1e8802f"
+  },
+  {
+   "filename": "矿山微电网技术项TR4 仿真.csv-节点.csv",
+   "sha256": "6a295d9d4567890beddd2e16634aa48d844917700a7192ef9334ad0e3ff8f804"
+  },
+  {
+   "filename": "矿山微电网技术项TR4 仿真.csv-负载.csv",
+   "sha256": "48040fe349e1f4b1197986f4f1e726fbd5f17813910790e524a7907e3cc66ec3"
+  },
+  {
+   "filename": "矿山微电网技术项TR4 仿真.csv-逆变器.csv",
+   "sha256": "28f260346990b29cd3966f93117d10f830d949fc8ecc186b985be620ec01c308"
+  },
+  {
+   "filename": "矿山微电网技术项TR4 仿真.csv-高压断路器.csv",
+   "sha256": "76c34a4b5b2c0d58b72be50f876c041a45d2944340a411251b9ec37f67806068"
+  },
+  {
+   "filename": "矿山微电网技术项TR4 仿真.dxf",
+   "sha256": "f7c43370aaf1a9cd2c270febcf17771bfce2e322a9e1887237693c51ad966841"
+  }
+ ],
+ "source_records_filename": "tr4_source_records.json",
+ "source_counts": {
+  "buses": 30,
+  "lines": 10,
+  "transformers": 10,
+  "loads": 4,
+  "motors": 2,
+  "generators": 2,
+  "converters": 8,
+  "capacitors": 4,
+  "grounding_transformers": 2,
+  "batteries": 4,
+  "pv_arrays": 4,
+  "switches": 25,
+  "ac_buses": 22,
+  "dc_buses": 8,
+  "normally_open_switches": 4,
+  "switches_with_unconfirmed_source_numbers": 19
+ },
+ "engineering_notes": {
+  "operations": "No approved load-flow operating scenario is embedded. Source P/Q and switch positions are references.",
+  "external_grid": "No PCC or external-grid source is specified by these exports.",
+  "line_ampacity": "max_i_ka uses the source rated current. Thermal-rating basis needs confirmation.",
+  "trafo_losses": "vkr_percent is calculated from vk_percent and X/R. No-load loss and excitation current are unavailable.",
+  "sequence": "A zero-sequence placeholder is not an impedance measurement. Grounding and negative-sequence modeling need confirmation.",
+  "converters": "Multipliers and duration are static source inputs. Dynamic behavior and pre-fault electrical state are unverified.",
+  "dxf_position": "XY is schematic placement in DXF units, not a physical length.",
+  "grid_interconnection": "The PCC breakers operate mutually exclusively. Each external equivalent is energized in the model only for its closed PCC."
+ },
+ "buses": [
+  {
+   "id": "BUS_BESS_A_DC",
+   "name": "储能系统直流侧母线_A",
+   "kind": "dc",
+   "vn_kv": 1.5,
+   "phases": null,
+   "source_connection": null,
+   "source_in_service": true,
+   "source": {
+    "table": "节点",
+    "row_number": 2
+   }
+  },
+  {
+   "id": "BUS_BESS_B_DC",
+   "name": "储能系统直流侧母线_B",
+   "kind": "dc",
+   "vn_kv": 1.5,
+   "phases": null,
+   "source_connection": null,
+   "source_in_service": true,
+   "source": {
+    "table": "节点",
+    "row_number": 3
+   }
+  },
+  {
+   "id": "BUS_BESS_C_DC",
+   "name": "储能系统直流侧母线_C",
+   "kind": "dc",
+   "vn_kv": 1.5,
+   "phases": null,
+   "source_connection": null,
+   "source_in_service": true,
+   "source": {
+    "table": "节点",
+    "row_number": 4
+   }
+  },
+  {
+   "id": "BUS_BESS_D_DC",
+   "name": "储能系统直流侧母线_D",
+   "kind": "dc",
+   "vn_kv": 1.5,
+   "phases": null,
+   "source_connection": null,
+   "source_in_service": true,
+   "source": {
+    "table": "节点",
+    "row_number": 5
+   }
+  },
+  {
+   "id": "BUS_BESS_A_LV",
+   "name": "储能系统箱变低压侧母线_A",
+   "kind": "ac",
+   "vn_kv": 0.69,
+   "phases": 3,
+   "source_connection": "三相三线",
+   "source_in_service": true,
+   "source": {
+    "table": "节点",
+    "row_number": 6
+   }
+  },
+  {
+   "id": "BUS_BESS_B_LV",
+   "name": "储能系统箱变低压侧母线_B",
+   "kind": "ac",
+   "vn_kv": 0.69,
+   "phases": 3,
+   "source_connection": "三相三线",
+   "source_in_service": true,
+   "source": {
+    "table": "节点",
+    "row_number": 7
+   }
+  },
+  {
+   "id": "BUS_BESS_C_LV",
+   "name": "储能系统箱变低压侧母线_C",
+   "kind": "ac",
+   "vn_kv": 0.69,
+   "phases": 3,
+   "source_connection": "三相三线",
+   "source_in_service": true,
+   "source": {
+    "table": "节点",
+    "row_number": 8
+   }
+  },
+  {
+   "id": "BUS_BESS_D_LV",
+   "name": "储能系统箱变低压侧母线_D",
+   "kind": "ac",
+   "vn_kv": 0.69,
+   "phases": 3,
+   "source_connection": "三相三线",
+   "source_in_service": true,
+   "source": {
+    "table": "节点",
+    "row_number": 9
+   }
+  },
+  {
+   "id": "BUS_BESS_A_HV",
+   "name": "储能系统箱变高压侧母线_A",
+   "kind": "ac",
+   "vn_kv": 35.0,
+   "phases": 3,
+   "source_connection": "三相三线",
+   "source_in_service": true,
+   "source": {
+    "table": "节点",
+    "row_number": 10
+   }
+  },
+  {
+   "id": "BUS_BESS_B_HV",
+   "name": "储能系统箱变高压侧母线_B",
+   "kind": "ac",
+   "vn_kv": 35.0,
+   "phases": 3,
+   "source_connection": "三相三线",
+   "source_in_service": true,
+   "source": {
+    "table": "节点",
+    "row_number": 11
+   }
+  },
+  {
+   "id": "BUS_BESS_C_HV",
+   "name": "储能系统箱变高压侧母线_C",
+   "kind": "ac",
+   "vn_kv": 35.0,
+   "phases": 3,
+   "source_connection": "三相三线",
+   "source_in_service": true,
+   "source": {
+    "table": "节点",
+    "row_number": 12
+   }
+  },
+  {
+   "id": "BUS_BESS_D_HV",
+   "name": "储能系统箱变高压侧母线_D",
+   "kind": "ac",
+   "vn_kv": 35.0,
+   "phases": 3,
+   "source_connection": "三相三线",
+   "source_in_service": true,
+   "source": {
+    "table": "节点",
+    "row_number": 13
+   }
+  },
+  {
+   "id": "BUS_PV_A_DC",
+   "name": "光伏系统直流侧母线_A",
+   "kind": "dc",
+   "vn_kv": 1.5,
+   "phases": null,
+   "source_connection": null,
+   "source_in_service": true,
+   "source": {
+    "table": "节点",
+    "row_number": 14
+   }
+  },
+  {
+   "id": "BUS_PV_B_DC",
+   "name": "光伏系统直流侧母线_B",
+   "kind": "dc",
+   "vn_kv": 1.5,
+   "phases": null,
+   "source_connection": null,
+   "source_in_service": true,
+   "source": {
+    "table": "节点",
+    "row_number": 15
+   }
+  },
+  {
+   "id": "BUS_PV_C_DC",
+   "name": "光伏系统直流侧母线_C",
+   "kind": "dc",
+   "vn_kv": 1.5,
+   "phases": null,
+   "source_connection": null,
+   "source_in_service": true,
+   "source": {
+    "table": "节点",
+    "row_number": 16
+   }
+  },
+  {
+   "id": "BUS_PV_D_DC",
+   "name": "光伏系统直流侧母线_D",
+   "kind": "dc",
+   "vn_kv": 1.5,
+   "phases": null,
+   "source_connection": null,
+   "source_in_service": true,
+   "source": {
+    "table": "节点",
+    "row_number": 17
+   }
+  },
+  {
+   "id": "BUS_PV_A_LV",
+   "name": "光伏系统箱变低压侧母线_A",
+   "kind": "ac",
+   "vn_kv": 0.8,
+   "phases": 3,
+   "source_connection": "三相三线",
+   "source_in_service": true,
+   "source": {
+    "table": "节点",
+    "row_number": 18
+   }
+  },
+  {
+   "id": "BUS_PV_B_LV",
+   "name": "光伏系统箱变低压侧母线_B",
+   "kind": "ac",
+   "vn_kv": 0.8,
+   "phases": 3,
+   "source_connection": "三相三线",
+   "source_in_service": true,
+   "source": {
+    "table": "节点",
+    "row_number": 19
+   }
+  },
+  {
+   "id": "BUS_PV_C_LV",
+   "name": "光伏系统箱变低压侧母线_C",
+   "kind": "ac",
+   "vn_kv": 0.8,
+   "phases": 3,
+   "source_connection": "三相三线",
+   "source_in_service": true,
+   "source": {
+    "table": "节点",
+    "row_number": 20
+   }
+  },
+  {
+   "id": "BUS_PV_D_LV",
+   "name": "光伏系统箱变低压侧母线_D",
+   "kind": "ac",
+   "vn_kv": 0.8,
+   "phases": 3,
+   "source_connection": "三相三线",
+   "source_in_service": true,
+   "source": {
+    "table": "节点",
+    "row_number": 21
+   }
+  },
+  {
+   "id": "BUS_PV_A_HV",
+   "name": "光伏系统箱变高压侧母线_A",
+   "kind": "ac",
+   "vn_kv": 35.0,
+   "phases": 3,
+   "source_connection": "三相三线",
+   "source_in_service": true,
+   "source": {
+    "table": "节点",
+    "row_number": 22
+   }
+  },
+  {
+   "id": "BUS_PV_B_HV",
+   "name": "光伏系统箱变高压侧母线_B",
+   "kind": "ac",
+   "vn_kv": 35.0,
+   "phases": 3,
+   "source_connection": "三相三线",
+   "source_in_service": true,
+   "source": {
+    "table": "节点",
+    "row_number": 23
+   }
+  },
+  {
+   "id": "BUS_PV_C_HV",
+   "name": "光伏系统箱变高压侧母线_C",
+   "kind": "ac",
+   "vn_kv": 35.0,
+   "phases": 3,
+   "source_connection": "三相三线",
+   "source_in_service": true,
+   "source": {
+    "table": "节点",
+    "row_number": 24
+   }
+  },
+  {
+   "id": "BUS_PV_D_HV",
+   "name": "光伏系统箱变高压侧母线_D",
+   "kind": "ac",
+   "vn_kv": 35.0,
+   "phases": 3,
+   "source_connection": "三相三线",
+   "source_in_service": true,
+   "source": {
+    "table": "节点",
+    "row_number": 25
+   }
+  },
+  {
+   "id": "BUS_NEW_35",
+   "name": "新能源站35KV母线",
+   "kind": "ac",
+   "vn_kv": 35.0,
+   "phases": 3,
+   "source_connection": "三相四线",
+   "source_in_service": true,
+   "source": {
+    "table": "节点",
+    "row_number": 26
+   },
+   "merged_from": [
+    "BUS_NEW_35_I",
+    "BUS_NEW_35_II"
+   ]
+  },
+  {
+   "id": "BUS_LOAD_10_I",
+   "name": "负荷站10KVⅠ段",
+   "kind": "ac",
+   "vn_kv": 10.0,
+   "phases": 3,
+   "source_connection": "三相四线",
+   "source_in_service": true,
+   "source": {
+    "table": "节点",
+    "row_number": 28
+   }
+  },
+  {
+   "id": "BUS_LOAD_10_II",
+   "name": "负荷站10KVⅡ段",
+   "kind": "ac",
+   "vn_kv": 10.0,
+   "phases": 3,
+   "source_connection": "三相四线",
+   "source_in_service": true,
+   "source": {
+    "table": "节点",
+    "row_number": 29
+   }
+  },
+  {
+   "id": "BUS_LOAD_35",
+   "name": "负荷站35KV母线",
+   "kind": "ac",
+   "vn_kv": 35.0,
+   "phases": 3,
+   "source_connection": "三相四线",
+   "source_in_service": true,
+   "source": {
+    "table": "节点",
+    "row_number": 30
+   },
+   "merged_from": [
+    "BUS_LOAD_35_I",
+    "BUS_LOAD_35_II"
+   ]
+  },
+  {
+   "id": "BUS_GRID_35_MINE",
+   "name": "矿区负荷侧变电站35 kV并网断路器电网侧",
+   "kind": "ac",
+   "vn_kv": 35.0,
+   "phases": 3,
+   "source_connection": null,
+   "source_in_service": null,
+   "source": {
+    "origin": "v2_added",
+    "basis": "approved_scheme_C"
+   }
+  },
+  {
+   "id": "BUS_GRID_35_NEW",
+   "name": "新能源站35 kV并网断路器电网侧",
+   "kind": "ac",
+   "vn_kv": 35.0,
+   "phases": 3,
+   "source_connection": null,
+   "source_in_service": null,
+   "source": {
+    "origin": "v2_added",
+    "basis": "approved_scheme_C"
+   }
+  }
+ ],
+ "lines": [
+  {
+   "id": "LINE_BESS_A",
+   "name": "储能集电线路4#_B",
+   "from_bus": "BUS_BESS_A_HV",
+   "to_bus": "BUS_NEW_35",
+   "length_km": 0.2,
+   "parallel": 1,
+   "construction": "3/C",
+   "conductor_mm2": 300.0,
+   "material": "铜",
+   "installation": "掩埋",
+   "insulation": "XLPE_SHLD_133",
+   "operating_temperature_c": 50.0,
+   "ambient_temperature_c": 30.0,
+   "r_ohm_per_km": 0.0692262,
+   "x_ohm_per_km": 0.121782,
+   "r0_ohm_per_km": 0.623036,
+   "x0_ohm_per_km": 1.09603,
+   "c_nf_per_km": 231.5065203766659,
+   "c0_nf_per_km": 231.5065203766659,
+   "source_b1_pu": 0.0001781883,
+   "source_b0_pu": 0.0001781883,
+   "max_i_ka": 0.555,
+   "source_current_at_max_temperature_ka": 0.308,
+   "iec_sc_reference": {
+    "IEC 额定温度(C)": 50.0,
+    "IEC 短路温度(C)": 250.0,
+    "IEC R1 Cmax pu": 0.000994596788659692,
+    "IEC R0 Cmax pu": 0.00895137406885624,
+    "IEC R1 Cmin pu": 0.00203440252225846,
+    "IEC R0 Cmin pu": 0.0183096287772059
+   },
+   "source_in_service": true,
+   "source": {
+    "table": "电缆",
+    "row_number": 2
+   }
+  },
+  {
+   "id": "LINE_BESS_B",
+   "name": "储能集电线路4#_C",
+   "from_bus": "BUS_BESS_B_HV",
+   "to_bus": "BUS_NEW_35",
+   "length_km": 0.2,
+   "parallel": 1,
+   "construction": "3/C",
+   "conductor_mm2": 300.0,
+   "material": "铜",
+   "installation": "掩埋",
+   "insulation": "XLPE_SHLD_133",
+   "operating_temperature_c": 50.0,
+   "ambient_temperature_c": 30.0,
+   "r_ohm_per_km": 0.0692262,
+   "x_ohm_per_km": 0.121782,
+   "r0_ohm_per_km": 0.623036,
+   "x0_ohm_per_km": 1.09603,
+   "c_nf_per_km": 231.5065203766659,
+   "c0_nf_per_km": 231.5065203766659,
+   "source_b1_pu": 0.0001781883,
+   "source_b0_pu": 0.0001781883,
+   "max_i_ka": 0.555,
+   "source_current_at_max_temperature_ka": 0.308,
+   "iec_sc_reference": {
+    "IEC 额定温度(C)": 50.0,
+    "IEC 短路温度(C)": 250.0,
+    "IEC R1 Cmax pu": 0.000994596788659692,
+    "IEC R0 Cmax pu": 0.00895137406885624,
+    "IEC R1 Cmin pu": 0.00203440252225846,
+    "IEC R0 Cmin pu": 0.0183096287772059
+   },
+   "source_in_service": true,
+   "source": {
+    "table": "电缆",
+    "row_number": 3
+   }
+  },
+  {
+   "id": "LINE_BESS_C",
+   "name": "储能集电线路4#_D",
+   "from_bus": "BUS_BESS_C_HV",
+   "to_bus": "BUS_NEW_35",
+   "length_km": 0.2,
+   "parallel": 1,
+   "construction": "3/C",
+   "conductor_mm2": 300.0,
+   "material": "铜",
+   "installation": "掩埋",
+   "insulation": "XLPE_SHLD_133",
+   "operating_temperature_c": 50.0,
+   "ambient_temperature_c": 30.0,
+   "r_ohm_per_km": 0.0692262,
+   "x_ohm_per_km": 0.121782,
+   "r0_ohm_per_km": 0.623036,
+   "x0_ohm_per_km": 1.09603,
+   "c_nf_per_km": 231.5065203766659,
+   "c0_nf_per_km": 231.5065203766659,
+   "source_b1_pu": 0.0001781883,
+   "source_b0_pu": 0.0001781883,
+   "max_i_ka": 0.555,
+   "source_current_at_max_temperature_ka": 0.308,
+   "iec_sc_reference": {
+    "IEC 额定温度(C)": 50.0,
+    "IEC 短路温度(C)": 250.0,
+    "IEC R1 Cmax pu": 0.000994596788659692,
+    "IEC R0 Cmax pu": 0.00895137406885624,
+    "IEC R1 Cmin pu": 0.00203440252225846,
+    "IEC R0 Cmin pu": 0.0183096287772059
+   },
+   "source_in_service": true,
+   "source": {
+    "table": "电缆",
+    "row_number": 4
+   }
+  },
+  {
+   "id": "LINE_BESS_D",
+   "name": "储能集电线路4#_E",
+   "from_bus": "BUS_BESS_D_HV",
+   "to_bus": "BUS_NEW_35",
+   "length_km": 0.2,
+   "parallel": 1,
+   "construction": "3/C",
+   "conductor_mm2": 300.0,
+   "material": "铜",
+   "installation": "掩埋",
+   "insulation": "XLPE_SHLD_133",
+   "operating_temperature_c": 50.0,
+   "ambient_temperature_c": 30.0,
+   "r_ohm_per_km": 0.0692262,
+   "x_ohm_per_km": 0.121782,
+   "r0_ohm_per_km": 0.623036,
+   "x0_ohm_per_km": 1.09603,
+   "c_nf_per_km": 231.5065203766659,
+   "c0_nf_per_km": 231.5065203766659,
+   "source_b1_pu": 0.0001781883,
+   "source_b0_pu": 0.0001781883,
+   "max_i_ka": 0.555,
+   "source_current_at_max_temperature_ka": 0.308,
+   "iec_sc_reference": {
+    "IEC 额定温度(C)": 50.0,
+    "IEC 短路温度(C)": 250.0,
+    "IEC R1 Cmax pu": 0.000994596788659692,
+    "IEC R0 Cmax pu": 0.00895137406885624,
+    "IEC R1 Cmin pu": 0.00203440252225846,
+    "IEC R0 Cmin pu": 0.0183096287772059
+   },
+   "source_in_service": true,
+   "source": {
+    "table": "电缆",
+    "row_number": 5
+   }
+  },
+  {
+   "id": "LINE_PV_A",
+   "name": "光伏集电线路C1_B",
+   "from_bus": "BUS_PV_A_HV",
+   "to_bus": "BUS_NEW_35",
+   "length_km": 2.0,
+   "parallel": 1,
+   "construction": "3/C",
+   "conductor_mm2": 300.0,
+   "material": "铜",
+   "installation": "掩埋",
+   "insulation": "XLPE_SHLD_133",
+   "operating_temperature_c": 50.0,
+   "ambient_temperature_c": 30.0,
+   "r_ohm_per_km": 0.0692262,
+   "x_ohm_per_km": 0.121782,
+   "r0_ohm_per_km": 0.623036,
+   "x0_ohm_per_km": 1.09603,
+   "c_nf_per_km": 231.5065203766659,
+   "c0_nf_per_km": 231.5065203766659,
+   "source_b1_pu": 0.001781883,
+   "source_b0_pu": 0.001781883,
+   "max_i_ka": 0.555,
+   "source_current_at_max_temperature_ka": 0.308,
+   "iec_sc_reference": {
+    "IEC 额定温度(C)": 50.0,
+    "IEC 短路温度(C)": 250.0,
+    "IEC R1 Cmax pu": 0.00994596809148788,
+    "IEC R0 Cmax pu": 0.089513748884201,
+    "IEC R1 Cmin pu": 0.0203440256416798,
+    "IEC R0 Cmin pu": 0.183096304535866
+   },
+   "source_in_service": true,
+   "source": {
+    "table": "电缆",
+    "row_number": 6
+   }
+  },
+  {
+   "id": "LINE_PV_B",
+   "name": "光伏集电线路C1_C",
+   "from_bus": "BUS_PV_B_HV",
+   "to_bus": "BUS_NEW_35",
+   "length_km": 2.0,
+   "parallel": 1,
+   "construction": "3/C",
+   "conductor_mm2": 300.0,
+   "material": "铜",
+   "installation": "掩埋",
+   "insulation": "XLPE_SHLD_133",
+   "operating_temperature_c": 50.0,
+   "ambient_temperature_c": 30.0,
+   "r_ohm_per_km": 0.0692262,
+   "x_ohm_per_km": 0.121782,
+   "r0_ohm_per_km": 0.623036,
+   "x0_ohm_per_km": 1.09603,
+   "c_nf_per_km": 231.5065203766659,
+   "c0_nf_per_km": 231.5065203766659,
+   "source_b1_pu": 0.001781883,
+   "source_b0_pu": 0.001781883,
+   "max_i_ka": 0.555,
+   "source_current_at_max_temperature_ka": 0.308,
+   "iec_sc_reference": {
+    "IEC 额定温度(C)": 50.0,
+    "IEC 短路温度(C)": 250.0,
+    "IEC R1 Cmax pu": 0.00994596809148788,
+    "IEC R0 Cmax pu": 0.089513748884201,
+    "IEC R1 Cmin pu": 0.0203440256416798,
+    "IEC R0 Cmin pu": 0.183096304535866
+   },
+   "source_in_service": true,
+   "source": {
+    "table": "电缆",
+    "row_number": 7
+   }
+  },
+  {
+   "id": "LINE_PV_C",
+   "name": "光伏集电线路C1_D",
+   "from_bus": "BUS_PV_C_HV",
+   "to_bus": "BUS_NEW_35",
+   "length_km": 2.0,
+   "parallel": 1,
+   "construction": "3/C",
+   "conductor_mm2": 300.0,
+   "material": "铜",
+   "installation": "掩埋",
+   "insulation": "XLPE_SHLD_133",
+   "operating_temperature_c": 50.0,
+   "ambient_temperature_c": 30.0,
+   "r_ohm_per_km": 0.0692262,
+   "x_ohm_per_km": 0.121782,
+   "r0_ohm_per_km": 0.623036,
+   "x0_ohm_per_km": 1.09603,
+   "c_nf_per_km": 231.5065203766659,
+   "c0_nf_per_km": 231.5065203766659,
+   "source_b1_pu": 0.001781883,
+   "source_b0_pu": 0.001781883,
+   "max_i_ka": 0.555,
+   "source_current_at_max_temperature_ka": 0.308,
+   "iec_sc_reference": {
+    "IEC 额定温度(C)": 50.0,
+    "IEC 短路温度(C)": 250.0,
+    "IEC R1 Cmax pu": 0.00994596809148788,
+    "IEC R0 Cmax pu": 0.089513748884201,
+    "IEC R1 Cmin pu": 0.0203440256416798,
+    "IEC R0 Cmin pu": 0.183096304535866
+   },
+   "source_in_service": true,
+   "source": {
+    "table": "电缆",
+    "row_number": 8
+   }
+  },
+  {
+   "id": "LINE_PV_D",
+   "name": "光伏集电线路C1_E",
+   "from_bus": "BUS_PV_D_HV",
+   "to_bus": "BUS_NEW_35",
+   "length_km": 2.0,
+   "parallel": 1,
+   "construction": "3/C",
+   "conductor_mm2": 300.0,
+   "material": "铜",
+   "installation": "掩埋",
+   "insulation": "XLPE_SHLD_133",
+   "operating_temperature_c": 50.0,
+   "ambient_temperature_c": 30.0,
+   "r_ohm_per_km": 0.0692262,
+   "x_ohm_per_km": 0.121782,
+   "r0_ohm_per_km": 0.623036,
+   "x0_ohm_per_km": 1.09603,
+   "c_nf_per_km": 231.5065203766659,
+   "c0_nf_per_km": 231.5065203766659,
+   "source_b1_pu": 0.001781883,
+   "source_b0_pu": 0.001781883,
+   "max_i_ka": 0.555,
+   "source_current_at_max_temperature_ka": 0.308,
+   "iec_sc_reference": {
+    "IEC 额定温度(C)": 50.0,
+    "IEC 短路温度(C)": 250.0,
+    "IEC R1 Cmax pu": 0.00994596809148788,
+    "IEC R0 Cmax pu": 0.089513748884201,
+    "IEC R1 Cmin pu": 0.0203440256416798,
+    "IEC R0 Cmin pu": 0.183096304535866
+   },
+   "source_in_service": true,
+   "source": {
+    "table": "电缆",
+    "row_number": 9
+   }
+  },
+  {
+   "id": "LINE_STATION_I",
+   "name": "电缆-1",
+   "from_bus": "BUS_LOAD_35",
+   "to_bus": "BUS_NEW_35",
+   "length_km": 1.0,
+   "parallel": 1,
+   "construction": "3/C",
+   "conductor_mm2": 500.0,
+   "material": "铜",
+   "installation": "掩埋",
+   "insulation": "XLPE_SHLD",
+   "operating_temperature_c": 50.0,
+   "ambient_temperature_c": 30.0,
+   "r_ohm_per_km": 0.0438945,
+   "x_ohm_per_km": 0.112907,
+   "r0_ohm_per_km": 0.0877891,
+   "x0_ohm_per_km": 0.225814,
+   "c_nf_per_km": 269.7791916345872,
+   "c0_nf_per_km": 269.7791916345872,
+   "source_b1_pu": 0.001038232,
+   "source_b0_pu": 0.001038232,
+   "max_i_ka": 0.7,
+   "source_current_at_max_temperature_ka": 0.389,
+   "iec_sc_reference": {
+    "IEC 额定温度(C)": 50.0,
+    "IEC 短路温度(C)": 250.0,
+    "IEC R1 Cmax pu": 0.00315323755145073,
+    "IEC R0 Cmax pu": 0.00630648247897625,
+    "IEC R1 Cmin pu": 0.00644980408251286,
+    "IEC R0 Cmin pu": 0.0128996232524514
+   },
+   "source_in_service": true,
+   "source": {
+    "table": "电缆",
+    "row_number": 10
+   }
+  },
+  {
+   "id": "LINE_STATION_II",
+   "name": "电缆-1_A",
+   "from_bus": "BUS_LOAD_35",
+   "to_bus": "BUS_NEW_35",
+   "length_km": 1.0,
+   "parallel": 1,
+   "construction": "3/C",
+   "conductor_mm2": 500.0,
+   "material": "铜",
+   "installation": "掩埋",
+   "insulation": "XLPE_SHLD",
+   "operating_temperature_c": 50.0,
+   "ambient_temperature_c": 30.0,
+   "r_ohm_per_km": 0.0438945,
+   "x_ohm_per_km": 0.112907,
+   "r0_ohm_per_km": 0.0877891,
+   "x0_ohm_per_km": 0.225814,
+   "c_nf_per_km": 269.7791916345872,
+   "c0_nf_per_km": 269.7791916345872,
+   "source_b1_pu": 0.001038232,
+   "source_b0_pu": 0.001038232,
+   "max_i_ka": 0.7,
+   "source_current_at_max_temperature_ka": 0.389,
+   "iec_sc_reference": {
+    "IEC 额定温度(C)": 50.0,
+    "IEC 短路温度(C)": 250.0,
+    "IEC R1 Cmax pu": 0.00315323755145073,
+    "IEC R0 Cmax pu": 0.00630648247897625,
+    "IEC R1 Cmin pu": 0.00644980408251286,
+    "IEC R0 Cmin pu": 0.0128996232524514
+   },
+   "source_in_service": true,
+   "source": {
+    "table": "电缆",
+    "row_number": 11
+   }
+  }
+ ],
+ "transformers": [
+  {
+   "id": "TR_MAIN_I",
+   "name": "1#主变",
+   "hv_bus": "BUS_LOAD_35",
+   "lv_bus": "BUS_LOAD_10_I",
+   "sn_mva": 25.0,
+   "vn_hv_kv": 35.0,
+   "vn_lv_kv": 10.0,
+   "vk_percent": 7.5,
+   "vkr_percent": 0.30904116623558076,
+   "vkx_percent": 7.493630198880362,
+   "x_over_r": 24.248,
+   "vector_group": "Yd11",
+   "shift_degree": 330,
+   "pfe_kw": null,
+   "i0_percent": null,
+   "source_loss_kw_unspecified_type": null,
+   "derived_rated_load_loss_kw": 77.26029155889519,
+   "source_tap": {
+    "hv_kv": 35.0,
+    "lv_kv": 10.0,
+    "oltc": "无"
+   },
+   "sc_reference": {
+    "z0_percent_export": 6.375,
+    "r0_system_pu_export": 1000000.0,
+    "x0_system_pu_export": 1000000000.0,
+    "is_high_impedance_placeholder": true,
+    "hv_connection": "Y",
+    "lv_connection": "D",
+    "source_hv_neutral_r_ohm": 0.0,
+    "source_hv_neutral_x_ohm": 0.0,
+    "source_lv_neutral_r_ohm": 0.0,
+    "source_lv_neutral_x_ohm": 0.0,
+    "actual_grounding_confirmed": false
+   },
+   "source_in_service": true,
+   "source": {
+    "table": "两绕组变压器",
+    "row_number": 2
+   }
+  },
+  {
+   "id": "TR_MAIN_II",
+   "name": "2#主变",
+   "hv_bus": "BUS_LOAD_35",
+   "lv_bus": "BUS_LOAD_10_II",
+   "sn_mva": 25.0,
+   "vn_hv_kv": 35.0,
+   "vn_lv_kv": 10.0,
+   "vk_percent": 7.5,
+   "vkr_percent": 0.30904116623558076,
+   "vkx_percent": 7.493630198880362,
+   "x_over_r": 24.248,
+   "vector_group": "Yd11",
+   "shift_degree": 330,
+   "pfe_kw": null,
+   "i0_percent": null,
+   "source_loss_kw_unspecified_type": null,
+   "derived_rated_load_loss_kw": 77.26029155889519,
+   "source_tap": {
+    "hv_kv": 35.0,
+    "lv_kv": 10.0,
+    "oltc": "无"
+   },
+   "sc_reference": {
+    "z0_percent_export": 6.375,
+    "r0_system_pu_export": 1000000.0,
+    "x0_system_pu_export": 1000000000.0,
+    "is_high_impedance_placeholder": true,
+    "hv_connection": "Y",
+    "lv_connection": "D",
+    "source_hv_neutral_r_ohm": 0.0,
+    "source_hv_neutral_x_ohm": 0.0,
+    "source_lv_neutral_r_ohm": 0.0,
+    "source_lv_neutral_x_ohm": 0.0,
+    "actual_grounding_confirmed": false
+   },
+   "source_in_service": true,
+   "source": {
+    "table": "两绕组变压器",
+    "row_number": 3
+   }
+  },
+  {
+   "id": "TR_BESS_A",
+   "name": "储能系统变压器_A",
+   "hv_bus": "BUS_BESS_A_HV",
+   "lv_bus": "BUS_BESS_A_LV",
+   "sn_mva": 25.7,
+   "vn_hv_kv": 35.0,
+   "vn_lv_kv": 0.69,
+   "vk_percent": 8.0,
+   "vkr_percent": 0.6275895481394946,
+   "vkx_percent": 7.975345218801884,
+   "x_over_r": 12.7079,
+   "vector_group": "Dy11",
+   "shift_degree": 330,
+   "pfe_kw": null,
+   "i0_percent": null,
+   "source_loss_kw_unspecified_type": null,
+   "derived_rated_load_loss_kw": 161.29051387185012,
+   "source_tap": {
+    "hv_kv": 35.0,
+    "lv_kv": 0.69,
+    "oltc": "无"
+   },
+   "sc_reference": {
+    "z0_percent_export": 6.8,
+    "r0_system_pu_export": 1000000.0,
+    "x0_system_pu_export": 1000000000.0,
+    "is_high_impedance_placeholder": true,
+    "hv_connection": "D",
+    "lv_connection": "Y",
+    "source_hv_neutral_r_ohm": 0.0,
+    "source_hv_neutral_x_ohm": 0.0,
+    "source_lv_neutral_r_ohm": 0.0,
+    "source_lv_neutral_x_ohm": 0.0,
+    "actual_grounding_confirmed": false
+   },
+   "source_in_service": true,
+   "source": {
+    "table": "两绕组变压器",
+    "row_number": 4
+   }
+  },
+  {
+   "id": "TR_BESS_B",
+   "name": "储能系统变压器_B",
+   "hv_bus": "BUS_BESS_B_HV",
+   "lv_bus": "BUS_BESS_B_LV",
+   "sn_mva": 25.7,
+   "vn_hv_kv": 35.0,
+   "vn_lv_kv": 0.69,
+   "vk_percent": 8.0,
+   "vkr_percent": 0.6275895481394946,
+   "vkx_percent": 7.975345218801884,
+   "x_over_r": 12.7079,
+   "vector_group": "Dy11",
+   "shift_degree": 330,
+   "pfe_kw": null,
+   "i0_percent": null,
+   "source_loss_kw_unspecified_type": null,
+   "derived_rated_load_loss_kw": 161.29051387185012,
+   "source_tap": {
+    "hv_kv": 35.0,
+    "lv_kv": 0.69,
+    "oltc": "无"
+   },
+   "sc_reference": {
+    "z0_percent_export": 6.8,
+    "r0_system_pu_export": 1000000.0,
+    "x0_system_pu_export": 1000000000.0,
+    "is_high_impedance_placeholder": true,
+    "hv_connection": "D",
+    "lv_connection": "Y",
+    "source_hv_neutral_r_ohm": 0.0,
+    "source_hv_neutral_x_ohm": 0.0,
+    "source_lv_neutral_r_ohm": 0.0,
+    "source_lv_neutral_x_ohm": 0.0,
+    "actual_grounding_confirmed": false
+   },
+   "source_in_service": true,
+   "source": {
+    "table": "两绕组变压器",
+    "row_number": 5
+   }
+  },
+  {
+   "id": "TR_BESS_C",
+   "name": "储能系统变压器_C",
+   "hv_bus": "BUS_BESS_C_HV",
+   "lv_bus": "BUS_BESS_C_LV",
+   "sn_mva": 25.7,
+   "vn_hv_kv": 35.0,
+   "vn_lv_kv": 0.69,
+   "vk_percent": 8.0,
+   "vkr_percent": 0.6275895481394946,
+   "vkx_percent": 7.975345218801884,
+   "x_over_r": 12.7079,
+   "vector_group": "Dy11",
+   "shift_degree": 330,
+   "pfe_kw": null,
+   "i0_percent": null,
+   "source_loss_kw_unspecified_type": null,
+   "derived_rated_load_loss_kw": 161.29051387185012,
+   "source_tap": {
+    "hv_kv": 35.0,
+    "lv_kv": 0.69,
+    "oltc": "无"
+   },
+   "sc_reference": {
+    "z0_percent_export": 6.8,
+    "r0_system_pu_export": 1000000.0,
+    "x0_system_pu_export": 1000000000.0,
+    "is_high_impedance_placeholder": true,
+    "hv_connection": "D",
+    "lv_connection": "Y",
+    "source_hv_neutral_r_ohm": 0.0,
+    "source_hv_neutral_x_ohm": 0.0,
+    "source_lv_neutral_r_ohm": 0.0,
+    "source_lv_neutral_x_ohm": 0.0,
+    "actual_grounding_confirmed": false
+   },
+   "source_in_service": true,
+   "source": {
+    "table": "两绕组变压器",
+    "row_number": 6
+   }
+  },
+  {
+   "id": "TR_BESS_D",
+   "name": "储能系统变压器_D",
+   "hv_bus": "BUS_BESS_D_HV",
+   "lv_bus": "BUS_BESS_D_LV",
+   "sn_mva": 25.7,
+   "vn_hv_kv": 35.0,
+   "vn_lv_kv": 0.69,
+   "vk_percent": 8.0,
+   "vkr_percent": 0.6275895481394946,
+   "vkx_percent": 7.975345218801884,
+   "x_over_r": 12.7079,
+   "vector_group": "Dy11",
+   "shift_degree": 330,
+   "pfe_kw": null,
+   "i0_percent": null,
+   "source_loss_kw_unspecified_type": null,
+   "derived_rated_load_loss_kw": 161.29051387185012,
+   "source_tap": {
+    "hv_kv": 35.0,
+    "lv_kv": 0.69,
+    "oltc": "无"
+   },
+   "sc_reference": {
+    "z0_percent_export": 6.8,
+    "r0_system_pu_export": 1000000.0,
+    "x0_system_pu_export": 1000000000.0,
+    "is_high_impedance_placeholder": true,
+    "hv_connection": "D",
+    "lv_connection": "Y",
+    "source_hv_neutral_r_ohm": 0.0,
+    "source_hv_neutral_x_ohm": 0.0,
+    "source_lv_neutral_r_ohm": 0.0,
+    "source_lv_neutral_x_ohm": 0.0,
+    "actual_grounding_confirmed": false
+   },
+   "source_in_service": true,
+   "source": {
+    "table": "两绕组变压器",
+    "row_number": 7
+   }
+  },
+  {
+   "id": "TR_PV_A",
+   "name": "光伏系统变压器_A",
+   "hv_bus": "BUS_PV_A_HV",
+   "lv_bus": "BUS_PV_A_LV",
+   "sn_mva": 28.0,
+   "vn_hv_kv": 35.0,
+   "vn_lv_kv": 0.8,
+   "vk_percent": 7.0,
+   "vkr_percent": 0.6221322965700093,
+   "vkx_percent": 6.972298860889752,
+   "x_over_r": 11.2071,
+   "vector_group": "Dy11",
+   "shift_degree": 330,
+   "pfe_kw": null,
+   "i0_percent": null,
+   "source_loss_kw_unspecified_type": null,
+   "derived_rated_load_loss_kw": 174.19704303960262,
+   "source_tap": {
+    "hv_kv": 35.0,
+    "lv_kv": 0.8,
+    "oltc": "无"
+   },
+   "sc_reference": {
+    "z0_percent_export": 5.95,
+    "r0_system_pu_export": 1000000.0,
+    "x0_system_pu_export": 1000000000.0,
+    "is_high_impedance_placeholder": true,
+    "hv_connection": "D",
+    "lv_connection": "Y",
+    "source_hv_neutral_r_ohm": 0.0,
+    "source_hv_neutral_x_ohm": 0.0,
+    "source_lv_neutral_r_ohm": 0.0,
+    "source_lv_neutral_x_ohm": 0.0,
+    "actual_grounding_confirmed": false
+   },
+   "source_in_service": true,
+   "source": {
+    "table": "两绕组变压器",
+    "row_number": 8
+   }
+  },
+  {
+   "id": "TR_PV_B",
+   "name": "光伏系统变压器_B",
+   "hv_bus": "BUS_PV_B_HV",
+   "lv_bus": "BUS_PV_B_LV",
+   "sn_mva": 28.0,
+   "vn_hv_kv": 35.0,
+   "vn_lv_kv": 0.8,
+   "vk_percent": 7.0,
+   "vkr_percent": 0.6221322965700093,
+   "vkx_percent": 6.972298860889752,
+   "x_over_r": 11.2071,
+   "vector_group": "Dy11",
+   "shift_degree": 330,
+   "pfe_kw": null,
+   "i0_percent": null,
+   "source_loss_kw_unspecified_type": null,
+   "derived_rated_load_loss_kw": 174.19704303960262,
+   "source_tap": {
+    "hv_kv": 35.0,
+    "lv_kv": 0.8,
+    "oltc": "无"
+   },
+   "sc_reference": {
+    "z0_percent_export": 5.95,
+    "r0_system_pu_export": 1000000.0,
+    "x0_system_pu_export": 1000000000.0,
+    "is_high_impedance_placeholder": true,
+    "hv_connection": "D",
+    "lv_connection": "Y",
+    "source_hv_neutral_r_ohm": 0.0,
+    "source_hv_neutral_x_ohm": 0.0,
+    "source_lv_neutral_r_ohm": 0.0,
+    "source_lv_neutral_x_ohm": 0.0,
+    "actual_grounding_confirmed": false
+   },
+   "source_in_service": true,
+   "source": {
+    "table": "两绕组变压器",
+    "row_number": 9
+   }
+  },
+  {
+   "id": "TR_PV_C",
+   "name": "光伏系统变压器_C",
+   "hv_bus": "BUS_PV_C_HV",
+   "lv_bus": "BUS_PV_C_LV",
+   "sn_mva": 28.0,
+   "vn_hv_kv": 35.0,
+   "vn_lv_kv": 0.8,
+   "vk_percent": 7.0,
+   "vkr_percent": 0.6221322965700093,
+   "vkx_percent": 6.972298860889752,
+   "x_over_r": 11.2071,
+   "vector_group": "Dy11",
+   "shift_degree": 330,
+   "pfe_kw": null,
+   "i0_percent": null,
+   "source_loss_kw_unspecified_type": null,
+   "derived_rated_load_loss_kw": 174.19704303960262,
+   "source_tap": {
+    "hv_kv": 35.0,
+    "lv_kv": 0.8,
+    "oltc": "无"
+   },
+   "sc_reference": {
+    "z0_percent_export": 5.95,
+    "r0_system_pu_export": 1000000.0,
+    "x0_system_pu_export": 1000000000.0,
+    "is_high_impedance_placeholder": true,
+    "hv_connection": "D",
+    "lv_connection": "Y",
+    "source_hv_neutral_r_ohm": 0.0,
+    "source_hv_neutral_x_ohm": 0.0,
+    "source_lv_neutral_r_ohm": 0.0,
+    "source_lv_neutral_x_ohm": 0.0,
+    "actual_grounding_confirmed": false
+   },
+   "source_in_service": true,
+   "source": {
+    "table": "两绕组变压器",
+    "row_number": 10
+   }
+  },
+  {
+   "id": "TR_PV_D",
+   "name": "光伏系统变压器_D",
+   "hv_bus": "BUS_PV_D_HV",
+   "lv_bus": "BUS_PV_D_LV",
+   "sn_mva": 28.0,
+   "vn_hv_kv": 35.0,
+   "vn_lv_kv": 0.8,
+   "vk_percent": 7.0,
+   "vkr_percent": 0.6221322965700093,
+   "vkx_percent": 6.972298860889752,
+   "x_over_r": 11.2071,
+   "vector_group": "Dy11",
+   "shift_degree": 330,
+   "pfe_kw": null,
+   "i0_percent": null,
+   "source_loss_kw_unspecified_type": null,
+   "derived_rated_load_loss_kw": 174.19704303960262,
+   "source_tap": {
+    "hv_kv": 35.0,
+    "lv_kv": 0.8,
+    "oltc": "无"
+   },
+   "sc_reference": {
+    "z0_percent_export": 5.95,
+    "r0_system_pu_export": 1000000.0,
+    "x0_system_pu_export": 1000000000.0,
+    "is_high_impedance_placeholder": true,
+    "hv_connection": "D",
+    "lv_connection": "Y",
+    "source_hv_neutral_r_ohm": 0.0,
+    "source_hv_neutral_x_ohm": 0.0,
+    "source_lv_neutral_r_ohm": 0.0,
+    "source_lv_neutral_x_ohm": 0.0,
+    "actual_grounding_confirmed": false
+   },
+   "source_in_service": true,
+   "source": {
+    "table": "两绕组变压器",
+    "row_number": 11
+   }
+  }
+ ],
+ "loads": [
+  {
+   "id": "LOAD_I_IMPORTANT",
+   "name": "1#重要负载",
+   "bus": "BUS_LOAD_10_I",
+   "p_mw": 2.7,
+   "q_mvar": 1.30767,
+   "load_model": "constant_pq",
+   "label_importance": "important",
+   "source_load_category": "非必需的",
+   "source_in_service": true,
+   "source": {
+    "table": "负载",
+    "row_number": 2
+   }
+  },
+  {
+   "id": "LOAD_I_GENERAL",
+   "name": "1#非重要负载",
+   "bus": "BUS_LOAD_10_I",
+   "p_mw": 6.3,
+   "q_mvar": 3.051229,
+   "load_model": "constant_pq",
+   "label_importance": "general",
+   "source_load_category": "非必需的",
+   "source_in_service": true,
+   "source": {
+    "table": "负载",
+    "row_number": 3
+   }
+  },
+  {
+   "id": "LOAD_II_IMPORTANT",
+   "name": "2#重要负载",
+   "bus": "BUS_LOAD_10_II",
+   "p_mw": 2.7,
+   "q_mvar": 1.30767,
+   "load_model": "constant_pq",
+   "label_importance": "important",
+   "source_load_category": "非必需的",
+   "source_in_service": true,
+   "source": {
+    "table": "负载",
+    "row_number": 4
+   }
+  },
+  {
+   "id": "LOAD_II_GENERAL",
+   "name": "2#非重要负载",
+   "bus": "BUS_LOAD_10_II",
+   "p_mw": 6.3,
+   "q_mvar": 3.051229,
+   "load_model": "constant_pq",
+   "label_importance": "general",
+   "source_load_category": "非必需的",
+   "source_in_service": true,
+   "source": {
+    "table": "负载",
+    "row_number": 5
+   }
+  }
+ ],
+ "motors": [
+  {
+   "id": "MOTOR_I",
+   "name": "1#主生产工艺电动机类负载",
+   "bus": "BUS_LOAD_10_I",
+   "pn_mech_mw": 2.5,
+   "vn_kv": 10.0,
+   "efficiency_percent": 91.0,
+   "cos_phi": 0.82,
+   "lrc_pu": 6.0,
+   "rx": 0.1,
+   "amount": 1,
+   "sc_reference": {
+    "x_lr_pu": 0.16699999999999998,
+    "r1_system_pu_export": 0.498462,
+    "x1_system_pu_export": 4.98462,
+    "negative_sequence_pu": null,
+    "zero_sequence_connected": false
+   },
+   "source_in_service": true,
+   "source": {
+    "table": "电动机",
+    "row_number": 2
+   }
+  },
+  {
+   "id": "MOTOR_II",
+   "name": "2#主生产工艺电动机类负载",
+   "bus": "BUS_LOAD_10_II",
+   "pn_mech_mw": 2.5,
+   "vn_kv": 10.0,
+   "efficiency_percent": 91.0,
+   "cos_phi": 0.82,
+   "lrc_pu": 6.0,
+   "rx": 0.1,
+   "amount": 1,
+   "sc_reference": {
+    "x_lr_pu": 0.16699999999999998,
+    "r1_system_pu_export": 0.498462,
+    "x1_system_pu_export": 4.98462,
+    "negative_sequence_pu": null,
+    "zero_sequence_connected": false
+   },
+   "source_in_service": true,
+   "source": {
+    "table": "电动机",
+    "row_number": 3
+   }
+  }
+ ],
+ "generators": [
+  {
+   "id": "GEN_A",
+   "name": "高压发电机_CASE 1_A",
+   "bus": "BUS_LOAD_10_I",
+   "sn_mva": 33.75,
+   "vn_kv": 10.0,
+   "cos_phi": 0.8,
+   "xdss_pu": 0.15,
+   "rdss_pu": 0.0075,
+   "xd_transient_pu": 0.25,
+   "x0_machine_pu": 0.08,
+   "x2_machine_pu": null,
+   "source_connection": "YG",
+   "neutral_resistance_ohm": 15.0,
+   "neutral_reactance_ohm": 0.0,
+   "source_role": "平衡",
+   "p_mw_source": 27.0,
+   "q_mvar_source": 0.0,
+   "vm_pu_source": 1.0,
+   "sc_reference": {
+    "r0_including_neutral_system_pu_export": 45.01185,
+    "x0_system_pu_export": 0.237037,
+    "actual_grounding_confirmed": false
+   },
+   "source_in_service": true,
+   "source": {
+    "table": "发电机",
+    "row_number": 2
+   }
+  },
+  {
+   "id": "GEN_B",
+   "name": "高压发电机_CASE 1_B",
+   "bus": "BUS_LOAD_10_II",
+   "sn_mva": 33.75,
+   "vn_kv": 10.5,
+   "cos_phi": 0.8,
+   "xdss_pu": 0.15,
+   "rdss_pu": 0.0075,
+   "xd_transient_pu": 0.25,
+   "x0_machine_pu": 0.08,
+   "x2_machine_pu": null,
+   "source_connection": "YG",
+   "neutral_resistance_ohm": 15.0,
+   "neutral_reactance_ohm": 0.0,
+   "source_role": "平衡",
+   "p_mw_source": 27.0,
+   "q_mvar_source": 0.0,
+   "vm_pu_source": 1.0,
+   "sc_reference": {
+    "r0_including_neutral_system_pu_export": 45.01307,
+    "x0_system_pu_export": 0.2613333,
+    "actual_grounding_confirmed": false
+   },
+   "source_in_service": true,
+   "source": {
+    "table": "发电机",
+    "row_number": 3
+   }
+  }
+ ],
+ "converters": [
+  {
+   "id": "BESS_A",
+   "name": "储能系统变流器_A",
+   "kind": "bess",
+   "ac_bus": "BUS_BESS_A_LV",
+   "dc_bus": "BUS_BESS_A_DC",
+   "dc_device_id": "BAT_A",
+   "sn_mva": 25.2,
+   "nominal_ac_current_a": 21085.84,
+   "efficiency_percent": 98.0,
+   "source_mode": "电压控制的",
+   "p_mw_source": -12.6,
+   "q_mvar_source": null,
+   "source_p_sign_confirmed": false,
+   "vm_pu_source": 1.0,
+   "q_min_mvar_source": -5.04,
+   "q_max_mvar_source": 5.04,
+   "sc_reference": {
+    "current_multiple_pu": 1.5,
+    "duration_s": 0.2,
+    "source_x_over_r": 46.3373,
+    "source_min_voltage_pu": 0.3,
+    "control_validated": false
+   },
+   "source_in_service": true,
+   "source": {
+    "table": "逆变器",
+    "row_number": 2
+   }
+  },
+  {
+   "id": "BESS_B",
+   "name": "储能系统变流器_B",
+   "kind": "bess",
+   "ac_bus": "BUS_BESS_B_LV",
+   "dc_bus": "BUS_BESS_B_DC",
+   "dc_device_id": "BAT_B",
+   "sn_mva": 25.2,
+   "nominal_ac_current_a": 21085.84,
+   "efficiency_percent": 98.0,
+   "source_mode": "电压控制的",
+   "p_mw_source": -12.6,
+   "q_mvar_source": null,
+   "source_p_sign_confirmed": false,
+   "vm_pu_source": 1.0,
+   "q_min_mvar_source": -5.04,
+   "q_max_mvar_source": 5.04,
+   "sc_reference": {
+    "current_multiple_pu": 1.5,
+    "duration_s": 0.2,
+    "source_x_over_r": 46.3373,
+    "source_min_voltage_pu": 0.3,
+    "control_validated": false
+   },
+   "source_in_service": true,
+   "source": {
+    "table": "逆变器",
+    "row_number": 3
+   }
+  },
+  {
+   "id": "BESS_C",
+   "name": "储能系统变流器_C",
+   "kind": "bess",
+   "ac_bus": "BUS_BESS_C_LV",
+   "dc_bus": "BUS_BESS_C_DC",
+   "dc_device_id": "BAT_C",
+   "sn_mva": 25.2,
+   "nominal_ac_current_a": 21085.84,
+   "efficiency_percent": 98.0,
+   "source_mode": "电压控制的",
+   "p_mw_source": -12.6,
+   "q_mvar_source": null,
+   "source_p_sign_confirmed": false,
+   "vm_pu_source": 1.0,
+   "q_min_mvar_source": -5.04,
+   "q_max_mvar_source": 5.04,
+   "sc_reference": {
+    "current_multiple_pu": 1.5,
+    "duration_s": 0.2,
+    "source_x_over_r": 46.3373,
+    "source_min_voltage_pu": 0.3,
+    "control_validated": false
+   },
+   "source_in_service": true,
+   "source": {
+    "table": "逆变器",
+    "row_number": 4
+   }
+  },
+  {
+   "id": "BESS_D",
+   "name": "储能系统变流器_D",
+   "kind": "bess",
+   "ac_bus": "BUS_BESS_D_LV",
+   "dc_bus": "BUS_BESS_D_DC",
+   "dc_device_id": "BAT_D",
+   "sn_mva": 25.2,
+   "nominal_ac_current_a": 21085.84,
+   "efficiency_percent": 98.0,
+   "source_mode": "电压控制的",
+   "p_mw_source": -12.6,
+   "q_mvar_source": null,
+   "source_p_sign_confirmed": false,
+   "vm_pu_source": 1.0,
+   "q_min_mvar_source": -5.04,
+   "q_max_mvar_source": 5.04,
+   "sc_reference": {
+    "current_multiple_pu": 1.5,
+    "duration_s": 0.2,
+    "source_x_over_r": 46.3373,
+    "source_min_voltage_pu": 0.3,
+    "control_validated": false
+   },
+   "source_in_service": true,
+   "source": {
+    "table": "逆变器",
+    "row_number": 5
+   }
+  },
+  {
+   "id": "PV_A",
+   "name": "光伏系统逆变器_A",
+   "kind": "pv",
+   "ac_bus": "BUS_PV_A_LV",
+   "dc_bus": "BUS_PV_A_DC",
+   "dc_device_id": "PV_ARRAY_A",
+   "sn_mva": 25.6,
+   "nominal_ac_current_a": 18475.21,
+   "efficiency_percent": 98.0,
+   "source_mode": "独立的",
+   "p_mw_source": null,
+   "q_mvar_source": null,
+   "source_p_sign_confirmed": false,
+   "vm_pu_source": 1.0,
+   "q_min_mvar_source": null,
+   "q_max_mvar_source": null,
+   "sc_reference": {
+    "current_multiple_pu": 1.2,
+    "duration_s": 0.2,
+    "source_x_over_r": 27.3532,
+    "source_min_voltage_pu": 0.9,
+    "control_validated": false
+   },
+   "source_in_service": true,
+   "source": {
+    "table": "逆变器",
+    "row_number": 6
+   }
+  },
+  {
+   "id": "PV_B",
+   "name": "光伏系统逆变器_B",
+   "kind": "pv",
+   "ac_bus": "BUS_PV_B_LV",
+   "dc_bus": "BUS_PV_B_DC",
+   "dc_device_id": "PV_ARRAY_B",
+   "sn_mva": 25.6,
+   "nominal_ac_current_a": 18475.21,
+   "efficiency_percent": 98.0,
+   "source_mode": "独立的",
+   "p_mw_source": null,
+   "q_mvar_source": null,
+   "source_p_sign_confirmed": false,
+   "vm_pu_source": 1.0,
+   "q_min_mvar_source": null,
+   "q_max_mvar_source": null,
+   "sc_reference": {
+    "current_multiple_pu": 1.2,
+    "duration_s": 0.2,
+    "source_x_over_r": 27.3532,
+    "source_min_voltage_pu": 0.9,
+    "control_validated": false
+   },
+   "source_in_service": true,
+   "source": {
+    "table": "逆变器",
+    "row_number": 7
+   }
+  },
+  {
+   "id": "PV_C",
+   "name": "光伏系统逆变器_C",
+   "kind": "pv",
+   "ac_bus": "BUS_PV_C_LV",
+   "dc_bus": "BUS_PV_C_DC",
+   "dc_device_id": "PV_ARRAY_C",
+   "sn_mva": 25.6,
+   "nominal_ac_current_a": 18475.21,
+   "efficiency_percent": 98.0,
+   "source_mode": "独立的",
+   "p_mw_source": null,
+   "q_mvar_source": null,
+   "source_p_sign_confirmed": false,
+   "vm_pu_source": 1.0,
+   "q_min_mvar_source": null,
+   "q_max_mvar_source": null,
+   "sc_reference": {
+    "current_multiple_pu": 1.2,
+    "duration_s": 0.2,
+    "source_x_over_r": 27.3532,
+    "source_min_voltage_pu": 0.9,
+    "control_validated": false
+   },
+   "source_in_service": true,
+   "source": {
+    "table": "逆变器",
+    "row_number": 8
+   }
+  },
+  {
+   "id": "PV_D",
+   "name": "光伏系统逆变器_D",
+   "kind": "pv",
+   "ac_bus": "BUS_PV_D_LV",
+   "dc_bus": "BUS_PV_D_DC",
+   "dc_device_id": "PV_ARRAY_D",
+   "sn_mva": 25.6,
+   "nominal_ac_current_a": 18475.21,
+   "efficiency_percent": 98.0,
+   "source_mode": "独立的",
+   "p_mw_source": null,
+   "q_mvar_source": null,
+   "source_p_sign_confirmed": false,
+   "vm_pu_source": 1.0,
+   "q_min_mvar_source": null,
+   "q_max_mvar_source": null,
+   "sc_reference": {
+    "current_multiple_pu": 1.2,
+    "duration_s": 0.2,
+    "source_x_over_r": 27.3532,
+    "source_min_voltage_pu": 0.9,
+    "control_validated": false
+   },
+   "source_in_service": true,
+   "source": {
+    "table": "逆变器",
+    "row_number": 9
+   }
+  }
+ ],
+ "capacitors": [
+  {
+   "id": "CAP_NEW_I",
+   "name": "电容器-1",
+   "bus": "BUS_NEW_35",
+   "q_mvar_injected": 5.0,
+   "vn_kv": 35.0,
+   "source_in_service": true,
+   "source": {
+    "table": "电容器",
+    "row_number": 2
+   }
+  },
+  {
+   "id": "CAP_LOAD_I",
+   "name": "电容器-1_A",
+   "bus": "BUS_LOAD_10_I",
+   "q_mvar_injected": 5.0,
+   "vn_kv": 10.0,
+   "source_in_service": true,
+   "source": {
+    "table": "电容器",
+    "row_number": 3
+   }
+  },
+  {
+   "id": "CAP_NEW_II",
+   "name": "电容器-2",
+   "bus": "BUS_NEW_35",
+   "q_mvar_injected": 5.0,
+   "vn_kv": 35.0,
+   "source_in_service": true,
+   "source": {
+    "table": "电容器",
+    "row_number": 4
+   }
+  },
+  {
+   "id": "CAP_LOAD_II",
+   "name": "电容器-2_A",
+   "bus": "BUS_LOAD_10_II",
+   "q_mvar_injected": 5.0,
+   "vn_kv": 10.0,
+   "source_in_service": true,
+   "source": {
+    "table": "电容器",
+    "row_number": 5
+   }
+  }
+ ],
+ "grounding_transformers": [
+  {
+   "id": "ZIG_I",
+   "name": "1#Z型变压器",
+   "bus": "BUS_NEW_35",
+   "vn_kv": 35.0,
+   "x0_ohm": 40.0,
+   "neutral_resistance_ohm": 50.5,
+   "neutral_reactance_ohm": 0.0,
+   "source_seq0_total_r_ohm": 151.5,
+   "source_seq0_total_x_ohm": 40.0,
+   "actual_grounding_confirmed": false,
+   "source_in_service": true,
+   "source": {
+    "table": "Z型变压器",
+    "row_number": 2
+   }
+  },
+  {
+   "id": "ZIG_II",
+   "name": "2#Z型变压器",
+   "bus": "BUS_NEW_35",
+   "vn_kv": 35.0,
+   "x0_ohm": 40.0,
+   "neutral_resistance_ohm": 50.5,
+   "neutral_reactance_ohm": 0.0,
+   "source_seq0_total_r_ohm": 151.5,
+   "source_seq0_total_x_ohm": 40.0,
+   "actual_grounding_confirmed": false,
+   "source_in_service": true,
+   "source": {
+    "table": "Z型变压器",
+    "row_number": 3
+   }
+  }
+ ],
+ "batteries": [
+  {
+   "id": "BAT_A",
+   "name": "储能系统单元_A",
+   "bus": "BUS_BESS_A_DC",
+   "vn_kv": 1.331,
+   "r_internal_ohm": 0.001,
+   "max_current_a": 18840.0,
+   "energy_mwh": null,
+   "source_charge_multiplier": 1.0,
+   "source_in_service": true,
+   "source": {
+    "table": "电池",
+    "row_number": 2
+   }
+  },
+  {
+   "id": "BAT_B",
+   "name": "储能系统单元_B",
+   "bus": "BUS_BESS_B_DC",
+   "vn_kv": 1.331,
+   "r_internal_ohm": 0.001,
+   "max_current_a": 18840.0,
+   "energy_mwh": null,
+   "source_charge_multiplier": 1.0,
+   "source_in_service": true,
+   "source": {
+    "table": "电池",
+    "row_number": 3
+   }
+  },
+  {
+   "id": "BAT_C",
+   "name": "储能系统单元_C",
+   "bus": "BUS_BESS_C_DC",
+   "vn_kv": 1.331,
+   "r_internal_ohm": 0.001,
+   "max_current_a": 18840.0,
+   "energy_mwh": null,
+   "source_charge_multiplier": 1.0,
+   "source_in_service": true,
+   "source": {
+    "table": "电池",
+    "row_number": 4
+   }
+  },
+  {
+   "id": "BAT_D",
+   "name": "储能系统单元_D",
+   "bus": "BUS_BESS_D_DC",
+   "vn_kv": 1.331,
+   "r_internal_ohm": 0.001,
+   "max_current_a": 18840.0,
+   "energy_mwh": null,
+   "source_charge_multiplier": 1.0,
+   "source_in_service": true,
+   "source": {
+    "table": "电池",
+    "row_number": 5
+   }
+  }
+ ],
+ "pv_arrays": [
+  {
+   "id": "PV_ARRAY_A",
+   "name": "光伏系统阵列_A",
+   "bus": "BUS_PV_A_DC",
+   "p_peak_mwp": 28.8,
+   "i_sc_a": 28252.32,
+   "v_oc_kv": 1.301,
+   "v_mpp_kv": 1.3,
+   "source_in_service": true,
+   "source": {
+    "table": "光伏",
+    "row_number": 2
+   }
+  },
+  {
+   "id": "PV_ARRAY_B",
+   "name": "光伏系统阵列_B",
+   "bus": "BUS_PV_B_DC",
+   "p_peak_mwp": 28.8,
+   "i_sc_a": 28252.32,
+   "v_oc_kv": 1.301,
+   "v_mpp_kv": 1.3,
+   "source_in_service": true,
+   "source": {
+    "table": "光伏",
+    "row_number": 3
+   }
+  },
+  {
+   "id": "PV_ARRAY_C",
+   "name": "光伏系统阵列_C",
+   "bus": "BUS_PV_C_DC",
+   "p_peak_mwp": 28.8,
+   "i_sc_a": 28252.32,
+   "v_oc_kv": 1.301,
+   "v_mpp_kv": 1.3,
+   "source_in_service": true,
+   "source": {
+    "table": "光伏",
+    "row_number": 4
+   }
+  },
+  {
+   "id": "PV_ARRAY_D",
+   "name": "光伏系统阵列_D",
+   "bus": "BUS_PV_D_DC",
+   "p_peak_mwp": 28.8,
+   "i_sc_a": 28252.32,
+   "v_oc_kv": 1.301,
+   "v_mpp_kv": 1.3,
+   "source_in_service": true,
+   "source": {
+    "table": "光伏",
+    "row_number": 5
+   }
+  }
+ ],
+ "switches": [
+  {
+   "id": "SW_TIE_LOAD_10",
+   "name": "10KV母线联络开关",
+   "kind": "bus_bus",
+   "bus": "BUS_LOAD_10_I",
+   "default_closed": false,
+   "original_switch_name": "10KV母线联络开关",
+   "source_number_confirmed": true,
+   "source": {
+    "table": "高压断路器",
+    "row_number": 2
+   },
+   "source_number_candidates": [],
+   "dxf_reference": {
+    "filename": "矿山微电网技术项TR4 仿真.dxf",
+    "block": "HVBKR_H_OP",
+    "xy": [
+     14.833334,
+     2.25
+    ]
+   },
+   "other_bus": "BUS_LOAD_10_II"
+  },
+  {
+   "id": "SW_LINE_PV_A",
+   "name": "光伏集电线路C1_B支路断路器",
+   "kind": "element",
+   "bus": "BUS_NEW_35",
+   "default_closed": true,
+   "original_switch_name": null,
+   "source_number_confirmed": false,
+   "source": null,
+   "source_number_candidates": [
+    {
+     "table": "高压断路器",
+     "row_number": 11,
+     "name": "高压断路器-22"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 12,
+     "name": "高压断路器-23"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 13,
+     "name": "高压断路器-24"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 14,
+     "name": "高压断路器-25"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 19,
+     "name": "高压断路器-30"
+    }
+   ],
+   "dxf_reference": {
+    "filename": "矿山微电网技术项TR4 仿真.dxf",
+    "block": "HVBKR_AB",
+    "xy": [
+     2.083333,
+     15.125
+    ]
+   },
+   "element_id": "LINE_PV_A"
+  },
+  {
+   "id": "SW_LINE_PV_B",
+   "name": "光伏集电线路C1_C支路断路器",
+   "kind": "element",
+   "bus": "BUS_NEW_35",
+   "default_closed": true,
+   "original_switch_name": null,
+   "source_number_confirmed": false,
+   "source": null,
+   "source_number_candidates": [
+    {
+     "table": "高压断路器",
+     "row_number": 11,
+     "name": "高压断路器-22"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 12,
+     "name": "高压断路器-23"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 13,
+     "name": "高压断路器-24"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 14,
+     "name": "高压断路器-25"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 19,
+     "name": "高压断路器-30"
+    }
+   ],
+   "dxf_reference": {
+    "filename": "矿山微电网技术项TR4 仿真.dxf",
+    "block": "HVBKR_AB",
+    "xy": [
+     4.708333,
+     15.125
+    ]
+   },
+   "element_id": "LINE_PV_B"
+  },
+  {
+   "id": "SW_LINE_PV_C",
+   "name": "光伏集电线路C1_D支路断路器",
+   "kind": "element",
+   "bus": "BUS_NEW_35",
+   "default_closed": true,
+   "original_switch_name": null,
+   "source_number_confirmed": false,
+   "source": null,
+   "source_number_candidates": [
+    {
+     "table": "高压断路器",
+     "row_number": 15,
+     "name": "高压断路器-26"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 16,
+     "name": "高压断路器-27"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 17,
+     "name": "高压断路器-28"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 18,
+     "name": "高压断路器-29"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 20,
+     "name": "高压断路器-30_A"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 22,
+     "name": "高压断路器-31_A"
+    }
+   ],
+   "dxf_reference": {
+    "filename": "矿山微电网技术项TR4 仿真.dxf",
+    "block": "HVBKR_AB",
+    "xy": [
+     27.583334,
+     15.125
+    ]
+   },
+   "element_id": "LINE_PV_C"
+  },
+  {
+   "id": "SW_LINE_PV_D",
+   "name": "光伏集电线路C1_E支路断路器",
+   "kind": "element",
+   "bus": "BUS_NEW_35",
+   "default_closed": true,
+   "original_switch_name": null,
+   "source_number_confirmed": false,
+   "source": null,
+   "source_number_candidates": [
+    {
+     "table": "高压断路器",
+     "row_number": 15,
+     "name": "高压断路器-26"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 16,
+     "name": "高压断路器-27"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 17,
+     "name": "高压断路器-28"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 18,
+     "name": "高压断路器-29"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 20,
+     "name": "高压断路器-30_A"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 22,
+     "name": "高压断路器-31_A"
+    }
+   ],
+   "dxf_reference": {
+    "filename": "矿山微电网技术项TR4 仿真.dxf",
+    "block": "HVBKR_AB",
+    "xy": [
+     25.208334,
+     15.125
+    ]
+   },
+   "element_id": "LINE_PV_D"
+  },
+  {
+   "id": "SW_LINE_BESS_A",
+   "name": "储能集电线路4#_B支路断路器",
+   "kind": "element",
+   "bus": "BUS_NEW_35",
+   "default_closed": true,
+   "original_switch_name": null,
+   "source_number_confirmed": false,
+   "source": null,
+   "source_number_candidates": [
+    {
+     "table": "高压断路器",
+     "row_number": 11,
+     "name": "高压断路器-22"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 12,
+     "name": "高压断路器-23"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 13,
+     "name": "高压断路器-24"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 14,
+     "name": "高压断路器-25"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 19,
+     "name": "高压断路器-30"
+    }
+   ],
+   "dxf_reference": {
+    "filename": "矿山微电网技术项TR4 仿真.dxf",
+    "block": "HVBKR_AB",
+    "xy": [
+     7.208334,
+     15.125
+    ]
+   },
+   "element_id": "LINE_BESS_A"
+  },
+  {
+   "id": "SW_LINE_BESS_B",
+   "name": "储能集电线路4#_C支路断路器",
+   "kind": "element",
+   "bus": "BUS_NEW_35",
+   "default_closed": true,
+   "original_switch_name": null,
+   "source_number_confirmed": false,
+   "source": null,
+   "source_number_candidates": [
+    {
+     "table": "高压断路器",
+     "row_number": 11,
+     "name": "高压断路器-22"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 12,
+     "name": "高压断路器-23"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 13,
+     "name": "高压断路器-24"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 14,
+     "name": "高压断路器-25"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 19,
+     "name": "高压断路器-30"
+    }
+   ],
+   "dxf_reference": {
+    "filename": "矿山微电网技术项TR4 仿真.dxf",
+    "block": "HVBKR_AB",
+    "xy": [
+     9.833334,
+     15.125
+    ]
+   },
+   "element_id": "LINE_BESS_B"
+  },
+  {
+   "id": "SW_LINE_BESS_C",
+   "name": "储能集电线路4#_D支路断路器",
+   "kind": "element",
+   "bus": "BUS_NEW_35",
+   "default_closed": true,
+   "original_switch_name": null,
+   "source_number_confirmed": false,
+   "source": null,
+   "source_number_candidates": [
+    {
+     "table": "高压断路器",
+     "row_number": 15,
+     "name": "高压断路器-26"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 16,
+     "name": "高压断路器-27"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 17,
+     "name": "高压断路器-28"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 18,
+     "name": "高压断路器-29"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 20,
+     "name": "高压断路器-30_A"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 22,
+     "name": "高压断路器-31_A"
+    }
+   ],
+   "dxf_reference": {
+    "filename": "矿山微电网技术项TR4 仿真.dxf",
+    "block": "HVBKR_AB",
+    "xy": [
+     22.833334,
+     15.125
+    ]
+   },
+   "element_id": "LINE_BESS_C"
+  },
+  {
+   "id": "SW_LINE_BESS_D",
+   "name": "储能集电线路4#_E支路断路器",
+   "kind": "element",
+   "bus": "BUS_NEW_35",
+   "default_closed": true,
+   "original_switch_name": null,
+   "source_number_confirmed": false,
+   "source": null,
+   "source_number_candidates": [
+    {
+     "table": "高压断路器",
+     "row_number": 15,
+     "name": "高压断路器-26"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 16,
+     "name": "高压断路器-27"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 17,
+     "name": "高压断路器-28"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 18,
+     "name": "高压断路器-29"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 20,
+     "name": "高压断路器-30_A"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 22,
+     "name": "高压断路器-31_A"
+    }
+   ],
+   "dxf_reference": {
+    "filename": "矿山微电网技术项TR4 仿真.dxf",
+    "block": "HVBKR_AB",
+    "xy": [
+     20.458334,
+     15.125
+    ]
+   },
+   "element_id": "LINE_BESS_D"
+  },
+  {
+   "id": "SW_LINE_STATION_I",
+   "name": "电缆-1支路断路器",
+   "kind": "element",
+   "bus": "BUS_NEW_35",
+   "default_closed": true,
+   "original_switch_name": null,
+   "source_number_confirmed": false,
+   "source": null,
+   "source_number_candidates": [
+    {
+     "table": "高压断路器",
+     "row_number": 11,
+     "name": "高压断路器-22"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 12,
+     "name": "高压断路器-23"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 13,
+     "name": "高压断路器-24"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 14,
+     "name": "高压断路器-25"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 19,
+     "name": "高压断路器-30"
+    }
+   ],
+   "dxf_reference": {
+    "filename": "矿山微电网技术项TR4 仿真.dxf",
+    "block": "HVBKR_AB",
+    "xy": [
+     11.583334,
+     15.125
+    ]
+   },
+   "element_id": "LINE_STATION_I"
+  },
+  {
+   "id": "SW_LINE_STATION_II",
+   "name": "电缆-1_A支路断路器",
+   "kind": "element",
+   "bus": "BUS_NEW_35",
+   "default_closed": true,
+   "original_switch_name": null,
+   "source_number_confirmed": false,
+   "source": null,
+   "source_number_candidates": [
+    {
+     "table": "高压断路器",
+     "row_number": 15,
+     "name": "高压断路器-26"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 16,
+     "name": "高压断路器-27"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 17,
+     "name": "高压断路器-28"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 18,
+     "name": "高压断路器-29"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 20,
+     "name": "高压断路器-30_A"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 22,
+     "name": "高压断路器-31_A"
+    }
+   ],
+   "dxf_reference": {
+    "filename": "矿山微电网技术项TR4 仿真.dxf",
+    "block": "HVBKR_AB",
+    "xy": [
+     18.208334,
+     15.125
+    ]
+   },
+   "element_id": "LINE_STATION_II"
+  },
+  {
+   "id": "SW_ZIG_I",
+   "name": "1#Z型变压器支路断路器",
+   "kind": "element",
+   "bus": "BUS_NEW_35",
+   "default_closed": false,
+   "original_switch_name": "高压断路器-31",
+   "source_number_confirmed": true,
+   "source": {
+    "table": "高压断路器",
+    "row_number": 21
+   },
+   "source_number_candidates": [],
+   "dxf_reference": {
+    "filename": "矿山微电网技术项TR4 仿真.dxf",
+    "block": "HVBKR_AB_OP",
+    "xy": [
+     12.708334,
+     15.125
+    ]
+   },
+   "element_id": "ZIG_I"
+  },
+  {
+   "id": "SW_ZIG_II",
+   "name": "2#Z型变压器支路断路器",
+   "kind": "element",
+   "bus": "BUS_NEW_35",
+   "default_closed": true,
+   "original_switch_name": null,
+   "source_number_confirmed": false,
+   "source": null,
+   "source_number_candidates": [
+    {
+     "table": "高压断路器",
+     "row_number": 15,
+     "name": "高压断路器-26"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 16,
+     "name": "高压断路器-27"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 17,
+     "name": "高压断路器-28"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 18,
+     "name": "高压断路器-29"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 20,
+     "name": "高压断路器-30_A"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 22,
+     "name": "高压断路器-31_A"
+    }
+   ],
+   "dxf_reference": {
+    "filename": "矿山微电网技术项TR4 仿真.dxf",
+    "block": "HVBKR_AB",
+    "xy": [
+     17.083334,
+     15.125
+    ]
+   },
+   "element_id": "ZIG_II"
+  },
+  {
+   "id": "SW_LOAD_I_IMPORTANT",
+   "name": "1#重要负载支路断路器",
+   "kind": "element",
+   "bus": "BUS_LOAD_10_I",
+   "default_closed": true,
+   "original_switch_name": null,
+   "source_number_confirmed": false,
+   "source": null,
+   "source_number_candidates": [
+    {
+     "table": "高压断路器",
+     "row_number": 5,
+     "name": "高压断路器-1"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 6,
+     "name": "高压断路器-1_A"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 8,
+     "name": "高压断路器-2"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 23,
+     "name": "高压断路器-33"
+    }
+   ],
+   "dxf_reference": {
+    "filename": "矿山微电网技术项TR4 仿真.dxf",
+    "block": "HVBKR_AB",
+    "xy": [
+     9.958334,
+     3.260417
+    ]
+   },
+   "element_id": "LOAD_I_IMPORTANT"
+  },
+  {
+   "id": "SW_LOAD_I_GENERAL",
+   "name": "1#非重要负载支路断路器",
+   "kind": "element",
+   "bus": "BUS_LOAD_10_I",
+   "default_closed": true,
+   "original_switch_name": null,
+   "source_number_confirmed": false,
+   "source": null,
+   "source_number_candidates": [
+    {
+     "table": "高压断路器",
+     "row_number": 5,
+     "name": "高压断路器-1"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 6,
+     "name": "高压断路器-1_A"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 8,
+     "name": "高压断路器-2"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 23,
+     "name": "高压断路器-33"
+    }
+   ],
+   "dxf_reference": {
+    "filename": "矿山微电网技术项TR4 仿真.dxf",
+    "block": "HVBKR_AB",
+    "xy": [
+     11.583334,
+     3.25
+    ]
+   },
+   "element_id": "LOAD_I_GENERAL"
+  },
+  {
+   "id": "SW_LOAD_II_IMPORTANT",
+   "name": "2#重要负载支路断路器",
+   "kind": "element",
+   "bus": "BUS_LOAD_10_II",
+   "default_closed": true,
+   "original_switch_name": null,
+   "source_number_confirmed": false,
+   "source": null,
+   "source_number_candidates": [
+    {
+     "table": "高压断路器",
+     "row_number": 7,
+     "name": "高压断路器-1_B"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 9,
+     "name": "高压断路器-3"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 10,
+     "name": "高压断路器-4"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 24,
+     "name": "高压断路器-33_A"
+    }
+   ],
+   "dxf_reference": {
+    "filename": "矿山微电网技术项TR4 仿真.dxf",
+    "block": "HVBKR_AB",
+    "xy": [
+     20.083334,
+     3.25
+    ]
+   },
+   "element_id": "LOAD_II_IMPORTANT"
+  },
+  {
+   "id": "SW_LOAD_II_GENERAL",
+   "name": "2#非重要负载支路断路器",
+   "kind": "element",
+   "bus": "BUS_LOAD_10_II",
+   "default_closed": true,
+   "original_switch_name": null,
+   "source_number_confirmed": false,
+   "source": null,
+   "source_number_candidates": [
+    {
+     "table": "高压断路器",
+     "row_number": 7,
+     "name": "高压断路器-1_B"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 9,
+     "name": "高压断路器-3"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 10,
+     "name": "高压断路器-4"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 24,
+     "name": "高压断路器-33_A"
+    }
+   ],
+   "dxf_reference": {
+    "filename": "矿山微电网技术项TR4 仿真.dxf",
+    "block": "HVBKR_AB",
+    "xy": [
+     18.208334,
+     3.25
+    ]
+   },
+   "element_id": "LOAD_II_GENERAL"
+  },
+  {
+   "id": "SW_MOTOR_I",
+   "name": "1#主生产工艺电动机类负载支路断路器",
+   "kind": "element",
+   "bus": "BUS_LOAD_10_I",
+   "default_closed": true,
+   "original_switch_name": null,
+   "source_number_confirmed": false,
+   "source": null,
+   "source_number_candidates": [
+    {
+     "table": "高压断路器",
+     "row_number": 5,
+     "name": "高压断路器-1"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 6,
+     "name": "高压断路器-1_A"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 8,
+     "name": "高压断路器-2"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 23,
+     "name": "高压断路器-33"
+    }
+   ],
+   "dxf_reference": {
+    "filename": "矿山微电网技术项TR4 仿真.dxf",
+    "block": "HVBKR_AB",
+    "xy": [
+     7.208334,
+     3.260417
+    ]
+   },
+   "element_id": "MOTOR_I"
+  },
+  {
+   "id": "SW_MOTOR_II",
+   "name": "2#主生产工艺电动机类负载支路断路器",
+   "kind": "element",
+   "bus": "BUS_LOAD_10_II",
+   "default_closed": true,
+   "original_switch_name": null,
+   "source_number_confirmed": false,
+   "source": null,
+   "source_number_candidates": [
+    {
+     "table": "高压断路器",
+     "row_number": 7,
+     "name": "高压断路器-1_B"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 9,
+     "name": "高压断路器-3"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 10,
+     "name": "高压断路器-4"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 24,
+     "name": "高压断路器-33_A"
+    }
+   ],
+   "dxf_reference": {
+    "filename": "矿山微电网技术项TR4 仿真.dxf",
+    "block": "HVBKR_AB",
+    "xy": [
+     22.833334,
+     3.25
+    ]
+   },
+   "element_id": "MOTOR_II"
+  },
+  {
+   "id": "SW_CAP_LOAD_I",
+   "name": "电容器-1_A支路断路器",
+   "kind": "element",
+   "bus": "BUS_LOAD_10_I",
+   "default_closed": true,
+   "original_switch_name": null,
+   "source_number_confirmed": false,
+   "source": null,
+   "source_number_candidates": [
+    {
+     "table": "高压断路器",
+     "row_number": 5,
+     "name": "高压断路器-1"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 6,
+     "name": "高压断路器-1_A"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 8,
+     "name": "高压断路器-2"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 23,
+     "name": "高压断路器-33"
+    }
+   ],
+   "dxf_reference": {
+    "filename": "矿山微电网技术项TR4 仿真.dxf",
+    "block": "HVBKR_AB",
+    "xy": [
+     13.458334,
+     3.25
+    ]
+   },
+   "element_id": "CAP_LOAD_I"
+  },
+  {
+   "id": "SW_CAP_LOAD_II",
+   "name": "电容器-2_A支路断路器",
+   "kind": "element",
+   "bus": "BUS_LOAD_10_II",
+   "default_closed": true,
+   "original_switch_name": null,
+   "source_number_confirmed": false,
+   "source": null,
+   "source_number_candidates": [
+    {
+     "table": "高压断路器",
+     "row_number": 7,
+     "name": "高压断路器-1_B"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 9,
+     "name": "高压断路器-3"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 10,
+     "name": "高压断路器-4"
+    },
+    {
+     "table": "高压断路器",
+     "row_number": 24,
+     "name": "高压断路器-33_A"
+    }
+   ],
+   "dxf_reference": {
+    "filename": "矿山微电网技术项TR4 仿真.dxf",
+    "block": "HVBKR_AB",
+    "xy": [
+     16.208334,
+     3.229167
+    ]
+   },
+   "element_id": "CAP_LOAD_II"
+  },
+  {
+   "id": "SW_GEN_A",
+   "name": "高压发电机_CASE 1_A支路断路器",
+   "kind": "element",
+   "bus": "BUS_LOAD_10_I",
+   "default_closed": false,
+   "original_switch_name": "高压断路器-34",
+   "source_number_confirmed": true,
+   "source": {
+    "table": "高压断路器",
+    "row_number": 25
+   },
+   "source_number_candidates": [],
+   "dxf_reference": {
+    "filename": "矿山微电网技术项TR4 仿真.dxf",
+    "block": "HVBKR_AB_OP",
+    "xy": [
+     1.958333,
+     3.239583
+    ]
+   },
+   "element_id": "GEN_A"
+  },
+  {
+   "id": "SW_GEN_B",
+   "name": "高压发电机_CASE 1_B支路断路器",
+   "kind": "element",
+   "bus": "BUS_LOAD_10_II",
+   "default_closed": false,
+   "original_switch_name": "高压断路器-35",
+   "source_number_confirmed": true,
+   "source": {
+    "table": "高压断路器",
+    "row_number": 26
+   },
+   "source_number_candidates": [],
+   "dxf_reference": {
+    "filename": "矿山微电网技术项TR4 仿真.dxf",
+    "block": "HVBKR_AB_OP",
+    "xy": [
+     27.583334,
+     3.25
+    ]
+   },
+   "element_id": "GEN_B"
+  },
+  {
+   "id": "SW_PCC_MINE_35",
+   "name": "矿区负荷侧变电站35 kV并网断路器",
+   "kind": "bus_bus",
+   "bus": "BUS_LOAD_35",
+   "other_bus": "BUS_GRID_35_MINE",
+   "default_closed": false,
+   "original_switch_name": null,
+   "source_number_confirmed": null,
+   "source_number_candidates": [],
+   "dxf_reference": null,
+   "source": {
+    "origin": "v2_added",
+    "basis": "approved_scheme_C"
+   }
+  },
+  {
+   "id": "SW_PCC_NEW_35",
+   "name": "新能源站35 kV并网断路器",
+   "kind": "bus_bus",
+   "bus": "BUS_NEW_35",
+   "other_bus": "BUS_GRID_35_NEW",
+   "default_closed": false,
+   "original_switch_name": null,
+   "source_number_confirmed": null,
+   "source_number_candidates": [],
+   "dxf_reference": null,
+   "source": {
+    "origin": "v2_added",
+    "basis": "approved_scheme_C"
+   }
+  }
+ ],
+ "grid_interconnection": {
+  "scheme": "C",
+  "operation": "one_in_service_one_standby",
+  "max_closed_pcc_breakers": 1,
+  "equivalent_location": "utility side of the station PCC circuit breaker",
+  "scr": {
+   "required_min": 3.0,
+   "parameter_status": "assumed_for_preliminary_study",
+   "basis_method": "sum_ac_converter_nameplate_mva_at_unity_power_factor_upper_bound",
+   "basis_mw": 203.2,
+   "pv_nameplate_mva": 102.4,
+   "pcs_nameplate_mva": 100.8,
+   "converter_ids": [
+    "BESS_A",
+    "BESS_B",
+    "BESS_C",
+    "BESS_D",
+    "PV_A",
+    "PV_B",
+    "PV_C",
+    "PV_D"
+   ]
+  }
+ },
+ "external_grids": [
+  {
+   "id": "GRID_35_MINE",
+   "name": "矿区负荷侧变电站35 kV外网等值",
+   "bus": "BUS_GRID_35_MINE",
+   "pcc_bus": "BUS_LOAD_35",
+   "switch_id": "SW_PCC_MINE_35",
+   "default_vm_pu": 1.0,
+   "default_va_degree": 0.0,
+   "parameter_status": "assumed_for_preliminary_study",
+   "s_sc_min_mva": 711.2,
+   "s_sc_max_mva": 1016.0,
+   "x_over_r_min": 10.0,
+   "x_over_r_max": 10.0,
+   "source": {
+    "origin": "v2_added",
+    "basis": "approved_scheme_C"
+   }
+  },
+  {
+   "id": "GRID_35_NEW",
+   "name": "新能源站35 kV外网等值",
+   "bus": "BUS_GRID_35_NEW",
+   "pcc_bus": "BUS_NEW_35",
+   "switch_id": "SW_PCC_NEW_35",
+   "default_vm_pu": 1.0,
+   "default_va_degree": 0.0,
+   "parameter_status": "assumed_for_preliminary_study",
+   "s_sc_min_mva": 711.2,
+   "s_sc_max_mva": 1016.0,
+   "x_over_r_min": 10.0,
+   "x_over_r_max": 10.0,
+   "source": {
+    "origin": "v2_added",
+    "basis": "approved_scheme_C"
+   }
+  }
+ ],
+ "model_counts": {
+  "buses": 30,
+  "ac_buses": 22,
+  "dc_buses": 8,
+  "switches": 25,
+  "external_grids": 2
+ },
+ "topology_variant": {
+  "id": "T1",
+  "description": "新能源站单母线 + 负荷站35 kV单母线 + 负荷站10 kV单母线分段",
+  "derived_from": {
+   "file": "phase2/topology/tr4_network.json",
+   "sha256": "0d8599c1ed8c9db695af08cc0d0982ef362e281164dc12575ffd50de0ba3c300",
+   "model_id": "TR4_MINING_MICROGRID_GRID_C"
+  },
+  "merged_buses": {
+   "BUS_NEW_35": [
+    "BUS_NEW_35_I",
+    "BUS_NEW_35_II"
+   ],
+   "BUS_LOAD_35": [
+    "BUS_LOAD_35_I",
+    "BUS_LOAD_35_II"
+   ]
+  },
+  "removed_switches": [
+   "SW_TIE_NEW_35",
+   "SW_TIE_LOAD_35"
+  ],
+  "mode_variables": {
+   "ties": [
+    "SW_TIE_LOAD_10"
+   ],
+   "pcc_states": [
+    "MINE",
+    "NEW",
+    "ISLAND"
+   ]
+  },
+  "framework": "topology-study/README.md v1.2"
+ }
+}
