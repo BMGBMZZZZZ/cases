@@ -1,5 +1,5 @@
 {
-  "version": "1.3",
+  "version": "1.4",
   "description": "存活判据阈值。所有阈值均可修改；电压按标称电压的标幺值偏差给出。",
   "voltage": {
     "basis": "GB/T 12325-2008",
@@ -26,9 +26,12 @@
     "forbid_station_ring_via_both_ties": true,
     "loop_rule_scope": "ring_via_both_ties_only",
     "allow_parallel_station_lines": true,
-    "forbid_em_ring_35_10": false,
-    "forbid_split_islands": false,
-    "_pending": "forbid_em_ring_35_10 与 forbid_split_islands 待确认，当前只标注不闭锁"
+    "forbid_em_ring_35_10": true,
+    "split_islands": {
+      "grid_connected": "forbid",
+      "island": "allow_if_each_island_grid_forming",
+      "_note": "离网分岛：每个岛须有各自的构网电源；正常由本岛储能构网，极端情况（含黑启动）由本岛柴发构网"
+    }
   },
   "record_only": ["margins", "protection_feasibility_flag"]
 }

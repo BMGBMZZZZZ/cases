@@ -39,7 +39,7 @@
     "SW_TIE_LOAD_10"
    ],
    "modes_total": 12,
-   "modes_legal": 12,
+   "modes_legal": 9,
    "n1_events": 11,
    "ac_buses": 23,
    "switches": 26
@@ -53,7 +53,7 @@
     "SW_TIE_LOAD_10"
    ],
    "modes_total": 24,
-   "modes_legal": 18,
+   "modes_legal": 13,
    "n1_events": 12,
    "ac_buses": 24,
    "switches": 27

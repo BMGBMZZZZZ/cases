@@ -162,7 +162,9 @@ def judge(model: dict, ties_state: dict, pcc: str, criteria: dict, out_of_servic
         buses = sorted(n for n in comp if not n.startswith("GRID:"))
         grids = sorted(n[5:] for n in comp if n.startswith("GRID:"))
         forming = sorted(x for b in buses for x in gf.get(b, []))
-        islands.append({"buses": buses, "grid": grids, "grid_forming": forming})
+        bess = [x for x in forming if x.startswith("BESS")]
+        basis = "grid" if grids else ("BESS" if bess else ("GEN_ONLY" if forming else "NONE"))
+        islands.append({"buses": buses, "grid": grids, "grid_forming": forming, "basis": basis})
         if il.get("forbid_dead_island", True) and not grids and not forming:
             violations.append("DEAD_ISLAND")
         if il.get("forbid_parallel_pcc", True) and len(grids) > 1:
@@ -174,8 +176,12 @@ def judge(model: dict, ties_state: dict, pcc: str, criteria: dict, out_of_servic
             violations.append("STATION_RING_VIA_BOTH_TIES")
     if il.get("forbid_em_ring_35_10", False) and "EM_RING_35_10" in loop_flags(model, ties_state, out_of_service):
         violations.append("EM_RING_35_10")
-    if il.get("forbid_split_islands", False) and len(islands) > 1:
-        violations.append("SPLIT_ISLANDS")
+    split = il.get("split_islands", {})
+    if len(islands) > 1:
+        if pcc != "ISLAND" and split.get("grid_connected", "forbid") == "forbid":
+            violations.append("SPLIT_WHEN_GRID_CONNECTED")
+        if pcc == "ISLAND" and split.get("island", "allow_if_each_island_grid_forming") == "forbid":
+            violations.append("SPLIT_ISLANDS")
     if not il.get("allow_parallel_station_lines", True):
         sub = g.subgraph(n for n in g if not n.startswith("GRID:"))
         if sub.number_of_edges() > sub.number_of_nodes() - nx.number_connected_components(sub):
@@ -225,6 +231,7 @@ def enumerate_modes(model: dict, criteria: dict) -> list[dict]:
             "violations": ";".join(violations),
             "loop_flags": ";".join(loop_flags(model, ties_state)),
             "n_islands": len(islands),
+            "forming_basis": ";".join(i["basis"] for i in islands),
             "islands": " | ".join(
                 "+".join(i["buses"]) + f" <{','.join(i['grid']) or '无外网'}; 构网:{','.join(i['grid_forming']) or '无'}>"
                 for i in islands),
