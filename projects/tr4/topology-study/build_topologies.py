@@ -4,7 +4,8 @@
 输出：topologies/<T>/ 下的 network.json、modes.csv、n1.csv、snapshot.json，以及 topologies/index.json。
   network.json  与母本同一 schema（1.1.0），另加 topology_variant 字段；"单母线"为真正的母线合并。
   modes.csv     方式变量（母联 + PCC 三态）的全部组合及闭锁判定，只标注不剔除。
-  n1.csv        场景的事故维度：站间线路、主变、母线故障（逐段）、运行中 PCC 失去。
+  n1.csv        场景的事故维度：站间线路、主变、6 个母线故障点位（四套拓扑共用）。
+  grid_availability.json 场景的外网可用状态维度及各状态允许的 PCC 方式。
   snapshot.json pandapower 网络快照（母本默认开关位、无注入），只表示拓扑。
 闭锁阈值与口径取自 criteria.example.json 的 interlocks（可用 --criteria 换文件）。
 用法：python build_topologies.py [--data DIR] [--criteria FILE]
@@ -240,25 +241,43 @@ def enumerate_modes(model: dict, criteria: dict) -> list[dict]:
     return rows
 
 
+# 母线故障点位：四套拓扑共用 T4 的 6 个物理位置，合并母线上的故障点映射到合并后的母线，
+# 保证各拓扑的事故集（分母）相同。
+FAULT_LOCATIONS = ["BUS_NEW_35_I", "BUS_NEW_35_II", "BUS_LOAD_35_I", "BUS_LOAD_35_II",
+                   "BUS_LOAD_10_I", "BUS_LOAD_10_II"]
+# 外网可用状态：场景维度；每个状态下允许的 PCC 方式
+GRID_AVAILABILITY = {
+    "BOTH": ["MINE", "NEW", "ISLAND"],
+    "MINE_ONLY": ["MINE", "ISLAND"],
+    "NEW_ONLY": ["NEW", "ISLAND"],
+    "NONE": ["ISLAND"],
+}
+
+
 def n1_list(model: dict) -> list[dict]:
-    rows = [{"event_id": "NONE", "category": "正常", "kind": "none", "elements": "", "note": "无事故"}]
+    """事故维度（四套拓扑共用同一组事故 ID）。外网侧失去由"外网可用状态"维度表达，不在此列。"""
+    to_topo = {}
+    for new, olds in model["topology_variant"]["merged_buses"].items():
+        for old in olds:
+            to_topo[old] = new
+    rows = [{"event_id": "NONE", "category": "正常", "kind": "none", "elements": "", "dead_bus": "",
+             "note": "无事故"}]
     for ln in STATION_LINES:
         rows.append({"event_id": f"OUT_{ln}", "category": "元件N-1", "kind": "line", "elements": ln,
-                     "note": "站间线路停运"})
+                     "dead_bus": "", "note": "站间线路停运"})
     for tr in MAIN_TRAFOS:
         rows.append({"event_id": f"OUT_{tr}", "category": "元件N-1", "kind": "transformer", "elements": tr,
-                     "note": "主变停运"})
-    for b in model["buses"]:
-        if b["kind"] != "ac" or not b["id"].startswith(STATION_BUS_PREFIX):
-            continue
+                     "dead_bus": "", "note": "主变停运"})
+    for loc in FAULT_LOCATIONS:
+        bus = to_topo.get(loc, loc)
         attached = sorted(
-            {ln["id"] for ln in model["lines"] if b["id"] in (ln["from_bus"], ln["to_bus"])}
-            | {t["id"] for t in model["transformers"] if b["id"] in (t["hv_bus"], t["lv_bus"])}
-            | {s["id"] for s in model["switches"] if b["id"] in (s.get("bus"), s.get("other_bus"))})
-        rows.append({"event_id": f"BUSFAULT_{b['id']}", "category": "母线故障", "kind": "bus", "elements": b["id"],
-                     "note": "母线故障，该母线上全部断路器跳开；挂接设备：" + ",".join(attached)})
-    rows.append({"event_id": "OUT_PCC_ACTIVE", "category": "元件N-1", "kind": "pcc", "elements": "运行中的PCC",
-                 "note": "运行中的 PCC 失去（外网侧故障或解列）；离网方式下不适用"})
+            {ln["id"] for ln in model["lines"] if bus in (ln["from_bus"], ln["to_bus"])}
+            | {t["id"] for t in model["transformers"] if bus in (t["hv_bus"], t["lv_bus"])}
+            | {s["id"] for s in model["switches"] if bus in (s.get("bus"), s.get("other_bus"))})
+        merged = "（单母线：整条母线停电）" if bus != loc else ""
+        rows.append({"event_id": f"BUSFAULT_{loc}", "category": "母线故障", "kind": "bus", "elements": loc,
+                     "dead_bus": bus,
+                     "note": f"故障点在原 {loc} 位置{merged}，{bus} 上全部断路器跳开；挂接间隔：" + ",".join(attached)})
     return rows
 
 
@@ -295,6 +314,10 @@ def main():
         write_csv(out / "modes.csv", modes)
         events = n1_list(model)
         write_csv(out / "n1.csv", events)
+        if topo == "T1":
+            (args.out / "grid_availability.json").write_text(json.dumps({
+                "description": "场景的外网可用状态维度（四套拓扑共用），值为该状态下允许的 PCC 方式",
+                "states": GRID_AVAILABILITY}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         net = BUILDER.build_network(model, {})
         pp.to_json(net, str(out / "snapshot.json"))
         index["topologies"][topo] = {
@@ -304,6 +327,7 @@ def main():
             "modes_total": len(modes),
             "modes_legal": sum(r["legal"] for r in modes),
             "n1_events": len(events),
+            "grid_availability_states": len(GRID_AVAILABILITY),
             "ac_buses": model["model_counts"]["ac_buses"],
             "switches": model["model_counts"]["switches"],
         }
