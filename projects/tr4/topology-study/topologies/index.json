@@ -8,7 +8,7 @@
  "topologies": {
   "T1": {
    "description": "新能源站单母线 + 负荷站35 kV单母线 + 负荷站10 kV单母线分段",
-   "network_sha256": "70bdac8b455b621d56e3a58a0ca995ba94ce4e431123df51b2d01f1c0940e22c",
+   "network_sha256": "b6f1e88d5d8f7657500931505a9c1ea15e3de06ab279937015e63bb522e1ae9a",
    "ties": [
     "SW_TIE_LOAD_10"
    ],
@@ -17,11 +17,11 @@
    "n1_events": 11,
    "grid_availability_states": 4,
    "ac_buses": 22,
-   "switches": 25
+   "switches": 29
   },
   "T2": {
    "description": "新能源站单母线分段 + 负荷站35 kV单母线 + 负荷站10 kV单母线分段",
-   "network_sha256": "7c87f744b7fb136e442303992c82238ee1d960638799cd2e69d778dc1bde5379",
+   "network_sha256": "899f7faaca40af0a04407134f7400a89d02424fdac1f3173fd63459df792a7f5",
    "ties": [
     "SW_TIE_NEW_35",
     "SW_TIE_LOAD_10"
@@ -31,11 +31,11 @@
    "n1_events": 11,
    "grid_availability_states": 4,
    "ac_buses": 23,
-   "switches": 26
+   "switches": 30
   },
   "T3": {
    "description": "新能源站单母线 + 负荷站35 kV单母线分段 + 负荷站10 kV单母线分段",
-   "network_sha256": "0edaa486a401300ca39c22f0a49c46117cfdbbaa366614ad1e4b55f85bb03a9e",
+   "network_sha256": "b29f6fad485556a5a5e70df8e221c3870f0e937f096e0f464cd3352516ee563b",
    "ties": [
     "SW_TIE_LOAD_35",
     "SW_TIE_LOAD_10"
@@ -45,22 +45,22 @@
    "n1_events": 11,
    "grid_availability_states": 4,
    "ac_buses": 23,
-   "switches": 26
+   "switches": 30
   },
   "T4": {
    "description": "新能源站单母线分段 + 负荷站35 kV单母线分段 + 负荷站10 kV单母线分段（母本）",
-   "network_sha256": "2ed53695ffde422c54a71d2758136b4b32cd904d752cc83e292b9029332a0991",
+   "network_sha256": "92a6a73f70d13fa0964acacd43e8f71bff221d47221d1e0dbe16654d94b74dea",
    "ties": [
     "SW_TIE_NEW_35",
     "SW_TIE_LOAD_35",
     "SW_TIE_LOAD_10"
    ],
    "modes_total": 24,
-   "modes_legal": 13,
+   "modes_legal": 19,
    "n1_events": 11,
    "grid_availability_states": 4,
    "ac_buses": 24,
-   "switches": 27
+   "switches": 31
   }
  }
 }

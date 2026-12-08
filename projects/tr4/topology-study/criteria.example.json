@@ -37,8 +37,8 @@
     "forbid_parallel_pcc": true,
     "forbid_dead_island": true,
     "forbid_deenergized_bus": true,
-    "forbid_station_ring_via_both_ties": true,
-    "loop_rule_scope": "ring_via_both_ties_only",
+    "forbid_station_ring_via_both_ties": false,
+    "loop_rule_scope": "none",
     "allow_parallel_station_lines": true,
     "forbid_em_ring_35_10": true,
     "split_islands": {

@@ -914,7 +914,7 @@
    "source_tap": {
     "hv_kv": 35.0,
     "lv_kv": 10.0,
-    "oltc": "无"
+    "oltc": "有"
    },
    "sc_reference": {
     "z0_percent_export": 6.375,
@@ -933,6 +933,11 @@
    "source": {
     "table": "两绕组变压器",
     "row_number": 2
+   },
+   "tap_changer": {
+    "side": "hv",
+    "steps_each_side": 3,
+    "step_percent": 2.5
    }
   },
   {
@@ -956,7 +961,7 @@
    "source_tap": {
     "hv_kv": 35.0,
     "lv_kv": 10.0,
-    "oltc": "无"
+    "oltc": "有"
    },
    "sc_reference": {
     "z0_percent_export": 6.375,
@@ -975,6 +980,11 @@
    "source": {
     "table": "两绕组变压器",
     "row_number": 3
+   },
+   "tap_changer": {
+    "side": "hv",
+    "steps_each_side": 3,
+    "step_percent": 2.5
    }
   },
   {
@@ -1432,9 +1442,9 @@
    "name": "高压发电机_CASE 1_A",
    "bus": "BUS_LOAD_10_I",
    "sn_mva": 33.75,
-   "vn_kv": 10.0,
+   "vn_kv": 10.5,
    "cos_phi": 0.8,
-   "xdss_pu": 0.15,
+   "xdss_pu": 0.18,
    "rdss_pu": 0.0075,
    "xd_transient_pu": 0.25,
    "x0_machine_pu": 0.08,
@@ -1464,7 +1474,7 @@
    "sn_mva": 33.75,
    "vn_kv": 10.5,
    "cos_phi": 0.8,
-   "xdss_pu": 0.15,
+   "xdss_pu": 0.18,
    "rdss_pu": 0.0075,
    "xd_transient_pu": 0.25,
    "x0_machine_pu": 0.08,
@@ -2970,6 +2980,58 @@
     "origin": "v2_added",
     "basis": "approved_scheme_C"
    }
+  },
+  {
+   "id": "SW_TR_MAIN_I_HV",
+   "name": "1#主变高压侧断路器",
+   "kind": "element",
+   "bus": "BUS_LOAD_35_I",
+   "default_closed": true,
+   "original_switch_name": null,
+   "source_number_confirmed": false,
+   "source": null,
+   "source_number_candidates": [],
+   "dxf_reference": null,
+   "element_id": "TR_MAIN_I"
+  },
+  {
+   "id": "SW_TR_MAIN_I_LV",
+   "name": "1#主变低压侧断路器",
+   "kind": "element",
+   "bus": "BUS_LOAD_10_I",
+   "default_closed": true,
+   "original_switch_name": null,
+   "source_number_confirmed": false,
+   "source": null,
+   "source_number_candidates": [],
+   "dxf_reference": null,
+   "element_id": "TR_MAIN_I"
+  },
+  {
+   "id": "SW_TR_MAIN_II_HV",
+   "name": "2#主变高压侧断路器",
+   "kind": "element",
+   "bus": "BUS_LOAD_35_II",
+   "default_closed": true,
+   "original_switch_name": null,
+   "source_number_confirmed": false,
+   "source": null,
+   "source_number_candidates": [],
+   "dxf_reference": null,
+   "element_id": "TR_MAIN_II"
+  },
+  {
+   "id": "SW_TR_MAIN_II_LV",
+   "name": "2#主变低压侧断路器",
+   "kind": "element",
+   "bus": "BUS_LOAD_10_II",
+   "default_closed": true,
+   "original_switch_name": null,
+   "source_number_confirmed": false,
+   "source": null,
+   "source_number_candidates": [],
+   "dxf_reference": null,
+   "element_id": "TR_MAIN_II"
   }
  ],
  "grid_interconnection": {
@@ -3038,7 +3100,7 @@
   "buses": 32,
   "ac_buses": 24,
   "dc_buses": 8,
-  "switches": 27,
+  "switches": 31,
   "external_grids": 2
  },
  "topology_variant": {
@@ -3051,6 +3113,77 @@
   },
   "merged_buses": {},
   "removed_switches": [],
+  "added_switches": [
+   "SW_TR_MAIN_I_HV",
+   "SW_TR_MAIN_I_LV",
+   "SW_TR_MAIN_II_HV",
+   "SW_TR_MAIN_II_LV"
+  ],
+  "study_corrections": [
+   {
+    "element": "GEN_A",
+    "field": "vn_kv",
+    "source_value": 10.0,
+    "value": 10.5,
+    "basis": "两台柴发额定电压统一为 10.5 kV；rdss_pu、xdss_pu 的标幺值不变"
+   },
+   {
+    "element": "GEN_A",
+    "field": "xdss_pu",
+    "source_value": 0.15,
+    "value": 0.18,
+    "basis": "对柴发的订货技术要求（x″d 不低于 0.18 p.u.，基准为机组额定容量和 10.5 kV），不是实测值或设备资料值"
+   },
+   {
+    "element": "GEN_B",
+    "field": "xdss_pu",
+    "source_value": 0.15,
+    "value": 0.18,
+    "basis": "对柴发的订货技术要求（x″d 不低于 0.18 p.u.，基准为机组额定容量和 10.5 kV），不是实测值或设备资料值"
+   },
+   {
+    "element": "TR_MAIN_I",
+    "field": "source_tap.oltc",
+    "source_value": "无",
+    "value": "有",
+    "basis": "主变按有载调压计算，35 kV 侧 ±3×2.5%（典型值，假设）"
+   },
+   {
+    "element": "SW_TR_MAIN_I_HV",
+    "field": "switches",
+    "source_value": null,
+    "value": "added",
+    "basis": "主变两侧断路器，母本中没有；用于负荷站单独成岛时断开主变两侧"
+   },
+   {
+    "element": "SW_TR_MAIN_I_LV",
+    "field": "switches",
+    "source_value": null,
+    "value": "added",
+    "basis": "主变两侧断路器，母本中没有；用于负荷站单独成岛时断开主变两侧"
+   },
+   {
+    "element": "TR_MAIN_II",
+    "field": "source_tap.oltc",
+    "source_value": "无",
+    "value": "有",
+    "basis": "主变按有载调压计算，35 kV 侧 ±3×2.5%（典型值，假设）"
+   },
+   {
+    "element": "SW_TR_MAIN_II_HV",
+    "field": "switches",
+    "source_value": null,
+    "value": "added",
+    "basis": "主变两侧断路器，母本中没有；用于负荷站单独成岛时断开主变两侧"
+   },
+   {
+    "element": "SW_TR_MAIN_II_LV",
+    "field": "switches",
+    "source_value": null,
+    "value": "added",
+    "basis": "主变两侧断路器，母本中没有；用于负荷站单独成岛时断开主变两侧"
+   }
+  ],
   "mode_variables": {
    "ties": [
     "SW_TIE_NEW_35",
