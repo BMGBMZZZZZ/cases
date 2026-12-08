@@ -48,6 +48,45 @@ STATION_LINES = ["LINE_STATION_I", "LINE_STATION_II"]
 MAIN_TRAFOS = ["TR_MAIN_I", "TR_MAIN_II"]
 STATION_BUS_PREFIX = ("BUS_NEW_35", "BUS_LOAD_35", "BUS_LOAD_10")
 
+# 研究用更正（my-project docs/study/FRAMEWORK.md v1.6，2026-12-08 确认）。
+# 母本（归档中的 tr4_network.json）和已发布断面不动，只改派生出的四套拓扑；每处更正的原值
+# 记在 network.json 的 topology_variant.study_corrections 里。
+GENERATOR_VN_KV = 10.5          # 两台柴发额定电压统一（母本 GEN_A 为 10.0 kV）
+GENERATOR_XDSS_PU = 0.18        # 对柴发的订货要求（不低于），不是设备资料值；母本为 0.15
+MAIN_TRAFO_TAP = {"side": "hv", "steps_each_side": 3, "step_percent": 2.5}  # 有载调压，典型值（假设）
+
+
+def apply_study_corrections(model: dict) -> list[dict]:
+    """就地更正 model，返回更正记录；在母线合并之前调用，使新增开关的母线随合并一起改名。"""
+    log = []
+
+    def record(element, field, source_value, value, basis):
+        log.append({"element": element, "field": field, "source_value": source_value, "value": value, "basis": basis})
+
+    for gen in model["generators"]:
+        if gen["vn_kv"] != GENERATOR_VN_KV:
+            record(gen["id"], "vn_kv", gen["vn_kv"], GENERATOR_VN_KV, "两台柴发额定电压统一为 10.5 kV；rdss_pu、xdss_pu 的标幺值不变")
+            gen["vn_kv"] = GENERATOR_VN_KV
+        if gen["xdss_pu"] != GENERATOR_XDSS_PU:
+            record(gen["id"], "xdss_pu", gen["xdss_pu"], GENERATOR_XDSS_PU,
+                   "对柴发的订货技术要求（x″d 不低于 0.18 p.u.，基准为机组额定容量和 10.5 kV），不是实测值或设备资料值")
+            gen["xdss_pu"] = GENERATOR_XDSS_PU
+    for tr in model["transformers"]:
+        if tr["id"] not in MAIN_TRAFOS:
+            continue
+        record(tr["id"], "source_tap.oltc", tr["source_tap"]["oltc"], "有", "主变按有载调压计算，35 kV 侧 ±3×2.5%（典型值，假设）")
+        tr["source_tap"] = {**tr["source_tap"], "oltc": "有"}
+        tr["tap_changer"] = dict(MAIN_TRAFO_TAP)
+        for side, bus_key, label in (("HV", "hv_bus", "高压侧"), ("LV", "lv_bus", "低压侧")):
+            switch_id = f"SW_{tr['id']}_{side}"
+            model["switches"].append({
+                "id": switch_id, "name": f"{tr['name']}{label}断路器", "kind": "element", "bus": tr[bus_key],
+                "default_closed": True, "original_switch_name": None, "source_number_confirmed": False, "source": None,
+                "source_number_candidates": [], "dxf_reference": None, "element_id": tr["id"],
+            })
+            record(switch_id, "switches", None, "added", "主变两侧断路器，母本中没有；用于负荷站单独成岛时断开主变两侧")
+    return log
+
 
 def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -65,6 +104,7 @@ def replace_refs(obj, old: str, new: str):
 def derive(mother: dict, topo: str, mother_sha: str) -> dict:
     spec = TOPOLOGIES[topo]
     model = copy.deepcopy(mother)
+    corrections = apply_study_corrections(model)
     merged, removed = {}, []
     for key in spec["merge"]:
         m = MERGES[key]
@@ -97,6 +137,8 @@ def derive(mother: dict, topo: str, mother_sha: str) -> dict:
                          "model_id": mother["model_id"]},
         "merged_buses": merged,
         "removed_switches": removed,
+        "added_switches": [c["element"] for c in corrections if c["field"] == "switches"],
+        "study_corrections": corrections,
         "mode_variables": {"ties": ties, "pcc_states": list(PCC_STATES)},
         "framework": "topology-study/README.md v1.2",
     }

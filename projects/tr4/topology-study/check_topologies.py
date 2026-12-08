@@ -1,6 +1,7 @@
 """T1～T4 拓扑输入自检（框架 README 第 2.2 节）。
 
-C1  T4 与母本：除 topology_variant、model_id、name 外逐字段相同；用 T4 复算 TR4 已发布的 54 个
+C1  T4 与母本：除 topology_variant、model_id、name、model_counts 外，与"母本 + 研究用更正"（build_topologies.apply_study_corrections：
+    柴发额定电压与 x″d、主变有载调压、主变两侧断路器）逐字段相同；用 T4 复算 TR4 已发布的 54 个
     获准断面，各母线电压与发布值的偏差不超过 1e-6 p.u.，摘要指标按 phase2 replay 的容差。
 C2  等效性：同一断面、两台 35 kV 母联合位且 10 kV 母联分位（即发布断面的开关位）时，T1～T3 与 T4 的潮流一致：
     逐母线电压（合并母线对应 T4 的Ⅰ、Ⅱ两段）偏差不超过 1e-6 p.u.，PCC 交换功率和网损偏差不超过 1e-6 MW。
@@ -86,9 +87,15 @@ def main():
     ok_all = True
 
     # C1 —— 结构 + 对发布结果复算
+    from build_topologies import apply_study_corrections
+
     t4 = models["T4"]
-    diff_keys = sorted(k for k in set(mother) | set(t4)
-                       if k not in ("topology_variant", "model_id", "name") and mother.get(k) != t4.get(k))
+    corrected = json.loads(json.dumps(mother))
+    corrections = apply_study_corrections(corrected)
+    diff_keys = sorted(k for k in set(corrected) | set(t4)
+                       if k not in ("topology_variant", "model_id", "name", "model_counts") and corrected.get(k) != t4.get(k))
+    if corrections != t4["topology_variant"]["study_corrections"]:
+        diff_keys.append("topology_variant.study_corrections")
     c1_dv, t4_results = 0.0, {}
     c1_fail = []
     for c in cases:
@@ -109,6 +116,7 @@ def main():
                 c1_fail.append(f"{c['case_id']}/{k}")
     c1_ok = not diff_keys and c1_dv <= TOL_V and not c1_fail
     report["checks"]["C1_T4_vs_published"] = {"pass": c1_ok, "structural_diff_keys": diff_keys,
+                                              "study_corrections": len(corrections),
                                               "max_bus_dv_pu": c1_dv, "summary_failures": c1_fail}
     ok_all &= c1_ok
 
@@ -158,7 +166,7 @@ def main():
         tv = model["topology_variant"]
         same = all(len(model[k]) == len(mother[k]) for k in tables)
         buses_ok = len(model["buses"]) == len(mother["buses"]) - len(tv["merged_buses"])
-        sw_ok = len(model["switches"]) == len(mother["switches"]) - len(tv["removed_switches"])
+        sw_ok = len(model["switches"]) == len(mother["switches"]) - len(tv["removed_switches"]) + len(tv["added_switches"])
         ids_ok = all({x["id"] for x in model[k]} == {x["id"] for x in mother[k]} for k in tables)
         ok = same and buses_ok and sw_ok and ids_ok
         report["checks"][f"C4_{t}_element_count"] = {"pass": ok, "buses": len(model["buses"]),

@@ -5,6 +5,7 @@
   "C1_T4_vs_published": {
    "pass": true,
    "structural_diff_keys": [],
+   "study_corrections": 9,
    "max_bus_dv_pu": 1.1723955140041653e-13,
    "summary_failures": []
   },
@@ -101,22 +102,22 @@
   "C4_T1_element_count": {
    "pass": true,
    "buses": 30,
-   "switches": 25
+   "switches": 29
   },
   "C4_T2_element_count": {
    "pass": true,
    "buses": 31,
-   "switches": 26
+   "switches": 30
   },
   "C4_T3_element_count": {
    "pass": true,
    "buses": 31,
-   "switches": 26
+   "switches": 30
   },
   "C4_T4_element_count": {
    "pass": true,
    "buses": 32,
-   "switches": 27
+   "switches": 31
   }
  },
  "all_pass": true
