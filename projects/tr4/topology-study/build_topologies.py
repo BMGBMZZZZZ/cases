@@ -239,7 +239,7 @@ def loop_flags(model: dict, ties_state: dict, out_of_service=()) -> list[str]:
     PARALLEL_STATION_LINES  两回站间线路两端都连通（并列运行，口径 (a) 允许）
     PARALLEL_MAIN_TRAFOS    两台主变高、低压侧都连通（主变并列）
     EM_RING_35_10           两回站间线路经 10 kV 母联闭环，35 kV 负荷站侧未连通（跨电压等级电磁环网）
-    STATION_RING_VIA_BOTH_TIES 经两台 35 kV 母联的站内环网（口径 (a) 闭锁）"""
+    STATION_RING_VIA_BOTH_TIES 经两台 35 kV 母联的站内环网（2026-12-08 起允许，此前按口径 (a) 闭锁）"""
     removed = set(model["topology_variant"]["removed_switches"])
 
     def joined(tie):  # 母线已合并，或母联合位
